@@ -3,15 +3,12 @@ import os
 import json
 import html
 import base64
-import time
 import re
 from io import BytesIO
 
 import requests
 import feedparser
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from google import genai
-from google.genai import types
 
 
 # =========================================================
@@ -34,14 +31,16 @@ IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 
-# Gemini request timeout: 45 seconds
-client = genai.Client(
-    api_key=GEMINI_API_KEY,
-    http_options=types.HttpOptions(timeout=45000),
+GEMINI_API_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/"
+    f"models/{GEMINI_MODEL}:generateContent"
 )
 
-# Separate HTTP session for external requests
 session = requests.Session()
+
+session.headers.update({
+    "User-Agent": "FuckingAINewsBot/1.0"
+})
 
 
 # =========================================================
@@ -171,19 +170,18 @@ def save_posted(posted):
 # =========================================================
 
 def fetch_news():
-    print("Checking RSS feeds...")
+    print("Checking RSS feeds...", flush=True)
 
     articles = []
     seen_urls = set()
 
     for feed_url in FEEDS:
-        print(f"Checking: {feed_url}")
+        print(f"Checking: {feed_url}", flush=True)
 
         try:
             response = session.get(
                 feed_url,
                 timeout=(5, 15),
-                headers={"User-Agent": "FuckingAINewsBot/1.0"},
             )
 
             response.raise_for_status()
@@ -215,35 +213,38 @@ def fetch_news():
 
                 articles.append(article)
 
-            print(f"Feed processed: {len(feed.entries)} entries")
+            print(
+                f"Feed processed: {len(feed.entries)} entries",
+                flush=True,
+            )
 
         except requests.RequestException as error:
-            print(f"Skipping unavailable RSS feed: {error}")
+            print(f"Skipping unavailable RSS feed: {error}", flush=True)
 
         except Exception as error:
-            print(f"RSS parsing error: {error}")
+            print(f"RSS parsing error: {error}", flush=True)
 
     articles.sort(
         key=lambda article: (
             article["score"],
-            article["published_parsed"] or (0,)
+            article["published_parsed"] or (0,),
         ),
         reverse=True,
     )
 
-    print(f"Found {len(articles)} articles.")
+    print(f"Found {len(articles)} articles.", flush=True)
 
     for article in articles[:5]:
         print(
-            f"Score: {article['score']} | "
-            f"{article['title']}"
+            f"Score: {article['score']} | {article['title']}",
+            flush=True,
         )
 
     return articles
 
 
 # =========================================================
-# GEMINI NEWS SUMMARY
+# GEMINI NEWS SUMMARY - DIRECT REST API
 # =========================================================
 
 def create_summary(article):
@@ -286,36 +287,77 @@ Return ONLY the finished news summary.
 No title, hashtags, or explanations.
 """
 
-    for attempt in range(2):
-        try:
-            print(
-                f"Generating Gemini summary "
-                f"(attempt {attempt + 1}/2)..."
+    payload = {
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {"text": prompt}
+                ],
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.85,
+            "maxOutputTokens": 250,
+        },
+    }
+
+    headers = {
+        "x-goog-api-key": GEMINI_API_KEY,
+        "Content-Type": "application/json",
+    }
+
+    try:
+        print("Sending direct Gemini REST request...", flush=True)
+
+        response = session.post(
+            GEMINI_API_URL,
+            headers=headers,
+            json=payload,
+            timeout=(10, 30),
+        )
+
+        response.raise_for_status()
+
+        result = response.json()
+
+        candidates = result.get("candidates", [])
+
+        if candidates:
+            parts = (
+                candidates[0]
+                .get("content", {})
+                .get("parts", [])
             )
 
-            response = client.interactions.create(
-                model=GEMINI_MODEL,
-                input=prompt,
-            )
-
-            summary = (response.output_text or "").strip()
+            summary = " ".join(
+                part.get("text", "").strip()
+                for part in parts
+                if part.get("text")
+            ).strip()
 
             if summary:
+                print("Gemini summary generated successfully.", flush=True)
                 return summary
 
-            raise ValueError("Gemini returned an empty summary.")
+        print("Gemini returned no usable text.", flush=True)
 
-        except Exception as error:
-            print(f"Gemini failed: {error}")
+    except requests.Timeout:
+        print(
+            "Gemini timed out after 30 seconds. Using RSS fallback.",
+            flush=True,
+        )
 
-            if attempt == 0:
-                print("Retrying Gemini in 5 seconds...")
-                time.sleep(5)
+    except requests.RequestException as error:
+        print(f"Gemini API request failed: {error}", flush=True)
 
-    print("Using original RSS description instead.")
+    except (ValueError, KeyError, TypeError) as error:
+        print(f"Gemini response error: {error}", flush=True)
+
+    print("Using RSS fallback summary.", flush=True)
 
     return (
-        description[:700]
+        clean_text(description)[:700]
         or "A new development in the world of AI."
     )
 
@@ -380,10 +422,10 @@ def generate_ai_image(article):
     title = clean_text(article["title"])
     description = clean_text(article["description"])
 
-    print("Creating news image...")
+    print("Creating news image...", flush=True)
 
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
-        print("Cloudflare credentials missing.")
+        print("Cloudflare credentials missing.", flush=True)
         return create_fallback_image(title)
 
     endpoint = (
@@ -439,7 +481,7 @@ Create a polished, eye-catching editorial illustration.
     }
 
     try:
-        print("Sending image request to Cloudflare FLUX...")
+        print("Sending image request to Cloudflare FLUX...", flush=True)
 
         response = session.post(
             endpoint,
@@ -490,13 +532,13 @@ Create a polished, eye-catching editorial illustration.
 
         output.seek(0)
 
-        print("Cloudflare image generated successfully.")
+        print("Cloudflare image generated successfully.", flush=True)
 
         return output
 
     except Exception as error:
-        print(f"Cloudflare image generation failed: {error}")
-        print("Using fallback image.")
+        print(f"Cloudflare image generation failed: {error}", flush=True)
+        print("Using fallback image.", flush=True)
 
         return create_fallback_image(title)
 
@@ -509,27 +551,24 @@ def publish(article):
     title = clean_text(article["title"])
     link = article["link"]
 
-    print(f"Preparing article: {title}")
-    print(f"Importance score: {article.get('score', 0)}")
+    print(f"Preparing article: {title}", flush=True)
+    print(f"Importance score: {article.get('score', 0)}", flush=True)
 
-    print("Creating news summary...")
+    print("Creating news summary...", flush=True)
     summary = create_summary(article)
 
-    print("Creating news image...")
+    print("Creating news image...", flush=True)
     image = generate_ai_image(article)
 
     safe_title = html.escape(title[:180])
-    safe_summary = html.escape(summary)
     safe_link = html.escape(link, quote=True)
 
     footer = (
         f"\n\n🔥 <b>{CHANNEL_NAME}</b>\n"
-        f'🔗 <a href="{safe_link}">Read the full story</a>\n'
-        f'📢 <a href="https://t.me/FuckingAINews">'
-        f"Join the channel</a>"
+        f'<a href="{safe_link}">Read the full story</a>\n'
+        f'<a href="https://t.me/FuckingAINews">Join the channel</a>'
     )
 
-    # Keep caption below Telegram's 1024-character limit.
     prefix = f"<b>🚨 {safe_title}</b>\n\n"
 
     available = max(
@@ -558,7 +597,7 @@ def publish(article):
     }
 
     try:
-        print("Sending post to Telegram...")
+        print("Sending post to Telegram...", flush=True)
 
         response = session.post(
             telegram_url,
@@ -574,12 +613,15 @@ def publish(article):
         if not result.get("ok"):
             raise RuntimeError(f"Telegram error: {result}")
 
-        print(f"{CHANNEL_NAME} post published successfully.")
+        print(
+            f"{CHANNEL_NAME} post published successfully.",
+            flush=True,
+        )
 
         return True
 
     except Exception as error:
-        print(f"Telegram publishing failed: {error}")
+        print(f"Telegram publishing failed: {error}", flush=True)
         return False
 
 
@@ -588,9 +630,10 @@ def publish(article):
 # =========================================================
 
 def main():
-    print("=" * 50)
-    print(f"Starting {CHANNEL_NAME} bot")
-    print("=" * 50)
+    print("=" * 50, flush=True)
+    print(f"Starting {CHANNEL_NAME} bot", flush=True)
+    print(f"Gemini model: {GEMINI_MODEL}", flush=True)
+    print("=" * 50, flush=True)
 
     posted = load_posted()
     articles = fetch_news()
@@ -604,7 +647,10 @@ def main():
         if article["link"] in posted:
             continue
 
-        print(f"Selected article: {article['title']}")
+        print(
+            f"Selected article: {article['title']}",
+            flush=True,
+        )
 
         success = publish(article)
 
@@ -614,11 +660,17 @@ def main():
 
             published_count += 1
 
-            print(f"Successfully published: {article['title']}")
+            print(
+                f"Successfully published: {article['title']}",
+                flush=True,
+            )
 
-    print("=" * 50)
-    print(f"Finished. Published {published_count} article(s).")
-    print("=" * 50)
+    print("=" * 50, flush=True)
+    print(
+        f"Finished. Published {published_count} article(s).",
+        flush=True,
+    )
+    print("=" * 50, flush=True)
 
 
 if __name__ == "__main__":
