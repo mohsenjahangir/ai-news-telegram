@@ -405,154 +405,149 @@ def create_summary(article):
 
 
 # =========================================================
-# ORIGINAL ARTICLE IMAGES
+# ARTICLE IMAGES - HIGH-QUALITY ORIGINAL FIRST, AI VISUAL BACKUP
 # =========================================================
 
 from urllib.parse import urljoin
 
 
 def rss_image_candidates(entry):
-    """Collect original image URLs exposed by the RSS entry."""
     candidates = []
-
     for item in entry.get("media_content", []) or []:
         if item.get("url"):
             candidates.append(item["url"])
-
     for item in entry.get("media_thumbnail", []) or []:
         if item.get("url"):
             candidates.append(item["url"])
-
     for item in entry.get("links", []) or []:
         if item.get("rel") == "enclosure" and item.get("href"):
             candidates.append(item["href"])
-
-    html_content = " ".join([
-        entry.get("summary", "") or "",
-        entry.get("description", "") or "",
-    ])
-
-    for match in re.findall(
-        r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\']',
-        html_content,
-        flags=re.IGNORECASE,
-    ):
-        candidates.append(match)
-
+    html_content = " ".join([entry.get("summary", "") or "", entry.get("description", "") or ""])
+    candidates.extend(re.findall(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\']', html_content, flags=re.IGNORECASE))
     return candidates
 
 
-def article_page_image(article_url):
-    """Read the article's Open Graph/Twitter image metadata."""
+def article_page_images(article_url):
+    """Return publisher hero images, prioritizing Open Graph metadata."""
     try:
-        response = session.get(
-            article_url,
-            timeout=(8, 15),
-            allow_redirects=True,
-        )
+        response = session.get(article_url, timeout=(8, 15), allow_redirects=True)
         response.raise_for_status()
         page = response.text[:1_500_000]
-
-        meta_tags = re.findall(r"<meta\b[^>]*>", page, flags=re.IGNORECASE)
-        for tag in meta_tags:
-            property_match = re.search(
-                r'(?:property|name)=["\']([^"\']+)["\']',
-                tag,
-                flags=re.IGNORECASE,
-            )
-            content_match = re.search(
-                r'content=["\']([^"\']+)["\']',
-                tag,
-                flags=re.IGNORECASE,
-            )
-
-            if not property_match or not content_match:
-                continue
-
-            key = property_match.group(1).lower()
-            if key in ("og:image", "og:image:url", "twitter:image", "twitter:image:src"):
-                return urljoin(response.url, html.unescape(content_match.group(1)))
-
+        priorities = {"og:image": 0, "og:image:url": 1, "twitter:image": 2, "twitter:image:src": 3}
+        found = []
+        for tag in re.findall(r"<meta\b[^>]*>", page, flags=re.IGNORECASE):
+            key_match = re.search(r'(?:property|name)=["\']([^"\']+)["\']', tag, flags=re.IGNORECASE)
+            content_match = re.search(r'content=["\']([^"\']+)["\']', tag, flags=re.IGNORECASE)
+            if key_match and content_match and key_match.group(1).lower() in priorities:
+                key = key_match.group(1).lower()
+                found.append((priorities[key], urljoin(response.url, html.unescape(content_match.group(1)))))
+        found.sort(key=lambda item: item[0])
+        return list(dict.fromkeys(url for _, url in found))
     except requests.RequestException as error:
-        print(f"Could not inspect article page for its image: {error}", flush=True)
+        print(f"Could not inspect article page for images: {error}", flush=True)
+        return []
 
-    return None
+
+def download_quality_image(image_url):
+    """Reject thumbnails, logos, and low-resolution images."""
+    try:
+        response = session.get(image_url, timeout=(8, 25), stream=True, allow_redirects=True)
+        response.raise_for_status()
+        content_type = response.headers.get("content-type", "").lower()
+        if not content_type.startswith("image/"):
+            print(f"Skipping non-image response: {content_type}", flush=True)
+            return None
+        image_bytes = response.content
+        if len(image_bytes) > 12 * 1024 * 1024:
+            print("Skipping image larger than 12 MB.", flush=True)
+            return None
+        with Image.open(BytesIO(image_bytes)) as source:
+            source.verify()
+        with Image.open(BytesIO(image_bytes)) as source:
+            width, height = source.size
+            if width < 900 or height < 500 or width / max(height, 1) < 1.15:
+                print(f"Rejecting unsuitable image dimensions: {width}x{height}.", flush=True)
+                return None
+            image = ImageOps.exif_transpose(source).convert("RGB")
+            output = BytesIO()
+            image.save(output, format="JPEG", quality=95, optimize=True)
+            output.seek(0)
+            print(f"Accepted high-resolution publisher image: {width}x{height}.", flush=True)
+            return output
+    except (requests.RequestException, OSError, ValueError) as error:
+        print(f"Could not use image {image_url}: {error}", flush=True)
+        return None
+
+
+def generate_article_visual(article):
+    """Generate a distinct photorealistic editorial image tailored to this story."""
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        print("Cloudflare image generation is not configured.", flush=True)
+        return None
+
+    title = clean_text(article.get("title", "AI news"))
+    description = clean_text(article.get("description", ""))[:1200]
+    prompt = f"""
+Create a premium, photorealistic editorial news photograph for this specific technology story.
+
+HEADLINE: {title}
+STORY CONTEXT: {description}
+
+Show the most relevant real-world subject, technology, setting, or action implied by THIS story.
+It must be unmistakably connected to the headline, not generic AI stock art.
+High-end technology magazine / professional photojournalism quality, crisp focus, natural realistic lighting, clear bright composition, landscape 16:9.
+No cartoons, illustrations, 3D mascots, robot heads, glowing AI brains, generic circuit boards, text, captions, watermarks, or fake logos.
+Do not invent a real person's likeness. For stories about minors or safety, use a respectful, non-identifiable scene and never show distressed or vulnerable children.
+The result must look like an authentic professional editorial photograph.
+"""
+    url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
+    headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
+    payload = {"prompt": prompt, "width": 1024, "height": 576, "num_steps": 4}
+
+    try:
+        print(f"Generating story-specific image with {IMAGE_MODEL}...", flush=True)
+        response = session.post(url, headers=headers, json=payload, timeout=(15, 90))
+        response.raise_for_status()
+        data = response.json()
+        encoded = (data.get("result") or {}).get("image")
+        if not encoded:
+            print(f"Cloudflare image response contained no image: {str(data)[:500]}", flush=True)
+            return None
+        image_bytes = base64.b64decode(encoded)
+        with Image.open(BytesIO(image_bytes)) as source:
+            image = source.convert("RGB")
+            output = BytesIO()
+            image.save(output, format="JPEG", quality=95, optimize=True)
+            output.seek(0)
+            print("Story-specific editorial image generated.", flush=True)
+            return output
+    except (requests.RequestException, ValueError, OSError) as error:
+        print(f"Story-specific image generation failed: {error}", flush=True)
+        return None
 
 
 def get_article_image(article):
-    """Download the publisher's real article image; never generate a substitute."""
-    candidates = list(article.get("image_candidates", []))
+    """Use a high-quality publisher hero image, otherwise generate a related visual."""
+    candidates = article_page_images(article["link"])
+    candidates.extend(article.get("image_candidates", []))
+    candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
+    for image_url in candidates[:10]:
+        print(f"Checking publisher image: {image_url}", flush=True)
+        image = download_quality_image(image_url)
+        if image is not None:
+            return image
 
-    if not candidates:
-        print("No image in RSS; checking article metadata...", flush=True)
-        page_image = article_page_image(article["link"])
-        if page_image:
-            candidates.append(page_image)
+    print("No suitable high-resolution publisher image; generating a story-specific visual.", flush=True)
+    generated = generate_article_visual(article)
+    if generated is not None:
+        return generated
 
-    # De-duplicate while preserving source priority.
-    candidates = list(dict.fromkeys(
-        urljoin(article["link"], url) for url in candidates if url
-    ))
-
-    for image_url in candidates[:8]:
-        try:
-            print(f"Trying original article image: {image_url}", flush=True)
-            response = session.get(
-                image_url,
-                timeout=(8, 25),
-                stream=True,
-                allow_redirects=True,
-            )
-            response.raise_for_status()
-
-            content_type = response.headers.get("content-type", "").lower()
-            if not content_type.startswith("image/"):
-                print(f"Skipping non-image response: {content_type}", flush=True)
-                continue
-
-            image_bytes = response.content
-            if len(image_bytes) > 10 * 1024 * 1024:
-                print("Skipping image larger than 10 MB.", flush=True)
-                continue
-
-            # Validate the file and normalize its encoding for Telegram.
-            with Image.open(BytesIO(image_bytes)) as source:
-                source.verify()
-
-            with Image.open(BytesIO(image_bytes)) as source:
-                image = source.convert("RGB")
-                output = BytesIO()
-                image.save(output, format="JPEG", quality=94)
-                output.seek(0)
-
-            print("Original publisher image downloaded successfully.", flush=True)
-            return output
-
-        except (requests.RequestException, OSError, ValueError) as error:
-            print(f"Could not use image {image_url}: {error}", flush=True)
-
-    # One page-metadata attempt even when RSS had candidates that failed.
-    page_image = article_page_image(article["link"])
-    if page_image and page_image not in candidates:
-        try:
-            response = session.get(page_image, timeout=(8, 25))
-            response.raise_for_status()
-            if response.headers.get("content-type", "").lower().startswith("image/"):
-                with Image.open(BytesIO(response.content)) as source:
-                    image = source.convert("RGB")
-                    output = BytesIO()
-                    image.save(output, format="JPEG", quality=94)
-                    output.seek(0)
-                print("Original article image downloaded from page metadata.", flush=True)
-                return output
-        except (requests.RequestException, OSError, ValueError) as error:
-            print(f"Page image download failed: {error}", flush=True)
-
-    print("No usable original image found; this article will be skipped.", flush=True)
+    print("No acceptable image available; skipping this article.", flush=True)
     return None
 
 
 # =========================================================
+
 # TELEGRAM PUBLISHING
 # =========================================================
 
@@ -569,7 +564,7 @@ def publish(article):
         print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
         return False
 
-    print("Fetching the original article image...", flush=True)
+    print("Finding a high-quality image relevant to this story...", flush=True)
     image = get_article_image(article)
     if image is None:
         print("Skipping post because no original image is available.", flush=True)
