@@ -461,12 +461,12 @@ def article_page_videos(article_url):
         response = session.get(article_url, timeout=(8, 15), allow_redirects=True)
         response.raise_for_status()
         page = response.text[:1_500_000]
-        candidates = []
         patterns = [
-            r'<meta\\b[^>]*(?:property|name)=["\\'](?:og:video|og:video:url|twitter:player:stream)["\\'][^>]*content=["\\']([^"\\']+)',
-            r'<video\\b[^>]*>.*?<source\\b[^>]*src=["\\']([^"\\']+)',
-            r'<source\\b[^>]*src=["\\']([^"\\']+)["\\'][^>]*type=["\\']video/',
+            r"""<meta\b[^>]*(?:property|name)=["'](?:og:video|og:video:url|twitter:player:stream)["'][^>]*content=["']([^"']+)""",
+            r"""<video\b[^>]*>.*?<source\b[^>]*src=["']([^"']+)""",
+            r"""<source\b[^>]*src=["']([^"']+)["'][^>]*type=["']video/""",
         ]
+        candidates = []
         for pattern in patterns:
             candidates.extend(re.findall(pattern, page, flags=re.IGNORECASE | re.DOTALL))
         return list(dict.fromkeys(urljoin(response.url, html.unescape(url)) for url in candidates))
@@ -701,12 +701,13 @@ def publish(article):
 
         # A second frame is only added when a distinct publisher hero image exists.
         # This avoids generating two near-identical AI pictures just to fill space.
-        for candidate in article_page_images(link)[:5]:
-            second_image = download_quality_image(candidate)
+        if int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 3 == 1:
+            for candidate in article_page_images(link)[:5]:
+                second_image = download_quality_image(candidate)
+                if second_image is not None:
+                    break
             if second_image is not None:
-                break
-        if second_image is not None:
-            print("A second distinct publisher image is available; preparing an album.", flush=True)
+                print("A second distinct publisher image is available; preparing an album.", flush=True)
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
