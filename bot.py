@@ -437,40 +437,40 @@ def generate_ai_image(article):
     }
 
     image_prompt = f"""
-Create a hilarious, high-quality editorial cartoon for
-Fucking AI News.
+Create a funny, highly specific editorial cartoon for the following real AI news story.
+The picture must communicate THIS story at a glance. Do not make a generic AI-themed image.
 
-NEWS STORY:
+ARTICLE HEADLINE:
 {title}
 
-CONTEXT:
-{description[:350]}
+ARTICLE CONTEXT:
+{description[:650]}
 
-MAIN CHARACTER:
-A funny fictional robot mascot with a mischievous grin,
-oversized sunglasses, headphones, and a red baseball cap.
-Give the robot an exaggerated comic expression and cheeky
-personality. It should look like a sarcastic troublemaker.
+FIRST, identify the central subject and event from the headline and context:
+- If a real, publicly known person is named (for example Sam Altman, Elon Musk, Mark Zuckerberg, Jensen Huang, or another public figure), make THAT person the unmistakable main character.
+- Depict the named public figure as a recognizable, humorous editorial caricature, preserving their recognizable face, hairstyle and typical visual features. Do not replace them with a generic robot.
+- Show the person acting out the actual news in a funny visual metaphor. Example: if Sam Altman is announcing a new AI model, show a recognizable caricature of Sam proudly unveiling an absurdly over-the-top robot/model; if the story is about a controversy, show a visual metaphor for that specific controversy without inventing facts.
+- If the story is about a company, product or AI model rather than a person, make its recognizable product, logo-free visual identity, or a fitting fictional character the main subject.
+- Only use the channel's cheeky robot mascot as the main character when no specific person, product or company is central. It can appear as a small sidekick reacting to the story.
 
-VISUAL STYLE:
-- Premium 3D cartoon illustration.
-- Funny, rebellious, slightly crazy personality.
-- Neon red, purple, electric blue and yellow accents.
-- Cinematic lighting and detailed environments.
-- Strong visual storytelling and expressive characters.
-- Use a clever visual metaphor connected to the news.
-- Attractive, memorable, funny and highly shareable.
-- Occasionally include a funny fictional dog or other
-  character if it helps tell the story.
+HUMOR AND COMPOSITION:
+- Make the joke come directly from the actual headline/context, not random slapstick.
+- Use one clear visual gag, exaggerated facial expression and an instantly understandable situation.
+- Make the main subject large, prominent and visually recognizable; avoid tiny distant characters.
+- Premium 3D editorial cartoon, expressive caricature, bold cinematic composition.
+- Neon red, purple, electric blue and yellow accents; mischievous, rebellious energy.
+- Give the scene specific props and background details that reinforce this exact news story.
+- The result should feel like a funny magazine cover illustration, not generic stock art.
 
-IMPORTANT:
-- Keep the image directly related to the actual news.
-- Do not invent scandals or false events involving real people.
-- Use fictional characters for invented comic situations.
-- For tragedies and serious harm, use respectful imagery.
-- No text, captions, logos, signatures or watermarks.
+ACCURACY AND SAFETY:
+- Do not invent actions, scandals, quotes or events and present them as real.
+- Satirical exaggeration is fine, but the joke must be clearly connected to the reported facts.
+- Do not depict a real person committing an unreported crime or misconduct.
+- Treat tragedies, victims and serious harm respectfully; do not make those events into jokes.
+- No text, captions, logos, signatures or watermarks. The headline and channel branding are added separately.
+- Leave the lower third relatively uncluttered for the headline overlay.
 
-Create a polished, eye-catching editorial illustration.
+Create a vivid, story-specific, genuinely funny editorial illustration.
 """
 
     payload = {
