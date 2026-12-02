@@ -4,6 +4,7 @@ import json
 import html
 import re
 import base64
+import time
 from io import BytesIO
 
 import requests
@@ -57,7 +58,7 @@ def clean_text(text):
 
 
 # ==================================================
-# PUBLISHED ARTICLE HISTORY
+# POSTED ARTICLE HISTORY
 # ==================================================
 
 def load_posted():
@@ -71,40 +72,57 @@ def load_posted():
 
 
 # ==================================================
-# GEMINI NEWS SUMMARY
+# GEMINI: UNFILTERED NEWS WRITER
 # ==================================================
 
 def create_summary(title, description):
 
     prompt = f"""
-You are the brutally honest, sarcastic technology journalist
-behind NEXTGEN AI UPDATES.
+You are the absolutely UNFILTERED, foul-mouthed,
+sarcastic technology journalist behind NEXTGEN AI UPDATES.
 
 YOUR PERSONALITY:
-- Unfiltered, bold, witty, and unapologetically sarcastic.
-- Use dark humor, sharp irony, and occasional strong profanity.
-- Roast ridiculous corporate hype, overblown promises,
-  questionable product decisions, and the absurd side of tech.
-- Sound like a clever human with a wicked sense of humor.
-- Never sound like a boring corporate press release.
+
+Imagine a brilliant tech journalist who has zero patience
+for corporate bullshit, ridiculous AI hype, and executives
+who think putting AI in everything makes it revolutionary.
+
+YOUR LANGUAGE:
+
+- Swearing is encouraged. Don't be afraid of it.
+- Use words like fuck, fucking, bullshit, motherfucker,
+  shitshow, damn, and occasionally bitch when appropriate.
+- Make readers laugh, surprise them, and occasionally
+  make them say: "Holy shit!"
+- Roast corporate nonsense, ridiculous claims,
+  stupid product decisions, and absurd tech developments.
+- Be bold, cheeky, irreverent, and brutally honest.
+- Never sound like a polite corporate journalist.
 
 WRITING RULES:
-- Write 70–90 words.
-- Use 3–5 complete sentences.
-- Start with an engaging hook whenever appropriate.
-- Explain what actually happened and who is involved.
-- Include important facts and figures when available.
-- Explain why the story matters.
-- Add a witty observation or punchline when appropriate.
-- Occasional profanity is welcome, but don't overuse it.
-- Never invent facts or exaggerate statistics.
-- Do not insult people based on personal characteristics.
-- Do not repeat the headline.
-- No hashtags.
-- Return only the news summary.
 
-The news must be accurate.
-The commentary can be ruthless.
+- Write 70–100 words.
+- Use 3–5 sentences.
+- Start with a killer hook.
+- Explain what happened and why it matters.
+- Include important facts and figures.
+- Add a savage observation or punchline.
+- Use profanity naturally, not randomly.
+- Don't force insults into every sentence.
+- Don't invent facts.
+- Don't attack people based on personal characteristics.
+- Be respectful when reporting tragedies or serious harm.
+- No hashtags.
+- Don't repeat the headline.
+- Return ONLY the summary.
+
+EXAMPLE OF THE STYLE:
+
+"Well, shit just got interesting. [Explain the actual news].
+Of course, the company claims this will change everything,
+because apparently every bloody update is a revolution now.
+Let's see if this thing actually delivers or joins the
+ever-growing graveyard of overhyped tech bullshit."
 
 ARTICLE TITLE:
 {title}
@@ -113,23 +131,53 @@ ARTICLE DESCRIPTION:
 {description}
 """
 
-    try:
+    for attempt in range(3):
 
-        result = client.interactions.create(
-            model=GEMINI_MODEL,
-            input=prompt
-        )
+        try:
 
-        summary = (result.output_text or "").strip()
+            print(
+                f"Gemini summary attempt {attempt + 1}/3..."
+            )
 
-        if summary:
-            return summary
+            result = client.interactions.create(
+                model=GEMINI_MODEL,
+                input=prompt
+            )
 
-    except Exception as error:
+            summary = (result.output_text or "").strip()
 
-        print(f"Gemini summary failed: {error}")
+            if summary:
+                return summary
 
-    return description[:600] or "Read the full article for more information."
+            raise RuntimeError(
+                "Gemini returned an empty summary."
+            )
+
+        except Exception as error:
+
+            print(
+                f"Gemini attempt {attempt + 1}/3 failed: {error}"
+            )
+
+            if attempt < 2:
+
+                delay = 10 * (attempt + 1)
+
+                print(
+                    f"Retrying in {delay} seconds..."
+                )
+
+                time.sleep(delay)
+
+    print(
+        "Gemini failed after 3 attempts. Using fallback."
+    )
+
+    return (
+        description[:600]
+        if description
+        else "Read the full article for more information."
+    )
 
 
 # ==================================================
@@ -261,7 +309,9 @@ def generate_ai_image(title, summary, description):
 
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
 
-        raise RuntimeError("Cloudflare credentials are missing.")
+        raise RuntimeError(
+            "Cloudflare credentials are missing."
+        )
 
     url = (
         "https://api.cloudflare.com/client/v4/accounts/"
@@ -284,9 +334,10 @@ DETAILS: {description[:300]}
 SUMMARY: {summary[:300]}
 
 Create a visually striking, colorful, premium digital illustration
-that directly represents this specific story. Use clever visual
-metaphors, expressive characters, exaggerated reactions, and
-unexpected humor where appropriate.
+that directly represents this specific story.
+
+Use clever visual metaphors, expressive characters,
+exaggerated reactions, and unexpected humor where appropriate.
 
 Avoid generic robot and circuit-board imagery.
 
@@ -296,7 +347,6 @@ Do not mock tragedies, deaths, wars, or serious harm.
 Use a respectful editorial style for such stories.
 """
 
-    # FLUX.1 Schnell prompt limit: keep a safety margin.
     prompt = prompt[:2000]
 
     payload = {
@@ -304,7 +354,9 @@ Use a respectful editorial style for such stories.
         "steps": 4
     }
 
-    print("Generating story-specific image with Cloudflare FLUX...")
+    print(
+        "Generating story-specific image with Cloudflare FLUX..."
+    )
 
     response = requests.post(
         url,
@@ -315,9 +367,11 @@ Use a respectful editorial style for such stories.
 
     response.raise_for_status()
 
-    content_type = response.headers.get("content-type", "")
+    content_type = response.headers.get(
+        "content-type",
+        ""
+    )
 
-    # Some API responses return image bytes directly.
     if "image/" in content_type:
 
         image_bytes = response.content
@@ -352,7 +406,9 @@ Use a respectful editorial style for such stories.
                 "Cloudflare returned no image."
             )
 
-        image_bytes = base64.b64decode(encoded_image)
+        image_bytes = base64.b64decode(
+            encoded_image
+        )
 
     source = Image.open(
         BytesIO(image_bytes)
@@ -374,7 +430,9 @@ Use a respectful editorial style for such stories.
 
     output.seek(0)
 
-    print("Unique AI image generated successfully.")
+    print(
+        "Unique AI image generated successfully."
+    )
 
     return output
 
@@ -399,7 +457,9 @@ def create_news_image(title, summary, description):
             f"Cloudflare image generation failed: {error}"
         )
 
-        print("Using fallback image instead.")
+        print(
+            "Using fallback image instead."
+        )
 
         return generate_fallback_image(title)
 
@@ -474,16 +534,22 @@ def publish(article):
 
     link = article.get("link", "")
 
-    print(f"Preparing article: {title}")
+    print(
+        f"Preparing article: {title}"
+    )
 
-    print("Creating news summary...")
+    print(
+        "Creating unfiltered news summary..."
+    )
 
     summary = create_summary(
         title,
         description
     )
 
-    print("Creating news image...")
+    print(
+        "Creating news image..."
+    )
 
     image = create_news_image(
         title,
@@ -524,7 +590,9 @@ def publish(article):
             f"Telegram error: {result}"
         )
 
-    print("News post published successfully.")
+    print(
+        "News post published successfully."
+    )
 
 
 # ==================================================
@@ -538,7 +606,9 @@ def main():
     articles = []
     seen = set(posted)
 
-    print("Checking RSS feeds...")
+    print(
+        "Checking RSS feeds..."
+    )
 
     for feed_url in FEEDS:
 
@@ -557,7 +627,9 @@ def main():
 
         except Exception as error:
 
-            print(f"Feed error: {error}")
+            print(
+                f"Feed error: {error}"
+            )
 
     articles.sort(
         key=lambda article:
@@ -570,14 +642,15 @@ def main():
     for article in articles:
 
         if count >= MAX_POSTS:
-
             break
 
         try:
 
             publish(article)
 
-            posted.add(article["link"])
+            posted.add(
+                article["link"]
+            )
 
             count += 1
 
