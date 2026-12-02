@@ -519,36 +519,49 @@ def generate_article_visual(article):
     title = clean_text(article.get("title", "AI news"))
     description = clean_text(article.get("description", ""))[:1200]
     prompt = f"""
-Create a bold, irreverent, photorealistic SATIRICAL EDITORIAL image for this exact technology news story.
+Make ONE unmistakably photorealistic, funny editorial photograph about THIS exact news story.
+This must look like a real photograph shot by a top-tier magazine photographer, NOT an
+illustration, painting, 3D render, abstract design, colorful wallpaper, or generic AI image.
 
-HEADLINE: {title}
-STORY CONTEXT: {description}
+NEWS HEADLINE: {title}
+FACTUAL CONTEXT: {description}
 
-VISUAL ATTITUDE:
-- The image should feel rebellious, mischievous, audacious, and darkly funny — like a brilliant
-  political-satire magazine commissioned a top-tier photo artist after three espressos.
-- Build ONE memorable visual gag or absurd visual metaphor directly from the actual story.
-  Make the subject instantly recognizable from the headline: the relevant product, device,
-  company setting, technology, public event, or real-world consequence.
-- Show the ridiculous tension or irony in the story through the scene itself: an absurd scale,
-  unexpected prop, hilariously over-serious corporate setting, visual contradiction, or bold
-  cinematic composition. Make it feel like a visual punchline, not a generic stock photo.
-- Photorealistic, premium editorial photography, crisp details, expressive composition,
-  bright readable lighting, rich but natural colors, landscape 16:9.
-- Be cheeky and provocative, not bland or polite. The visual can feel outrageous, but must
-  remain directly relevant to the story.
-- No generic robot mascots, glowing AI brains, random circuit boards, generic hooded hackers,
-  or recycled visual concepts. Every article gets a different story-specific idea.
-- No gibberish, fake brand logos, watermarks, or tiny unreadable text. Do not ask the image
-  model to write captions or swear words; the image must work without text.
-- Do not fabricate a real person's likeness or depict a real person doing something they did
-  not do. If a public figure is central, use a symbolic editorial scene rather than a fake
-  photorealistic depiction.
-- For stories involving minors, safety, health, violence, or vulnerable people, keep the image
-  respectful and non-exploitative. Never make victims the punchline; satire may target
-  institutions, corporate spin, or reckless decision-making.
-The result should look like a high-budget, wickedly funny magazine cover image — not childish
-cartoon art and not generic AI slop.
+YOUR CREATIVE TASK:
+1. Identify the main real-world subject of this specific story: the named company, product,
+   device, technology, public event, or concrete consequence.
+2. Invent ONE clear, instantly understandable visual joke about that subject. The joke must
+   be specific to this headline. Show it as a physical scene that a photographer could
+   actually stage: recognizable objects, people where appropriate, a real environment,
+   expressive body language, and one absurd prop or visual contradiction.
+3. Put the story's recognizable subject prominently in the frame. A viewer should understand
+   the connection without reading a caption. Do not settle for vague symbols or generic tech
+   imagery. If the story is about a named product, show that kind of product; if it is about
+   a company, use a plausible company-specific setting and recognizable context without
+   inventing a fake logo.
+4. Make the humor bold, mischievous, slightly outrageous and visually obvious — a wicked
+   satirical magazine photograph, not a polite corporate stock photo. Use absurd scale,
+   awkward situations, deadpan reactions, or ridiculous real-world staging where relevant.
+
+PHOTOGRAPHIC LOOK:
+- True-to-life editorial photography, realistic materials, natural skin and object textures,
+  believable shadows, sharp focus, excellent photographic composition.
+- Bright, clear, well-exposed lighting; rich natural colors, not oversaturated rainbow colors.
+- Landscape 16:9 composition. One coherent scene with a strong focal point.
+- The result must look like an actual funny photograph, not merely a colorful image.
+
+STRICTLY AVOID:
+- Abstract color splashes, gradients, decorative shapes, random neon lights, empty backgrounds.
+- Generic robots, glowing brains, circuit-board patterns, hooded hackers, floating icons,
+  random computers, or the same visual gag used for unrelated stories.
+- Collages, split screens, poster layouts, text, captions, fake logos, watermarks, gibberish.
+- Fake photorealistic depictions of real people or public figures doing things they did not do.
+  If a real person is central, use a symbolic scene with props rather than inventing their likeness.
+- For stories about minors, health, safety, violence, or vulnerable people, keep the image
+  respectful; never make victims the joke.
+
+The image should make someone laugh at the specific absurdity of THIS news story.
+If the concept could fit an unrelated AI headline, it is the wrong concept. Create a new,
+story-specific visual idea every time.
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
@@ -577,7 +590,13 @@ cartoon art and not generic AI slop.
 
 
 def get_article_image(article):
-    """Use a high-quality publisher hero image, otherwise generate a related visual."""
+    """Prefer a custom, photorealistic satirical image; use publisher photo as fallback."""
+    print("Generating a custom funny photograph for this exact story first.", flush=True)
+    generated = generate_article_visual(article)
+    if generated is not None:
+        return generated
+
+    print("AI image generation failed; trying the publisher's original hero image.", flush=True)
     candidates = article_page_images(article["link"])
     candidates.extend(article.get("image_candidates", []))
     candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
@@ -586,11 +605,6 @@ def get_article_image(article):
         image = download_quality_image(image_url)
         if image is not None:
             return image
-
-    print("No suitable high-resolution publisher image; generating a story-specific visual.", flush=True)
-    generated = generate_article_visual(article)
-    if generated is not None:
-        return generated
 
     print("No acceptable image available; skipping this article.", flush=True)
     return None
