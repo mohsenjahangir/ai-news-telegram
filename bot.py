@@ -16,6 +16,8 @@ FEEDS = [
     "https://techcrunch.com/category/artificial-intelligence/feed/",
     "https://openai.com/news/rss.xml",
     "https://blog.google/technology/ai/rss/",
+    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "https://news.mit.edu/rss/topic/artificial-intelligence2",
 ]
 
 def load_posted():
@@ -56,20 +58,28 @@ def main():
         reverse=True
     )
 
-    for article in new_articles[:MAX_POSTS]:
+    count = 0
+
+    for article in new_articles:
+        if count >= MAX_POSTS:
+            break
+
         title = html.escape(clean_text(article.get("title", "AI News")))
-        summary = html.escape(clean_text(article.get("summary", ""))[:500])
+        summary = html.escape(clean_text(
+            article.get("summary", article.get("description", ""))
+        )[:700])
         link = html.escape(article.get("link", ""), quote=True)
 
         message = (
             f"🤖 <b>{title}</b>\n\n"
             f"{summary}\n\n"
-            f"🔗 <a href=\"{link}\">Read more</a>\n\n"
-            f"🚀 NextGen AI Updates"
+            f"🔗 <a href=\"{link}\">Read the full story</a>\n\n"
+            f"🚀 <b>NextGen AI Updates</b>"
         )
 
         send_message(message)
         posted.add(article["link"])
+        count += 1
         print(f"Published: {title}")
 
     with open(POSTED_FILE, "w") as file:
