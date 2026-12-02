@@ -207,6 +207,7 @@ def fetch_news():
                     "description": description,
                     "published_parsed": entry.get("published_parsed"),
                     "image_candidates": rss_image_candidates(entry),
+                    "video_candidates": rss_video_candidates(entry),
                 }
 
                 article["score"] = score_article(article)
@@ -439,6 +440,72 @@ def rss_image_candidates(entry):
     return candidates
 
 
+def rss_video_candidates(entry):
+    """Collect actual video enclosures exposed by the publisher's RSS feed."""
+    candidates = []
+    for item in entry.get("media_content", []) or []:
+        media_type = (item.get("type") or "").lower()
+        url = item.get("url")
+        if url and (media_type.startswith("video/") or re.search(r"\\.(mp4|mov|webm)(?:[?#]|$)", url, re.I)):
+            candidates.append(url)
+    for item in entry.get("links", []) or []:
+        media_type = (item.get("type") or "").lower()
+        if item.get("rel") == "enclosure" and media_type.startswith("video/") and item.get("href"):
+            candidates.append(item["href"])
+    return list(dict.fromkeys(candidates))
+
+
+def article_page_videos(article_url):
+    """Find publisher-embedded videos; never invent or search for unrelated clips."""
+    try:
+        response = session.get(article_url, timeout=(8, 15), allow_redirects=True)
+        response.raise_for_status()
+        page = response.text[:1_500_000]
+        candidates = []
+        patterns = [
+            r'<meta\\b[^>]*(?:property|name)=["\\'](?:og:video|og:video:url|twitter:player:stream)["\\'][^>]*content=["\\']([^"\\']+)',
+            r'<video\\b[^>]*>.*?<source\\b[^>]*src=["\\']([^"\\']+)',
+            r'<source\\b[^>]*src=["\\']([^"\\']+)["\\'][^>]*type=["\\']video/',
+        ]
+        for pattern in patterns:
+            candidates.extend(re.findall(pattern, page, flags=re.IGNORECASE | re.DOTALL))
+        return list(dict.fromkeys(urljoin(response.url, html.unescape(url)) for url in candidates))
+    except requests.RequestException as error:
+        print(f"Could not inspect article page for video: {error}", flush=True)
+        return []
+
+
+def download_article_video(video_url):
+    """Download a real publisher video within a conservative upload-size limit."""
+    try:
+        response = session.get(video_url, timeout=(10, 40), stream=True, allow_redirects=True)
+        response.raise_for_status()
+        content_type = response.headers.get("content-type", "").lower()
+        if not (content_type.startswith("video/") or re.search(r"\\.mp4(?:[?#]|$)", video_url, re.I)):
+            print(f"Skipping non-video media: {content_type}", flush=True)
+            return None
+        chunks = []
+        total = 0
+        for chunk in response.iter_content(chunk_size=1024 * 1024):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > 20 * 1024 * 1024:
+                print("Skipping publisher video larger than 20 MB.", flush=True)
+                return None
+            chunks.append(chunk)
+        if total < 100_000:
+            print("Skipping unusually small video file.", flush=True)
+            return None
+        output = BytesIO(b"".join(chunks))
+        output.seek(0)
+        print(f"Accepted publisher video ({total // (1024 * 1024)} MB).", flush=True)
+        return output
+    except requests.RequestException as error:
+        print(f"Could not download publisher video: {error}", flush=True)
+        return None
+
+
 def article_page_images(article_url):
     """Return publisher hero images, prioritizing Open Graph metadata."""
     try:
@@ -566,6 +633,18 @@ of THIS story's absurdity, with a clear subject and a memorable visual punchline
         return None
 
 
+def get_article_video(article):
+    candidates = article_page_videos(article["link"])
+    candidates.extend(article.get("video_candidates", []))
+    candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
+    for video_url in candidates[:4]:
+        print(f"Checking publisher video: {video_url}", flush=True)
+        video = download_article_video(video_url)
+        if video is not None:
+            return video
+    return None
+
+
 def get_article_image(article):
     """Prefer a custom, photorealistic satirical image; use publisher photo as fallback."""
     print("Generating a custom funny photograph for this exact story first.", flush=True)
@@ -605,10 +684,29 @@ def publish(article):
         return False
 
     print("Finding a high-quality image relevant to this story...", flush=True)
-    image = get_article_image(article)
-    if image is None:
-        print("Skipping post because no original image is available.", flush=True)
-        return False
+    # Use an actual publisher video occasionally, not on every post.
+    # A stable URL hash keeps the choice reproducible between workflow runs.
+    video = None
+    if int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 == 0:
+        print("This story is eligible for a video post; checking publisher embeds.", flush=True)
+        video = get_article_video(article)
+
+    image = None
+    second_image = None
+    if video is None:
+        image = get_article_image(article)
+        if image is None:
+            print("Skipping post because no acceptable image is available.", flush=True)
+            return False
+
+        # A second frame is only added when a distinct publisher hero image exists.
+        # This avoids generating two near-identical AI pictures just to fill space.
+        for candidate in article_page_images(link)[:5]:
+            second_image = download_quality_image(candidate)
+            if second_image is not None:
+                break
+        if second_image is not None:
+            print("A second distinct publisher image is available; preparing an album.", flush=True)
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
@@ -630,44 +728,49 @@ def publish(article):
 
     caption = prefix + safe_summary + footer
 
-    telegram_url = (
-        f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
-    )
-
-    image.seek(0)
-
-    files = {
-        "photo": ("original-news-photo.jpg", image, "image/jpeg"),
-    }
-
-    data = {
-        "chat_id": CHANNEL,
-        "caption": caption,
-        "parse_mode": "HTML",
-    }
-
     try:
-        print("Sending post to Telegram...", flush=True)
-
-        response = session.post(
-            telegram_url,
-            data=data,
-            files=files,
-            timeout=(10, 30),
-        )
+        if video is not None:
+            print("Publishing this story as a Telegram video...", flush=True)
+            video.seek(0)
+            response = session.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendVideo",
+                data={"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML"},
+                files={"video": ("publisher-news-video.mp4", video, "video/mp4")},
+                timeout=(15, 90),
+            )
+        elif second_image is not None:
+            print("Publishing a two-photo Telegram album...", flush=True)
+            image.seek(0)
+            second_image.seek(0)
+            media = [
+                {"type": "photo", "media": "attach://photo1", "caption": caption, "parse_mode": "HTML"},
+                {"type": "photo", "media": "attach://photo2"},
+            ]
+            response = session.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMediaGroup",
+                data={"chat_id": CHANNEL, "media": json.dumps(media)},
+                files={
+                    "photo1": ("story-image.jpg", image, "image/jpeg"),
+                    "photo2": ("publisher-image.jpg", second_image, "image/jpeg"),
+                },
+                timeout=(15, 60),
+            )
+        else:
+            print("Publishing a single-photo Telegram post...", flush=True)
+            image.seek(0)
+            response = session.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
+                data={"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML"},
+                files={"photo": ("story-image.jpg", image, "image/jpeg")},
+                timeout=(10, 45),
+            )
 
         response.raise_for_status()
-
         result = response.json()
-
         if not result.get("ok"):
             raise RuntimeError(f"Telegram error: {result}")
 
-        print(
-            f"{CHANNEL_NAME} post published successfully.",
-            flush=True,
-        )
-
+        print(f"{CHANNEL_NAME} post published successfully.", flush=True)
         return True
 
     except Exception as error:
