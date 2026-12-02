@@ -23,6 +23,9 @@ GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN")
 
+CHANNEL_NAME = "Fucking AI News"
+CHANNEL_USERNAME = "@FuckingAINews"
+
 GEMINI_MODEL = "gemini-3.8-flash"
 IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
@@ -194,7 +197,6 @@ def fetch_news():
                 }
 
                 article["score"] = score_article(article)
-
                 articles.append(article)
 
         except Exception as error:
@@ -210,14 +212,11 @@ def fetch_news():
 
     print(f"Found {len(articles)} articles.")
 
-    if articles:
-        print("Top news candidates:")
-
-        for article in articles[:5]:
-            print(
-                f"Score: {article['score']} | "
-                f"{article['title']}"
-            )
+    for article in articles[:5]:
+        print(
+            f"Score: {article['score']} | "
+            f"{article['title']}"
+        )
 
     return articles
 
@@ -232,7 +231,7 @@ def create_summary(article):
 
     prompt = f"""
 You are an absolutely UNFILTERED, foul-mouthed, sarcastic
-technology journalist writing for a funny AI news channel.
+technology journalist writing for Fucking AI News.
 
 Your job is to turn the following news into an entertaining,
 sharp, hilarious, and informative Telegram post.
@@ -291,7 +290,6 @@ No title, no hashtags, no explanations.
 
             if attempt < 2:
                 wait_time = 10 * (attempt + 1)
-
                 print(f"Retrying in {wait_time} seconds...")
                 time.sleep(wait_time)
 
@@ -336,14 +334,14 @@ def create_fallback_image(title):
 
     draw.text(
         (70, 260),
-        "NEXTGEN AI",
+        "FUCKING AI NEWS",
         font=font,
         fill=(255, 255, 255),
     )
 
     draw.text(
         (70, 335),
-        "THE FUTURE IS WEIRD.",
+        "NO CORPORATE BULLSHIT.",
         font=font,
         fill=(255, 190, 80),
     )
@@ -381,7 +379,7 @@ def generate_ai_image(article):
 
     image_prompt = f"""
 Create a spectacular, scroll-stopping editorial illustration
-for a funny, provocative, premium AI technology news channel.
+for Fucking AI News, a funny and provocative AI news channel.
 
 NEWS STORY:
 {title}
@@ -393,12 +391,12 @@ VISUAL STYLE:
 - Sexy, glamorous, playful, and mischievous.
 - Beautiful adult fictional characters with fashionable outfits.
 - Attractive faces, expressive eyes, confident poses.
-- Stylish dresses, luxury fashion, and futuristic clothing.
+- Stylish dresses, luxury fashion, futuristic clothing.
 - Tasteful sensuality and cheeky visual humor.
 - Flirty interactions, jealousy, romantic misunderstandings,
   and absurd relationship comedy when relevant to the story.
 - Exaggerated facial expressions and dramatic body language.
-- Cinematic lighting, rich colors, and premium composition.
+- Cinematic lighting, rich colors, premium composition.
 - Sophisticated adult humor, never explicit sexual content.
 - Make the image visually irresistible and memorable.
 
@@ -508,12 +506,13 @@ def publish(article):
 
     safe_title = html.escape(title)
     safe_summary = html.escape(summary)
-
     safe_link = html.escape(link, quote=True)
 
     footer = (
-        f"\n\n🔥 <b>NextGen AI Updates</b>\n"
-        f'🔗 <a href="{safe_link}">Read the full story</a>'
+        f"\n\n🔥 <b>{CHANNEL_NAME}</b>\n"
+        f'🔗 <a href="{safe_link}">Read the full story</a>\n'
+        f'📢 <a href="https://t.me/FuckingAINews">'
+        f"Join the channel</a>"
     )
 
     caption = (
@@ -568,7 +567,7 @@ def publish(article):
         if not result.get("ok"):
             raise RuntimeError(f"Telegram error: {result}")
 
-        print("News post published successfully.")
+        print(f"{CHANNEL_NAME} post published successfully.")
 
         return True
 
