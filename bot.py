@@ -254,63 +254,44 @@ CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 def build_summary_prompt(title, description):
     return f"""
-You are the lead comedy writer and tech reporter for "Fucking AI News".
-Your job is NOT to make a normal news summary and sprinkle the word "fuck" on it.
-Write a genuinely entertaining mini news story: sharp observation, clever comparison,
-unexpected punchline, and accurate reporting.
+You write the news for FUCKING AI NEWS: a brutally funny, sharp-tongued technology channel.
+You are a comedy writer who understands the technology, not a bot that adds random swear words.
 
-SOURCE MATERIAL (the ONLY source of facts):
+SOURCE FACTS — do not go beyond these:
 HEADLINE: {title}
 ARTICLE: {description[:4000]}
 
-FIRST, privately identify:
-1. What is the actual news?
-2. What is the most absurd, ironic, surprising, or ridiculous part of it?
-3. What everyday comparison, witty angle, or pointed observation makes that absurdity funny?
-Then write the post. Do not show this analysis.
+WRITE A MINI STORY, NOT A PRESS RELEASE:
+- Open with a surprising, story-specific joke. Make the reader stop scrolling.
+- Explain the actual announcement in plain, accurate English. Name the product, what it does,
+  and the important concrete details.
+- End with a proper punchline: unexpected, visual, savage, and connected to the story.
+- Target 55–80 words in 3–5 short sentences.
+- Use 1–3 well-placed strong swear words when they make the writing funnier. Fuck, shit,
+  bullshit, bastard, dumbass are allowed. Profanity should land like a punchline, not seasoning.
+- Be irreverent, cheeky, audacious and a little outrageous. Roast corporate nonsense,
+  ridiculous product claims, bureaucracy, hype, and bad decisions.
+- Use a fresh comedic premise for every article. No repeated templates, metaphors, or endings.
+- Make the humor understandable to an ordinary reader. Avoid tech jargon unless explained.
 
-COMEDY RULES — THIS CHANNEL IS NOT A CORPORATE PRESS RELEASE:
-- Be specific. The joke must come from THIS story, not generic AI jokes.
-- The voice is aggressively irreverent: savage sarcasm, dark wit, cheeky insults aimed at
-  products, executives' public decisions, corporate nonsense, hype, and bureaucracy.
-- Strong profanity is welcome and expected when it improves the joke. Aim for roughly 1–3
-  natural swear words per post when appropriate: fuck, fucking, shit, bullshit, dumbass,
-  hell, bastard. Do not turn every sentence into a swear-word dump.
-- Make the punchline genuinely sharp. Roast the absurdity of the actual announcement.
-  Use unexpected comparisons, biting irony, ridiculous but clearly figurative exaggeration.
-- Give every story its own comedic angle. Never recycle the same opening, metaphor, or punchline.
-- Ban lazy filler: "because apparently...", "well, that's cheerful", "about damn time",
-  "the future is here", "game changer", "another day in AI", and interchangeable jokes.
-- Sound like a brutally funny, informed friend explaining the news at 1 a.m. — not a PR intern
-  who discovered the word "damn" five minutes ago.
-- Do not invent motives, quotes, numbers, consequences, or details absent from the source.
-- Explain the real development clearly. Comedy must not distort the facts.
-- For serious stories involving safety, health, violence, minors, or vulnerable people, do NOT
-  insult victims or make the harm funny. Keep the facts sober; direct any bite at institutional
-  failures, corporate spin, bureaucracy, or reckless decisions.
-- If there is no honest funny angle, use concise, sharp dry sarcasm rather than fake outrage.
+NEVER:
+- Write generic filler such as "because apparently", "about damn time", "the future is here",
+  "game changer", "another day in AI", "what could possibly go wrong", or "AI is changing everything".
+- Invent facts, quotes, motives, statistics, product features, or consequences.
+- Make a joke out of patients, victims, vulnerable people, illness, injury, or real suffering.
+  For healthcare stories, roast paperwork, broken systems, corporate bureaucracy, and admin hell.
+- Pretend a product is already generally available if the source says preview or limited release.
+- Sound like a sanitized corporate social-media manager.
 
-STRUCTURE:
-- 3 to 5 short sentences, around 50–85 words.
-- Sentence 1: a distinctive hook with a real comedic angle tied to this story.
-- Middle: clearly explain what happened and the important specifics.
-- Final sentence: land a memorable punchline or sharp observation. Do not add a generic moral.
-- Return ONLY the post. No headline, links, hashtags, greeting, or call to action.
-
-QUALITY TEST BEFORE ANSWERING:
-Would this sound funny if read aloud to a friend?
-Could the opening and punchline fit dozens of unrelated AI stories? If yes, rewrite them.
-Is every factual claim supported by the source? If not, remove it.
-
-VOICE EXAMPLE (style only; do not copy wording or facts):
-"OpenAI is teaming up with a nuclear weapons lab. That's the sort of partnership announcement
-that makes you read the headline twice and put your coffee down. The two are studying whether
-powerful AI models could create biological risks. Finally, a research project where 'let's see
-what this thing can do' is probably not the phrase anyone wants to hear."
-
-Now write one original, funny, factually grounded post.
+QUALITY CONTROL:
+Before returning the post, silently check:
+1. Is the hook funny specifically because of THIS story?
+2. Is the real announcement clear and factually supported?
+3. Is the last line a real punchline, not a bland summary?
+4. Could this exact joke fit another unrelated AI story? If yes, rewrite it.
+5. Does every swear word earn its place? Remove any that do not.
+Return ONLY the finished mini story. No headline, links, hashtags, greeting, or call to action.
 """
-
 
 def generate_with_cloudflare(prompt):
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
@@ -519,49 +500,45 @@ def generate_article_visual(article):
     title = clean_text(article.get("title", "AI news"))
     description = clean_text(article.get("description", ""))[:1200]
     prompt = f"""
-Make ONE unmistakably photorealistic, funny editorial photograph about THIS exact news story.
-This must look like a real photograph shot by a top-tier magazine photographer, NOT an
-illustration, painting, 3D render, abstract design, colorful wallpaper, or generic AI image.
+Create a genuinely funny, photorealistic editorial photograph for this exact news story.
+This is NOT a generic technology illustration and NOT a colorful abstract background.
 
-NEWS HEADLINE: {title}
-FACTUAL CONTEXT: {description}
+NEWS: {title}
+STORY DETAILS: {description}
 
-YOUR CREATIVE TASK:
-1. Identify the main real-world subject of this specific story: the named company, product,
-   device, technology, public event, or concrete consequence.
-2. Invent ONE clear, instantly understandable visual joke about that subject. The joke must
-   be specific to this headline. Show it as a physical scene that a photographer could
-   actually stage: recognizable objects, people where appropriate, a real environment,
-   expressive body language, and one absurd prop or visual contradiction.
-3. Put the story's recognizable subject prominently in the frame. A viewer should understand
-   the connection without reading a caption. Do not settle for vague symbols or generic tech
-   imagery. If the story is about a named product, show that kind of product; if it is about
-   a company, use a plausible company-specific setting and recognizable context without
-   inventing a fake logo.
-4. Make the humor bold, mischievous, slightly outrageous and visually obvious — a wicked
-   satirical magazine photograph, not a polite corporate stock photo. Use absurd scale,
-   awkward situations, deadpan reactions, or ridiculous real-world staging where relevant.
+First invent one concrete visual gag that only makes sense for this headline. Then photograph
+that scene as if it were commissioned by a fearless, irreverent magazine.
 
-PHOTOGRAPHIC LOOK:
-- True-to-life editorial photography, realistic materials, natural skin and object textures,
-  believable shadows, sharp focus, excellent photographic composition.
-- Bright, clear, well-exposed lighting; rich natural colors, not oversaturated rainbow colors.
-- Landscape 16:9 composition. One coherent scene with a strong focal point.
-- The result must look like an actual funny photograph, not merely a colorful image.
+MAKE THE STORY VISUALLY OBVIOUS:
+- Show the actual subject or a highly recognizable real-world setting from the story.
+- Use real people, believable expressions, physical objects, and a coherent environment
+  whenever the story naturally calls for them.
+- Make the joke readable in one second: an absurd but believable situation, ridiculous prop,
+  visual contradiction, or deadpan human reaction.
+- For healthcare administration stories, for example, show the absurd burden of forms,
+  insurance paperwork, disconnected systems, or a ridiculous administrative bottleneck —
+  never make patients or illness the joke.
+- For a product launch, show the product itself or a believable use scene. Do not substitute
+  a generic robot or random computer for the actual product.
+- Make the concept specific to THIS article. Never reuse a generic visual gag.
 
-STRICTLY AVOID:
-- Abstract color splashes, gradients, decorative shapes, random neon lights, empty backgrounds.
-- Generic robots, glowing brains, circuit-board patterns, hooded hackers, floating icons,
-  random computers, or the same visual gag used for unrelated stories.
-- Collages, split screens, poster layouts, text, captions, fake logos, watermarks, gibberish.
-- Fake photorealistic depictions of real people or public figures doing things they did not do.
-  If a real person is central, use a symbolic scene with props rather than inventing their likeness.
-- For stories about minors, health, safety, violence, or vulnerable people, keep the image
-  respectful; never make victims the joke.
+PHOTOGRAPHY:
+- Looks like a real, high-end editorial photograph taken with a professional camera.
+- Realistic skin, hands, objects, materials, lighting, reflections, and perspective.
+- Bright, clear exposure; natural rich colors; crisp details; strong composition.
+- Landscape 16:9. One coherent photograph, not a collage.
+- Humor should be bold, cheeky, slightly outrageous, and instantly understandable.
 
-The image should make someone laugh at the specific absurdity of THIS news story.
-If the concept could fit an unrelated AI headline, it is the wrong concept. Create a new,
-story-specific visual idea every time.
+ABSOLUTELY NO:
+- Abstract colorful shapes, gradients, neon wallpaper, random glowing icons, circuit boards.
+- Generic robots, glowing brains, hooded hackers, meaningless floating screens.
+- Cartoon, illustration, 3D render, poster art, collage, split screen, stock-photo blandness.
+- Fake logos, gibberish, watermarks, captions, or text inside the image.
+- Fake likenesses of real public figures or fabricated scenes involving them.
+- Exploitation or mockery of patients, victims, minors, or vulnerable people.
+
+If the image could accompany 100 unrelated AI stories, it has failed. Make it a funny photograph
+of THIS story's absurdity, with a clear subject and a memorable visual punchline.
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
