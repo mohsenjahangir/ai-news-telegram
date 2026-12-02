@@ -3,9 +3,17 @@ import os
 import json
 import html
 import re
+import random
+import hashlib
+from io import BytesIO
+
 import requests
 import feedparser
+from PIL import Image, ImageDraw, ImageFont
 from google import genai
+
+
+# ---------------- CONFIGURATION ----------------
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
@@ -26,6 +34,15 @@ FEEDS = [
 ]
 
 
+# ---------------- TEXT CLEANING ----------------
+
+def clean_text(text):
+    text = re.sub(r"<[^>]+>", "", text or "")
+    return html.unescape(text).strip()
+
+
+# ---------------- POSTED ARTICLES ----------------
+
 def load_posted():
     try:
         with open(POSTED_FILE) as file:
@@ -34,13 +51,14 @@ def load_posted():
         return set()
 
 
-def clean_text(text):
-    text = re.sub(r"<[^>]+>", "", text or "")
-    return html.unescape(text).strip()
-
+# ---------------- AI SUMMARY ----------------
 
 def create_summary(title, description):
-    source_text = f"Title: {title}\nArticle description: {description}"
+
+    source_text = (
+        f"Title: {title}\n"
+        f"Article description: {description}"
+    )
 
     prompt = f"""
 You are a professional technology journalist writing for an AI news channel.
@@ -53,7 +71,7 @@ Requirements:
 - Explain what happened and who is involved.
 - Include important details, figures, and developments when available.
 - Explain why this news matters to AI users, businesses, or the technology industry.
-- Provide useful context without repeating the same information.
+- Provide useful context without repeating information.
 - Use clear, natural, professional English.
 - Do not invent facts or add unsupported information.
 - Do not write a headline or hashtags.
@@ -78,117 +96,391 @@ Article:
         print(f"Gemini summary failed: {error}")
 
     print("Using original RSS description instead.")
-    return description[:600]
+    return description[:600] or "Read the full article for more information."
 
 
-def get_image(article):
-    for item in article.get("media_content", []):
-        if item.get("url"):
-            return item["url"]
+# ---------------- IMAGE GENERATION ----------------
 
-    for item in article.get("media_thumbnail", []):
-        if item.get("url"):
-            return item["url"]
+def get_font(size, bold=False):
 
-    for item in article.get("enclosures", []):
-        if item.get("type", "").startswith("image/"):
-            return item.get("href") or item.get("url")
+    font_paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+        if bold else
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 
-    content = article.get("summary", "")
-    match = re.search(r'<img[^>]+src=["\']([^"\']+)', content)
+        "C:/Windows/Fonts/arialbd.ttf"
+        if bold else
+        "C:/Windows/Fonts/arial.ttf",
+    ]
 
-    return match.group(1) if match else None
+    for path in font_paths:
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            continue
+
+    return ImageFont.load_default()
 
 
-def publish(article):
-    raw_title = clean_text(article.get("title", "AI News"))
+def wrap_text(draw, text, font, max_width):
 
-    raw_description = clean_text(
-        article.get("summary", article.get("description", ""))
-    )
+    words = text.split()
+    lines = []
+    current_line = ""
 
-    summary = create_summary(raw_title, raw_description)
+    for word in words:
 
-    title = html.escape(raw_title)
-    summary = html.escape(summary)
-
-    link = html.escape(article.get("link", ""), quote=True)
-
-    caption = (
-        f"🤖 <b>{title}</b>\n\n"
-        f"{summary}\n\n"
-        f'🔗 <a href="{link}">Read the full story</a>\n\n'
-        f"🚀 <b>NextGen AI Updates</b>"
-    )
-
-    image = get_image(article)
-
-    if image:
-        response = requests.post(
-            f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
-            data={
-                "chat_id": CHANNEL,
-                "photo": image,
-                "caption": caption,
-                "parse_mode": "HTML"
-            },
-            timeout=30
+        test_line = (
+            f"{current_line} {word}".strip()
         )
 
-        if response.ok and response.json().get("ok"):
-            return
+        width = draw.textbbox(
+            (0, 0),
+            test_line,
+            font=font
+        )[2]
 
-        print("Image unavailable. Sending text instead.")
+        if width <= max_width:
+            current_line = test_line
+        else:
+            if current_line:
+                lines.append(current_line)
+
+            current_line = word
+
+    if current_line:
+        lines.append(current_line)
+
+    return lines
+
+
+def generate_news_image(title):
+
+    width = 1200
+    height = 675
+
+    image = Image.new(
+        "RGB",
+        (width, height)
+    )
+
+    draw = ImageDraw.Draw(image)
+
+    # Dark blue gradient background
+    for y in range(height):
+
+        ratio = y / height
+
+        r = int(8 + ratio * 8)
+        g = int(13 + ratio * 8)
+        b = int(35 + ratio * 25)
+
+        draw.line(
+            (0, y, width, y),
+            fill=(r, g, b)
+        )
+
+    # Deterministic decorative network
+    seed = int(
+        hashlib.sha256(
+            title.encode("utf-8")
+        ).hexdigest()[:8],
+        16
+    )
+
+    rng = random.Random(seed)
+
+    points = []
+
+    for _ in range(24):
+
+        x = rng.randint(650, 1150)
+        y = rng.randint(60, 610)
+
+        points.append((x, y))
+
+    # Connecting lines
+    for i, point in enumerate(points):
+
+        for other in points[i + 1:]:
+
+            dx = point[0] - other[0]
+            dy = point[1] - other[1]
+
+            if dx * dx + dy * dy < 150 * 150:
+
+                draw.line(
+                    [point, other],
+                    fill=(35, 75, 135),
+                    width=2
+                )
+
+    # Glowing network nodes
+    for x, y in points:
+
+        draw.ellipse(
+            (x - 5, y - 5, x + 5, y + 5),
+            fill=(75, 170, 255)
+        )
+
+    # Decorative circles
+    draw.ellipse(
+        (850, 100, 1250, 500),
+        outline=(35, 85, 155),
+        width=3
+    )
+
+    draw.ellipse(
+        (920, 170, 1180, 430),
+        outline=(45, 105, 180),
+        width=2
+    )
+
+    # Top branding
+    brand_font = get_font(25, bold=True)
+
+    draw.text(
+        (65, 48),
+        "NEXTGEN AI UPDATES",
+        font=brand_font,
+        fill=(100, 190, 255)
+    )
+
+    # Small accent line
+    draw.rounded_rectangle(
+        (65, 100, 230, 107),
+        radius=4,
+        fill=(70, 155, 255)
+    )
+
+    # Headline
+    headline_font = get_font(53, bold=True)
+
+    lines = wrap_text(
+        draw,
+        title,
+        headline_font,
+        760
+    )
+
+    # Limit to four lines
+    if len(lines) > 4:
+        lines = lines[:4]
+        lines[-1] = lines[-1].rstrip(".,") + "..."
+
+    y_position = 175
+
+    for line in lines:
+
+        draw.text(
+            (65, y_position),
+            line,
+            font=headline_font,
+            fill=(245, 248, 255),
+            stroke_width=1,
+            stroke_fill=(245, 248, 255)
+        )
+
+        y_position += 75
+
+    # Bottom label
+    footer_font = get_font(20)
+
+    draw.text(
+        (65, 605),
+        "ARTIFICIAL INTELLIGENCE  •  TECHNOLOGY  •  INNOVATION",
+        font=footer_font,
+        fill=(130, 155, 190)
+    )
+
+    # Save image in memory
+    output = BytesIO()
+
+    image.save(
+        output,
+        format="JPEG",
+        quality=92
+    )
+
+    output.seek(0)
+
+    return output
+
+
+# ---------------- TELEGRAM PUBLISHING ----------------
+
+def send_message(text):
 
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
         data={
             "chat_id": CHANNEL,
-            "text": caption,
+            "text": text,
             "parse_mode": "HTML",
-            "disable_web_page_preview": False
+            "disable_web_page_preview": True
         },
         timeout=30
     )
 
     response.raise_for_status()
 
+    result = response.json()
+
+    if not result.get("ok"):
+        raise RuntimeError(result)
+
+
+def publish(article):
+
+    title = clean_text(
+        article.get("title", "AI News")
+    )
+
+    description = clean_text(
+        article.get(
+            "summary",
+            article.get("description", "")
+        )
+    )
+
+    link = article.get("link", "")
+
+    print("Creating AI summary...")
+    summary = create_summary(title, description)
+
+    print("Generating original news graphic...")
+    image = generate_news_image(title)
+
+    safe_title = html.escape(title)
+    safe_summary = html.escape(summary)
+    safe_link = html.escape(link, quote=True)
+
+    caption = (
+        f"🤖 <b>{safe_title}</b>\n\n"
+        f"🚀 <b>NextGen AI Updates</b>"
+    )
+
+    # Upload our own generated image to Telegram
+    photo_response = requests.post(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
+        data={
+            "chat_id": CHANNEL,
+            "caption": caption,
+            "parse_mode": "HTML"
+        },
+        files={
+            "photo": (
+                "nextgen-ai-news.jpg",
+                image,
+                "image/jpeg"
+            )
+        },
+        timeout=60
+    )
+
+    photo_ok = False
+
+    try:
+        photo_ok = (
+            photo_response.ok
+            and photo_response.json().get("ok")
+        )
+    except ValueError:
+        pass
+
+    if not photo_ok:
+        print("Image upload failed:")
+        print(photo_response.text)
+
+        # Fall back to a text-only post
+        message = (
+            f"🤖 <b>{safe_title}</b>\n\n"
+            f"{safe_summary}\n\n"
+            f'🔗 <a href="{safe_link}">Read the full story</a>\n\n'
+            f"🚀 <b>NextGen AI Updates</b>"
+        )
+
+        send_message(message)
+        return
+
+    # Send the detailed summary separately
+    message = (
+        f"{safe_summary}\n\n"
+        f'🔗 <a href="{safe_link}">Read the full story</a>'
+    )
+
+    send_message(message)
+
+
+# ---------------- MAIN ----------------
 
 def main():
+
     posted = load_posted()
+
     articles = []
     seen = set(posted)
 
+    print("Checking RSS feeds...")
+
     for feed_url in FEEDS:
-        feed = feedparser.parse(feed_url)
 
-        for article in feed.entries:
-            link = article.get("link", "")
+        try:
+            feed = feedparser.parse(feed_url)
 
-            if link and link not in seen:
-                articles.append(article)
-                seen.add(link)
+            for article in feed.entries:
+
+                link = article.get("link", "")
+
+                if link and link not in seen:
+
+                    articles.append(article)
+                    seen.add(link)
+
+        except Exception as error:
+            print(f"Feed error: {error}")
 
     articles.sort(
-        key=lambda a: a.get("published_parsed") or (0,),
+        key=lambda article:
+            article.get("published_parsed") or (0,),
         reverse=True
     )
 
     count = 0
 
     for article in articles:
+
         if count >= MAX_POSTS:
             break
 
-        publish(article)
+        try:
 
-        posted.add(article["link"])
-        count += 1
+            publish(article)
 
-        print("Published:", article.get("title", "AI News"))
+            posted.add(article["link"])
+            count += 1
+
+            print(
+                "Successfully published:",
+                article.get("title", "AI News")
+            )
+
+        except Exception as error:
+
+            print(
+                "Publishing failed:",
+                article.get("title", "AI News"),
+                error
+            )
 
     with open(POSTED_FILE, "w") as file:
-        json.dump(list(posted), file)
+
+        json.dump(
+            list(posted),
+            file
+        )
+
+    print(f"Finished. Published {count} article(s).")
 
 
 if __name__ == "__main__":
