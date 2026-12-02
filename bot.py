@@ -351,70 +351,59 @@ STYLE:
 # FALLBACK IMAGE
 # =========================================================
 
+def short_image_headline(title):
+    """Create a compact overlay from the real article headline."""
+    words = clean_text(title).split()
+    if len(words) > 6:
+        return " ".join(words[:6]).rstrip(" ,:;") + "..."
+    return " ".join(words)
+
+
 def add_image_branding(image, title):
-    """Overlay the real story headline and channel identity on every image."""
+    """Add a small, readable headline and channel name without hiding the photo."""
     image = ImageOps.fit(image.convert("RGB"), (1200, 675),
                          method=Image.Resampling.LANCZOS)
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    draw.rounded_rectangle((32, 365, 1168, 638), radius=26,
-                           fill=(7, 8, 18, 218),
-                           outline=(255, 65, 85, 230), width=3)
+
+    # A narrow translucent footer only; most of the photograph stays visible.
+    draw.rectangle((0, 574, 1200, 675), fill=(0, 0, 0, 155))
     try:
-        headline_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 39)
-        brand_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 27)
-        handle_font = ImageFont.truetype("DejaVuSans.ttf", 23)
+        headline_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 31)
+        brand_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 23)
     except OSError:
-        headline_font = brand_font = handle_font = ImageFont.load_default()
+        headline_font = brand_font = ImageFont.load_default()
 
-    # Show the actual article headline, not an invented claim.
-    words, lines, current = clean_text(title).split(), [], ""
-    for word in words:
-        candidate = (current + " " + word).strip()
-        if len(candidate) > 38 and current:
-            lines.append(current)
-            current = word
-        else:
-            current = candidate
-    if current:
-        lines.append(current)
-    if len(lines) > 3:
-        lines = lines[:3]
-        lines[2] = lines[2].rstrip(" .") + "..."
-
-    y = 390
-    for line in lines:
-        draw.text((64, y), line, font=headline_font,
-                  fill=(255, 255, 255, 255))
-        y += 51
-    draw.text((64, 575), "FUCKING AI NEWS", font=brand_font,
-              fill=(255, 205, 55, 255))
-    draw.text((825, 580), "@FuckingAINews", font=handle_font,
-              fill=(235, 235, 245, 255))
+    headline = short_image_headline(title)
+    draw.text((42, 590), headline, font=headline_font,
+              fill=(255, 255, 255, 255), stroke_width=1,
+              stroke_fill=(0, 0, 0, 180))
+    draw.text((42, 640), "FUCKING AI NEWS", font=brand_font,
+              fill=(255, 205, 55, 255), stroke_width=1,
+              stroke_fill=(0, 0, 0, 180))
 
     branded = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
     output = BytesIO()
-    branded.save(output, format="JPEG", quality=91)
+    branded.save(output, format="JPEG", quality=92)
     output.seek(0)
     return output
 
 
 def create_fallback_image(title):
-    image = Image.new("RGB", (1200, 675), (20, 15, 35))
+    # Bright, clean fallback rather than a dark cartoon.
+    image = Image.new("RGB", (1200, 675), (225, 235, 242))
     draw = ImageDraw.Draw(image)
-    draw.ellipse((760, -240, 1420, 420), fill=(100, 30, 130))
-    draw.ellipse((-220, 390, 430, 1040), fill=(130, 25, 40))
-    # A comic robot keeps fallback posts on-brand.
-    draw.rounded_rectangle((430, 85, 770, 390), radius=85, fill=(75, 88, 120))
-    draw.rounded_rectangle((480, 175, 720, 270), radius=28, fill=(12, 15, 28))
-    draw.ellipse((520, 200, 575, 245), fill=(80, 220, 255))
-    draw.ellipse((625, 200, 680, 245), fill=(80, 220, 255))
-    draw.arc((535, 255, 675, 350), 10, 170, fill=(255, 205, 55), width=9)
-    draw.rounded_rectangle((510, 55, 690, 125), radius=18, fill=(220, 35, 55))
+    draw.ellipse((690, 45, 1120, 475), fill=(90, 185, 210))
+    draw.ellipse((790, 115, 1040, 365), fill=(245, 180, 55))
+    draw.rounded_rectangle((110, 150, 500, 450), radius=42,
+                           fill=(35, 55, 80))
+    draw.rounded_rectangle((165, 205, 445, 330), radius=24,
+                           fill=(95, 220, 235))
+    draw.ellipse((220, 240, 275, 295), fill=(20, 45, 65))
+    draw.ellipse((335, 240, 390, 295), fill=(20, 45, 65))
+    draw.arc((235, 275, 380, 390), 5, 175, fill=(255, 255, 255), width=10)
     return add_image_branding(image, title)
 
-
-# =========================================================
 
 def generate_ai_image(article):
     title = clean_text(article["title"])
@@ -437,40 +426,42 @@ def generate_ai_image(article):
     }
 
     image_prompt = f"""
-Create a funny, highly specific editorial cartoon for the following real AI news story.
-The picture must communicate THIS story at a glance. Do not make a generic AI-themed image.
+Create a PHOTOREALISTIC editorial news photograph for a premium technology news publication.
+It must look like a real professional photograph, NOT an illustration.
 
-ARTICLE HEADLINE:
+NEWS HEADLINE:
 {title}
 
-ARTICLE CONTEXT:
-{description[:650]}
+NEWS CONTEXT:
+{description[:700]}
 
-FIRST, identify the central subject and event from the headline and context:
-- If a real, publicly known person is named (for example Sam Altman, Elon Musk, Mark Zuckerberg, Jensen Huang, or another public figure), make THAT person the unmistakable main character.
-- Depict the named public figure as a recognizable, humorous editorial caricature, preserving their recognizable face, hairstyle and typical visual features. Do not replace them with a generic robot.
-- Show the person acting out the actual news in a funny visual metaphor. Example: if Sam Altman is announcing a new AI model, show a recognizable caricature of Sam proudly unveiling an absurdly over-the-top robot/model; if the story is about a controversy, show a visual metaphor for that specific controversy without inventing facts.
-- If the story is about a company, product or AI model rather than a person, make its recognizable product, logo-free visual identity, or a fitting fictional character the main subject.
-- Only use the channel's cheeky robot mascot as the main character when no specific person, product or company is central. It can appear as a small sidekick reacting to the story.
+MAKE THE IMAGE SPECIFIC TO THIS STORY:
+- Identify the actual person, company, product, or event at the center of the headline.
+- If a named public figure is central (such as Sam Altman, Jensen Huang, Elon Musk, or Mark Zuckerberg), depict that real public figure with a recognizable, photorealistic likeness. They must be the main subject, not a generic robot or substitute.
+- If the story is about NVIDIA, use NVIDIA's recognizable real-world identity: Jensen Huang when relevant, his signature black leather jacket, NVIDIA's green-and-black visual palette, GPUs, AI servers or data-center hardware as appropriate to the actual story.
+- If the story is about OpenAI, show Sam Altman or relevant OpenAI products/real offices when appropriate. For Google, Microsoft, Anthropic and others, use their actual key people, products and recognizable brand identity when relevant.
+- If the story concerns a product, show that actual product or hardware prominently.
+- If no real person or product is central, create a realistic scene that directly depicts the reported event.
+- Do not add the channel's robot mascot unless the story itself calls for it.
 
-HUMOR AND COMPOSITION:
-- Make the joke come directly from the actual headline/context, not random slapstick.
-- Use one clear visual gag, exaggerated facial expression and an instantly understandable situation.
-- Make the main subject large, prominent and visually recognizable; avoid tiny distant characters.
-- Premium 3D editorial cartoon, expressive caricature, bold cinematic composition.
-- Neon red, purple, electric blue and yellow accents; mischievous, rebellious energy.
-- Give the scene specific props and background details that reinforce this exact news story.
-- The result should feel like a funny magazine cover illustration, not generic stock art.
+PHOTOGRAPHIC LOOK:
+- Authentic photojournalism / high-end editorial photography.
+- Real human faces, natural skin texture, realistic materials and believable proportions.
+- Bright, clear exposure with balanced lighting; subjects must be easy to see.
+- Rich but natural colors, crisp focus, strong composition and visible detail.
+- Use the real company's visual identity and colors where relevant.
+- No cartoon, caricature, anime, illustration, 3D render, plastic-looking CGI or fantasy scene.
+- Avoid gloomy black backgrounds, excessive darkness, heavy shadows and muddy colors.
+- Compose the important subject in the upper 80 percent; leave only the bottom strip visually simple for a small text overlay.
 
-ACCURACY AND SAFETY:
-- Do not invent actions, scandals, quotes or events and present them as real.
-- Satirical exaggeration is fine, but the joke must be clearly connected to the reported facts.
-- Do not depict a real person committing an unreported crime or misconduct.
-- Treat tragedies, victims and serious harm respectfully; do not make those events into jokes.
-- No text, captions, logos, signatures or watermarks. The headline and channel branding are added separately.
-- Leave the lower third relatively uncluttered for the headline overlay.
+ACCURACY:
+- Do not invent a real event, quote, scandal or action.
+- Do not imply a public figure did something unsupported by the article.
+- Make the visual metaphor subtle and clearly satirical only when suitable.
+- Treat tragedies and serious harm respectfully.
+- No text, captions, logos, signatures or watermarks; branding is added separately.
 
-Create a vivid, story-specific, genuinely funny editorial illustration.
+The final result should look like a striking, bright, realistic editorial photograph illustrating this exact news story.
 """
 
     payload = {
