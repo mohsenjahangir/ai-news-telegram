@@ -3,6 +3,8 @@ import json
 import html
 import base64
 import re
+import subprocess
+from datetime import datetime, timezone
 from io import BytesIO
 
 import requests
@@ -633,6 +635,36 @@ of THIS story's absurdity, with a clear subject and a memorable visual punchline
         return None
 
 
+
+def make_video_from_image(image):
+    """Turn one story image into a short MP4 when the publisher has no video."""
+    try:
+        image.seek(0)
+        command = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error",
+            "-loop", "1", "-i", "pipe:0", "-t", "6",
+            "-vf",
+            "scale=1280:720:force_original_aspect_ratio=increase,"
+            "crop=1280:720,"
+            "zoompan=z='min(zoom+0.0008,1.08)':d=144:s=1280x720:fps=24,"
+            "format=yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "ultrafast",
+            "-movflags", "+faststart", "-f", "mp4", "pipe:1",
+        ]
+        result = subprocess.run(command, input=image.getvalue(),
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                timeout=45, check=True)
+        if not result.stdout:
+            return None
+        video = BytesIO(result.stdout)
+        video.seek(0)
+        print("Created a 6-second motion video from the story image.", flush=True)
+        return video
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"Could not create daily video from image: {error}", flush=True)
+        return None
+
+
 def get_article_video(article):
     candidates = article_page_videos(article["link"])
     candidates.extend(article.get("video_candidates", []))
@@ -666,7 +698,7 @@ def get_article_image(article):
 
 # TELEGRAM PUBLISHING
 # =========================================================
-def publish(article):
+def publish(article, force_video=False):
     title = clean_text(article["title"])
     link = article["link"]
 
@@ -680,11 +712,13 @@ def publish(article):
         return False
 
     print("Finding a high-quality image relevant to this story...", flush=True)
-    # Use an actual publisher video occasionally, not on every post.
-    # A stable URL hash keeps the choice reproducible between workflow runs.
+    # Noon UTC is reserved for the daily video post.
     video = None
-    if int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 == 0:
-        print("This story is eligible for a video post; checking publisher embeds.", flush=True)
+    if force_video:
+        print("Daily video slot: checking publisher video sources.", flush=True)
+        video = get_article_video(article)
+    elif int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 == 0:
+        print("This story is eligible for an occasional publisher video; checking embeds.", flush=True)
         video = get_article_video(article)
 
     image = None
@@ -693,6 +727,10 @@ def publish(article):
         if image is None:
             print("Skipping post because neither a suitable source image nor a generated fallback is available.", flush=True)
             return False
+        if force_video:
+            video = make_video_from_image(image)
+            if video is None:
+                print("Daily video conversion failed; publishing the single image instead.", flush=True)
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
@@ -760,6 +798,10 @@ def main():
     articles = fetch_news()
 
     published_count = 0
+    # The scheduled workflow runs at 06, 09, 12, 15, 18 and 21 UTC.
+    force_daily_video = datetime.now(timezone.utc).hour == 12
+    if force_daily_video:
+        print("Today's daily-video slot is active.", flush=True)
 
     for article in articles:
         if published_count >= MAX_POSTS:
@@ -773,7 +815,7 @@ def main():
             flush=True,
         )
 
-        success = publish(article)
+        success = publish(article, force_video=force_daily_video)
 
         if success:
             posted.add(article["link"])
