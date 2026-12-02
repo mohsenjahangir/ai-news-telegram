@@ -3,13 +3,12 @@ import os
 import json
 import html
 import re
-import random
-import hashlib
+import base64
 from io import BytesIO
 
 import requests
 import feedparser
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from google import genai
 
 
@@ -19,9 +18,13 @@ BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN")
+
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-MODEL = "gemini-3.8-flash"
+GEMINI_MODEL = "gemini-3.8-flash"
+IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
@@ -48,19 +51,13 @@ def load_posted():
     try:
         with open(POSTED_FILE, encoding="utf-8") as file:
             return set(json.load(file))
-
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
 
 
-# ---------------- AI SUMMARY ----------------
+# ---------------- AI NEWS SUMMARY ----------------
 
 def create_summary(title, description):
-
-    source_text = (
-        f"Title: {title}\n"
-        f"Article description: {description}"
-    )
 
     prompt = f"""
 You are the brutally honest, sarcastic technology journalist
@@ -80,13 +77,13 @@ Writing rules:
 - Use 3–5 complete sentences.
 - Start with an engaging, funny hook whenever appropriate.
 - Explain what actually happened and who is involved.
-- Include important facts, figures, and developments when available.
+- Include important facts and figures when available.
 - Explain why the story matters.
 - Add a savage observation or witty punchline when appropriate.
 - Occasional profanity is welcome, but don't overuse it.
 - Do not insult people based on personal characteristics.
-- Never invent facts, exaggerate statistics, or misrepresent the story.
-- Clearly distinguish verified facts from your own commentary.
+- Never invent facts or exaggerate statistics.
+- Clearly distinguish verified facts from commentary.
 - Avoid repeating the headline.
 - Do not include hashtags.
 - Return only the news summary.
@@ -95,13 +92,16 @@ Remember:
 The news must be accurate.
 The commentary can be ruthless.
 
-ARTICLE:
-{source_text}
+ARTICLE TITLE:
+{title}
+
+ARTICLE DESCRIPTION:
+{description}
 """
 
     try:
         result = client.interactions.create(
-            model=MODEL,
+            model=GEMINI_MODEL,
             input=prompt
         )
 
@@ -113,16 +113,14 @@ ARTICLE:
     except Exception as error:
         print(f"Gemini summary failed: {error}")
 
-    print("Using original RSS description instead.")
-
     return description[:600] or "Read the full article for more information."
 
 
-# ---------------- IMAGE GENERATION ----------------
+# ---------------- FALLBACK IMAGE ----------------
 
 def get_font(size, bold=False):
 
-    font_paths = [
+    paths = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         if bold else
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -132,201 +130,208 @@ def get_font(size, bold=False):
         "C:/Windows/Fonts/arial.ttf",
     ]
 
-    for path in font_paths:
+    for path in paths:
         try:
             return ImageFont.truetype(path, size)
-
         except OSError:
             continue
 
     return ImageFont.load_default()
 
 
-def wrap_text(draw, text, font, max_width):
+def generate_fallback_image(title):
 
-    words = text.split()
-    lines = []
-    current_line = ""
+    width, height = 1200, 675
 
-    for word in words:
-
-        test_line = f"{current_line} {word}".strip()
-
-        width = draw.textbbox(
-            (0, 0),
-            test_line,
-            font=font
-        )[2]
-
-        if width <= max_width:
-            current_line = test_line
-
-        else:
-            if current_line:
-                lines.append(current_line)
-
-            current_line = word
-
-    if current_line:
-        lines.append(current_line)
-
-    return lines
-
-
-def generate_news_image(title):
-
-    width = 1200
-    height = 675
-
-    image = Image.new("RGB", (width, height))
+    image = Image.new("RGB", (width, height), (10, 18, 42))
     draw = ImageDraw.Draw(image)
 
-    # Dark blue gradient background
     for y in range(height):
-
         ratio = y / height
-
-        r = int(8 + ratio * 8)
-        g = int(13 + ratio * 8)
-        b = int(35 + ratio * 25)
-
-        draw.line(
-            (0, y, width, y),
-            fill=(r, g, b)
+        color = (
+            int(8 + ratio * 8),
+            int(13 + ratio * 8),
+            int(35 + ratio * 25)
         )
-
-    # Decorative network
-    seed = int(
-        hashlib.sha256(
-            title.encode("utf-8")
-        ).hexdigest()[:8],
-        16
-    )
-
-    rng = random.Random(seed)
-
-    points = []
-
-    for _ in range(24):
-
-        x = rng.randint(650, 1150)
-        y = rng.randint(60, 610)
-
-        points.append((x, y))
-
-    # Connecting lines
-    for i, point in enumerate(points):
-
-        for other in points[i + 1:]:
-
-            dx = point[0] - other[0]
-            dy = point[1] - other[1]
-
-            if dx * dx + dy * dy < 150 * 150:
-
-                draw.line(
-                    [point, other],
-                    fill=(35, 75, 135),
-                    width=2
-                )
-
-    # Network nodes
-    for x, y in points:
-
-        draw.ellipse(
-            (x - 5, y - 5, x + 5, y + 5),
-            fill=(75, 170, 255)
-        )
-
-    # Decorative circles
-    draw.ellipse(
-        (850, 100, 1250, 500),
-        outline=(35, 85, 155),
-        width=3
-    )
-
-    draw.ellipse(
-        (920, 170, 1180, 430),
-        outline=(45, 105, 180),
-        width=2
-    )
-
-    # Branding
-    brand_font = get_font(25, bold=True)
+        draw.line((0, y, width, y), fill=color)
 
     draw.text(
-        (65, 48),
+        (65, 50),
         "NEXTGEN AI UPDATES",
-        font=brand_font,
+        font=get_font(27, True),
         fill=(100, 190, 255)
     )
 
-    # Accent line
     draw.rounded_rectangle(
-        (65, 100, 230, 107),
+        (65, 105, 230, 112),
         radius=4,
         fill=(70, 155, 255)
     )
 
-    # Headline
-    headline_font = get_font(53, bold=True)
+    font = get_font(48, True)
 
-    lines = wrap_text(
-        draw,
-        title,
-        headline_font,
-        760
-    )
+    words = title.split()
+    lines = []
+    current = ""
 
-    if len(lines) > 4:
-        lines = lines[:4]
-        lines[-1] = lines[-1].rstrip(".,") + "..."
+    for word in words:
+        test = f"{current} {word}".strip()
 
-    y_position = 175
+        if draw.textbbox((0, 0), test, font=font)[2] < 1050:
+            current = test
+        else:
+            if current:
+                lines.append(current)
+            current = word
 
-    for line in lines:
+    if current:
+        lines.append(current)
 
+    y = 200
+
+    for line in lines[:5]:
         draw.text(
-            (65, y_position),
+            (65, y),
             line,
-            font=headline_font,
-            fill=(245, 248, 255),
-            stroke_width=1,
-            stroke_fill=(245, 248, 255)
+            font=font,
+            fill=(245, 248, 255)
         )
-
-        y_position += 75
-
-    # Footer
-    footer_font = get_font(20)
-
-    draw.text(
-        (65, 605),
-        "ARTIFICIAL INTELLIGENCE  •  TECHNOLOGY  •  INNOVATION",
-        font=footer_font,
-        fill=(130, 155, 190)
-    )
+        y += 70
 
     output = BytesIO()
-
-    image.save(
-        output,
-        format="JPEG",
-        quality=92
-    )
-
+    image.save(output, format="JPEG", quality=90)
     output.seek(0)
 
     return output
 
 
-# ---------------- CAPTION BUILDER ----------------
+# ---------------- CLOUDFLARE AI IMAGE GENERATION ----------------
+
+def generate_ai_image(title, summary, description):
+
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        raise RuntimeError("Cloudflare credentials are missing.")
+
+    url = (
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
+    )
+
+    headers = {
+        "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
+        "Content-Type": "application/json"
+    }
+
+    prompt = f"""
+Create a highly creative, funny, visually striking editorial
+illustration for an AI and technology news channel.
+
+STORY HEADLINE:
+{title}
+
+STORY DETAILS:
+{description[:1000]}
+
+NEWS SUMMARY:
+{summary[:1000]}
+
+VISUAL DIRECTION:
+- Create an original scene that directly represents this specific story.
+- Use clever visual metaphors and unexpected humorous situations.
+- Make the image feel like a professional editorial cartoon
+  mixed with premium digital illustration.
+- Use expressive characters, exaggerated reactions, and
+  imaginative technology-related details where appropriate.
+- Make the composition colorful, cinematic, and eye-catching.
+- The image must be different in concept and subject from
+  generic AI robot or circuit-board artwork.
+- Do not include written words, captions, logos, watermarks,
+  or fake text in the image.
+- Do not depict real people inaccurately.
+- If the story involves death, war, disasters, or serious harm,
+  use a respectful and non-comedic editorial illustration.
+
+Create one polished image suitable for a technology news
+Telegram channel.
+"""
+
+    payload = {
+        "prompt": prompt,
+        "steps": 4
+    }
+
+    print("Sending story-specific image prompt to Cloudflare...")
+
+    response = requests.post(
+        url,
+        headers=headers,
+        json=payload,
+        timeout=180
+    )
+
+    response.raise_for_status()
+
+    content_type = response.headers.get("content-type", "")
+
+    if "image/" in content_type:
+        image_bytes = response.content
+    else:
+        data = response.json()
+
+        if not data.get("success", True):
+            raise RuntimeError(f"Cloudflare error: {data}")
+
+        result = data.get("result")
+
+        if isinstance(result, dict):
+            encoded_image = result.get("image")
+        elif isinstance(result, str):
+            encoded_image = result
+        else:
+            encoded_image = None
+
+        if not encoded_image:
+            raise RuntimeError("Cloudflare returned no image.")
+
+        image_bytes = base64.b64decode(encoded_image)
+
+    # Prepare the generated image for Telegram.
+    source = Image.open(BytesIO(image_bytes)).convert("RGB")
+
+    # Crop and resize to a landscape format.
+    source = ImageOps.fit(
+        source,
+        (1200, 675),
+        method=Image.Resampling.LANCZOS
+    )
+
+    output = BytesIO()
+    source.save(output, format="JPEG", quality=90)
+    output.seek(0)
+
+    print("Unique AI image generated successfully.")
+
+    return output
+
+
+def create_news_image(title, summary, description):
+
+    try:
+        return generate_ai_image(title, summary, description)
+
+    except Exception as error:
+        print(f"Cloudflare image generation failed: {error}")
+        print("Using fallback image instead.")
+
+        return generate_fallback_image(title)
+
+
+# ---------------- TELEGRAM CAPTION ----------------
 
 def create_caption(title, summary, link):
 
     safe_title = html.escape(title)
     safe_summary = html.escape(summary)
-
     safe_link = html.escape(link, quote=True)
 
     link_part = ""
@@ -339,7 +344,6 @@ def create_caption(title, summary, link):
     branding = "\n\n🚀 <b>NextGen AI Updates</b>"
 
     while True:
-
         caption = (
             f"🤖 <b>{safe_title}</b>\n\n"
             f"{safe_summary}"
@@ -355,7 +359,7 @@ def create_caption(title, summary, link):
             safe_summary = html.escape(summary)
 
         elif len(title) > 40:
-            title = title[:len(title) - 20].rstrip() + "..."
+            title = title[:-20].rstrip() + "..."
             safe_title = html.escape(title)
 
         else:
@@ -369,35 +373,25 @@ def create_caption(title, summary, link):
 
 def publish(article):
 
-    title = clean_text(
-        article.get("title", "AI News")
-    )
+    title = clean_text(article.get("title", "AI News"))
 
     description = clean_text(
-        article.get(
-            "summary",
-            article.get("description", "")
-        )
+        article.get("summary", article.get("description", ""))
     )
 
     link = article.get("link", "")
 
-    print("Creating unfiltered AI news summary...")
+    print(f"Preparing article: {title}")
 
-    summary = create_summary(
-        title,
-        description
-    )
+    print("Creating sarcastic AI news summary...")
 
-    print("Generating original news graphic...")
+    summary = create_summary(title, description)
 
-    image = generate_news_image(title)
+    print("Generating a unique story-based image...")
 
-    caption = create_caption(
-        title,
-        summary,
-        link
-    )
+    image = create_news_image(title, summary, description)
+
+    caption = create_caption(title, summary, link)
 
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
@@ -413,7 +407,7 @@ def publish(article):
                 "image/jpeg"
             )
         },
-        timeout=60
+        timeout=120
     )
 
     response.raise_for_status()
@@ -423,7 +417,7 @@ def publish(article):
     if not result.get("ok"):
         raise RuntimeError(result)
 
-    print("Unfiltered news post published successfully.")
+    print("News post published successfully.")
 
 
 # ---------------- MAIN ----------------
@@ -447,12 +441,10 @@ def main():
                 link = article.get("link", "")
 
                 if link and link not in seen:
-
                     articles.append(article)
                     seen.add(link)
 
         except Exception as error:
-
             print(f"Feed error: {error}")
 
     articles.sort(
@@ -469,7 +461,6 @@ def main():
             break
 
         try:
-
             publish(article)
 
             posted.add(article["link"])
@@ -481,7 +472,6 @@ def main():
             )
 
         except Exception as error:
-
             print(
                 "Publishing failed:",
                 article.get("title", "AI News"),
@@ -489,7 +479,6 @@ def main():
             )
 
     with open(POSTED_FILE, "w", encoding="utf-8") as file:
-
         json.dump(
             list(posted),
             file,
