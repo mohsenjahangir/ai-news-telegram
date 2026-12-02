@@ -4,12 +4,14 @@ import json
 import html
 import base64
 import time
+import re
 from io import BytesIO
 
 import requests
 import feedparser
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from google import genai
+from google.genai import types
 
 
 # =========================================================
@@ -32,7 +34,14 @@ IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+# Gemini request timeout: 45 seconds
+client = genai.Client(
+    api_key=GEMINI_API_KEY,
+    http_options=types.HttpOptions(timeout=45000),
+)
+
+# Separate HTTP session for external requests
+session = requests.Session()
 
 
 # =========================================================
@@ -53,13 +62,9 @@ FEEDS = [
 # =========================================================
 
 def clean_text(text):
-    from html import unescape
-    import re
-
     text = re.sub(r"<[^>]+>", " ", text or "")
-    text = unescape(text)
+    text = html.unescape(text)
     text = re.sub(r"\s+", " ", text)
-
     return text.strip()
 
 
@@ -172,8 +177,18 @@ def fetch_news():
     seen_urls = set()
 
     for feed_url in FEEDS:
+        print(f"Checking: {feed_url}")
+
         try:
-            feed = feedparser.parse(feed_url)
+            response = session.get(
+                feed_url,
+                timeout=(5, 15),
+                headers={"User-Agent": "FuckingAINewsBot/1.0"},
+            )
+
+            response.raise_for_status()
+
+            feed = feedparser.parse(response.content)
 
             for entry in feed.entries:
                 link = entry.get("link")
@@ -197,10 +212,16 @@ def fetch_news():
                 }
 
                 article["score"] = score_article(article)
+
                 articles.append(article)
 
+            print(f"Feed processed: {len(feed.entries)} entries")
+
+        except requests.RequestException as error:
+            print(f"Skipping unavailable RSS feed: {error}")
+
         except Exception as error:
-            print(f"Feed error: {error}")
+            print(f"RSS parsing error: {error}")
 
     articles.sort(
         key=lambda article: (
@@ -233,14 +254,14 @@ def create_summary(article):
 You are an absolutely UNFILTERED, foul-mouthed, sarcastic
 technology journalist writing for Fucking AI News.
 
-Your job is to turn the following news into an entertaining,
-sharp, hilarious, and informative Telegram post.
+Turn this news into an entertaining, sharp, hilarious,
+and informative Telegram post.
 
 NEWS HEADLINE:
 {title}
 
 ORIGINAL NEWS:
-{description}
+{description[:4000]}
 
 WRITING STYLE:
 
@@ -248,31 +269,28 @@ WRITING STYLE:
 - Roast corporate hype, ridiculous claims, dumb product
   decisions, and absurd technology developments.
 - Use profanity naturally when it makes the joke better.
-- Words like fuck, fucking, bullshit, motherfucker, shitshow,
-  damn, and occasionally bitch are allowed.
+- Words like fuck, fucking, bullshit, motherfucker,
+  shitshow, damn, and occasionally bitch are allowed.
 - Don't force profanity into every sentence.
-- Sound like a brutally honest tech journalist, not a
-  corporate marketing department.
-- Make the writing entertaining and easy to understand.
+- Sound like a brutally honest tech journalist.
 - Start with an attention-grabbing sentence.
-- Explain what actually happened and why it matters.
+- Explain what happened and why it matters.
 - Keep it between 70 and 100 words.
 - Use 3 to 5 sentences.
 - Do not invent facts, quotes, statistics, or allegations.
 - Do not present speculation as confirmed information.
 - Never insult people based on personal characteristics.
-- Be respectful when reporting tragedies, deaths, or
-  serious harm. Do not make jokes about victims.
+- Respect victims when reporting tragedies or serious harm.
 
 Return ONLY the finished news summary.
-No title, no hashtags, no explanations.
+No title, hashtags, or explanations.
 """
 
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             print(
                 f"Generating Gemini summary "
-                f"(attempt {attempt + 1}/3)..."
+                f"(attempt {attempt + 1}/2)..."
             )
 
             response = client.interactions.create(
@@ -280,23 +298,24 @@ No title, no hashtags, no explanations.
                 input=prompt,
             )
 
-            summary = response.output_text.strip()
+            summary = (response.output_text or "").strip()
 
             if summary:
                 return summary
 
+            raise ValueError("Gemini returned an empty summary.")
+
         except Exception as error:
-            print(f"Gemini summary failed: {error}")
+            print(f"Gemini failed: {error}")
 
-            if attempt < 2:
-                wait_time = 10 * (attempt + 1)
-                print(f"Retrying in {wait_time} seconds...")
-                time.sleep(wait_time)
+            if attempt == 0:
+                print("Retrying Gemini in 5 seconds...")
+                time.sleep(5)
 
-    print("Gemini unavailable. Using original RSS description.")
+    print("Using original RSS description instead.")
 
     return (
-        description[:900]
+        description[:700]
         or "A new development in the world of AI."
     )
 
@@ -306,22 +325,22 @@ No title, no hashtags, no explanations.
 # =========================================================
 
 def create_fallback_image(title):
-    image = Image.new("RGB", (1200, 675), (20, 20, 40))
+    image = Image.new("RGB", (1200, 675), (15, 15, 25))
     draw = ImageDraw.Draw(image)
 
     draw.rectangle(
         (0, 0, 1200, 675),
-        fill=(24, 20, 48),
+        fill=(20, 15, 35),
     )
 
     draw.ellipse(
-        (800, -200, 1450, 450),
-        fill=(100, 40, 130),
+        (750, -250, 1400, 400),
+        fill=(100, 30, 130),
     )
 
     draw.ellipse(
         (-200, 400, 450, 1050),
-        fill=(30, 80, 130),
+        fill=(130, 25, 40),
     )
 
     try:
@@ -333,17 +352,17 @@ def create_fallback_image(title):
         font = ImageFont.load_default()
 
     draw.text(
-        (70, 260),
+        (65, 250),
         "FUCKING AI NEWS",
         font=font,
         fill=(255, 255, 255),
     )
 
     draw.text(
-        (70, 335),
+        (65, 330),
         "NO CORPORATE BULLSHIT.",
         font=font,
-        fill=(255, 190, 80),
+        fill=(255, 190, 40),
     )
 
     output = BytesIO()
@@ -378,66 +397,55 @@ def generate_ai_image(article):
     }
 
     image_prompt = f"""
-Create a spectacular, scroll-stopping editorial illustration
-for Fucking AI News, a funny and provocative AI news channel.
+Create a hilarious, high-quality editorial cartoon for
+Fucking AI News.
 
 NEWS STORY:
 {title}
 
-STORY CONTEXT:
-{description[:500]}
+CONTEXT:
+{description[:350]}
+
+MAIN CHARACTER:
+A funny fictional robot mascot with a mischievous grin,
+oversized sunglasses, headphones, and a red baseball cap.
+Give the robot an exaggerated comic expression and cheeky
+personality. It should look like a sarcastic troublemaker.
 
 VISUAL STYLE:
-- Sexy, glamorous, playful, and mischievous.
-- Beautiful adult fictional characters with fashionable outfits.
-- Attractive faces, expressive eyes, confident poses.
-- Stylish dresses, luxury fashion, futuristic clothing.
-- Tasteful sensuality and cheeky visual humor.
-- Flirty interactions, jealousy, romantic misunderstandings,
-  and absurd relationship comedy when relevant to the story.
-- Exaggerated facial expressions and dramatic body language.
-- Cinematic lighting, rich colors, premium composition.
-- Sophisticated adult humor, never explicit sexual content.
-- Make the image visually irresistible and memorable.
+- Premium 3D cartoon illustration.
+- Funny, rebellious, slightly crazy personality.
+- Neon red, purple, electric blue and yellow accents.
+- Cinematic lighting and detailed environments.
+- Strong visual storytelling and expressive characters.
+- Use a clever visual metaphor connected to the news.
+- Attractive, memorable, funny and highly shareable.
+- Occasionally include a funny fictional dog or other
+  character if it helps tell the story.
 
-CREATIVE DIRECTION:
-- Build a clever visual metaphor around the actual news.
-- Make the scene funny, dramatic, and immediately understandable.
-- Use a polished, high-end editorial cartoon aesthetic.
-- Compose it like an eye-catching magazine cover.
-- Make the main subject large and visually prominent.
-- Use vibrant colors and detailed environments.
+IMPORTANT:
+- Keep the image directly related to the actual news.
+- Do not invent scandals or false events involving real people.
+- Use fictional characters for invented comic situations.
+- For tragedies and serious harm, use respectful imagery.
+- No text, captions, logos, signatures or watermarks.
 
-IMPORTANT RULES:
-- Characters in invented scandals or romantic situations
-  must be fictional adults, never real people.
-- Never depict a real person committing fictional crimes,
-  affairs, or embarrassing acts.
-- Do not invent misleading events involving real people.
-- Keep the image directly connected to the news story.
-- For tragedies, deaths, or serious harm, use a respectful,
-  serious editorial illustration instead of comedy.
-- No text, captions, logos, signatures, or watermarks.
-
-The result must look professionally art-directed,
-beautiful, funny, bold, and highly shareable.
+Create a polished, eye-catching editorial illustration.
 """
 
-    image_prompt = image_prompt[:1950]
-
     payload = {
-        "prompt": image_prompt,
+        "prompt": image_prompt[:1950],
         "steps": 4,
     }
 
     try:
-        print("Generating story-specific image with Cloudflare FLUX...")
+        print("Sending image request to Cloudflare FLUX...")
 
-        response = requests.post(
+        response = session.post(
             endpoint,
             headers=headers,
             json=payload,
-            timeout=120,
+            timeout=(10, 90),
         )
 
         response.raise_for_status()
@@ -473,10 +481,16 @@ beautiful, funny, bold, and highly shareable.
         )
 
         output = BytesIO()
-        image.save(output, format="JPEG", quality=90)
+
+        image.save(
+            output,
+            format="JPEG",
+            quality=90,
+        )
+
         output.seek(0)
 
-        print("Unique AI image generated successfully.")
+        print("Cloudflare image generated successfully.")
 
         return output
 
@@ -504,7 +518,7 @@ def publish(article):
     print("Creating news image...")
     image = generate_ai_image(article)
 
-    safe_title = html.escape(title)
+    safe_title = html.escape(title[:180])
     safe_summary = html.escape(summary)
     safe_link = html.escape(link, quote=True)
 
@@ -515,26 +529,17 @@ def publish(article):
         f"Join the channel</a>"
     )
 
-    caption = (
-        f"<b>🚨 {safe_title}</b>\n\n"
-        f"{safe_summary}"
-        f"{footer}"
+    # Keep caption below Telegram's 1024-character limit.
+    prefix = f"<b>🚨 {safe_title}</b>\n\n"
+
+    available = max(
+        0,
+        1024 - len(prefix) - len(footer) - 5,
     )
 
-    if len(caption) > 1024:
-        fixed_length = len(
-            f"<b>🚨 {safe_title}</b>\n\n{footer}"
-        )
+    safe_summary = html.escape(summary[:available])
 
-        available = max(50, 1024 - fixed_length)
-
-        short_summary = summary[:available].rsplit(" ", 1)[0]
-
-        caption = (
-            f"<b>🚨 {safe_title}</b>\n\n"
-            f"{html.escape(short_summary)}"
-            f"{footer}"
-        )
+    caption = prefix + safe_summary + footer
 
     telegram_url = (
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
@@ -553,11 +558,13 @@ def publish(article):
     }
 
     try:
-        response = requests.post(
+        print("Sending post to Telegram...")
+
+        response = session.post(
             telegram_url,
             data=data,
             files=files,
-            timeout=120,
+            timeout=(10, 30),
         )
 
         response.raise_for_status()
@@ -581,6 +588,10 @@ def publish(article):
 # =========================================================
 
 def main():
+    print("=" * 50)
+    print(f"Starting {CHANNEL_NAME} bot")
+    print("=" * 50)
+
     posted = load_posted()
     articles = fetch_news()
 
@@ -593,6 +604,8 @@ def main():
         if article["link"] in posted:
             continue
 
+        print(f"Selected article: {article['title']}")
+
         success = publish(article)
 
         if success:
@@ -601,14 +614,11 @@ def main():
 
             published_count += 1
 
-            print(
-                f"Successfully published: "
-                f"{article['title']}"
-            )
+            print(f"Successfully published: {article['title']}")
 
-    print(
-        f"Finished. Published {published_count} article(s)."
-    )
+    print("=" * 50)
+    print(f"Finished. Published {published_count} article(s).")
+    print("=" * 50)
 
 
 if __name__ == "__main__":
