@@ -369,8 +369,8 @@ Write the post now.
             print(f"Gemini response parsing failed: {error}", flush=True)
             break
 
-    print("Using witty factual fallback summary.", flush=True)
-    return fallback_summary(title, description)
+    print("Gemini failed; skipping this article instead of publishing a weak fallback.", flush=True)
+    return None
 
 
 # =========================================================
@@ -534,6 +534,9 @@ def publish(article):
 
     print("Creating news summary...", flush=True)
     summary = create_summary(article)
+    if not summary:
+        print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
+        return False
 
     print("Fetching the original article image...", flush=True)
     image = get_article_image(article)
