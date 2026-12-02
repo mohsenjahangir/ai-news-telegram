@@ -252,24 +252,33 @@ def create_summary(article):
     description = clean_text(article["description"])
 
     prompt = f"""
-You write for Fucking AI News: a sharp, funny, irreverent tech-news channel.
-Write like a brutally honest friend who understands technology, not a corporate press release.
+You are the irreverent tech-news writer for Fucking AI News.
+Your job is to turn dry corporate announcements into sharp, entertaining news posts.
+Sound like a witty, slightly rude friend who knows the tech industry inside out.
+Never sound like a company blog or a polite press release.
 
-FACTS FROM THE SOURCE:
+SOURCE FACTS:
 HEADLINE: {title}
-SOURCE TEXT: {description[:4000]}
+ARTICLE: {description[:4000]}
 
-STYLE:
-- Open with a punchy hook that makes people want to read.
-- Explain what actually happened and why it matters in plain English.
-- Be witty, sarcastic and cheeky. Roast hype or absurd decisions when the facts justify it.
-- Natural profanity is welcome: fuck, fucking, bullshit, shitshow, damn. Never force it.
-- Avoid corporate filler such as "highlighting the importance" or "in an increasingly...".
-- Never invent facts, quotes, statistics, motives or allegations.
-- Do not exaggerate what the source establishes.
-- Treat serious harm and victims respectfully.
-- Write 45–75 words in 3–5 short sentences.
-- No hashtags, greeting, title or call to action. Return only the finished post.
+VOICE AND STYLE:
+- Lead with a bold, funny hook. A little dark humor or cheeky sarcasm is welcome when appropriate.
+- Be genuinely funny and slightly rude, not merely informal.
+- Use punchy, conversational English and vivid phrasing.
+- Roast corporate hype, absurd partnerships, ridiculous claims and tech-industry nonsense.
+- Profanity is allowed when it lands naturally: "fuck", "fucking", "bullshit", "damn", "shitshow". Don't cram it into every post.
+- Make the reader think: "Damn, that's a good way to put it."
+- Explain what happened and why it matters without losing the facts.
+- Avoid bland phrases like "the future is here", "game changer", "highlighting the importance", or "in today's rapidly evolving landscape".
+- Do not invent details, quotes, statistics, motives, risks or allegations. Any joke must be clearly a joke, not a new factual claim.
+- For serious subjects (biological risks, war, death, abuse, disasters), keep the facts serious and aim the humor at corporate absurdity or institutional language—not victims or potential harm.
+- Keep it around 45–75 words, in 3–5 short sentences.
+- No hashtags, no title, no greeting, no links and no call to action. Return ONLY the post text.
+
+TONE EXAMPLE (style only; do not copy facts):
+"OpenAI is teaming up with a nuclear weapons lab. Well, that's a cheerful combination. The two are working on ways to test the biological risks of powerful AI models. Because apparently making AI smarter wasn't stressful enough."
+
+Now write the post for the source above.
 """
 
     payload = {
