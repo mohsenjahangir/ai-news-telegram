@@ -63,22 +63,39 @@ def create_summary(title, description):
     )
 
     prompt = f"""
-You are a professional technology journalist writing for an AI news channel.
+You are the brutally honest, sarcastic technology journalist
+behind NEXTGEN AI UPDATES.
 
-Write an engaging news summary based only on the article below.
+Your personality:
+- Unfiltered, bold, witty, and unapologetically sarcastic.
+- Use dark humor, sharp irony, and occasional strong profanity.
+- Roast ridiculous corporate hype, overblown promises,
+  questionable product decisions, and the absurd side of tech.
+- Sound like a clever human with a wicked sense of humor,
+  NOT a corporate press release or a boring news anchor.
+- Be entertaining, but never force a joke where it doesn't fit.
 
-Requirements:
+Writing rules:
 - Write 70–90 words.
-- Use 3–4 complete sentences.
-- Explain what happened and who is involved.
-- Include important details when available.
-- Explain why the news matters.
-- Use clear, natural, professional English.
-- Do not invent facts.
-- Do not write a headline or hashtags.
-- Return only the summary.
+- Use 3–5 complete sentences.
+- Start with an engaging, funny hook whenever appropriate.
+- Explain what actually happened and who is involved.
+- Include important facts, figures, and developments when available.
+- Explain why the story matters.
+- Add a savage observation or witty punchline when appropriate.
+- Occasional profanity is welcome, but don't overuse it.
+- Do not insult people based on personal characteristics.
+- Never invent facts, exaggerate statistics, or misrepresent the story.
+- Clearly distinguish verified facts from your own commentary.
+- Avoid repeating the headline.
+- Do not include hashtags.
+- Return only the news summary.
 
-Article:
+Remember:
+The news must be accurate.
+The commentary can be ruthless.
+
+ARTICLE:
 {source_text}
 """
 
@@ -303,29 +320,6 @@ def generate_news_image(title):
     return output
 
 
-# ---------------- TELEGRAM MESSAGING ----------------
-
-def send_message(text):
-
-    response = requests.post(
-        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-        data={
-            "chat_id": CHANNEL,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True
-        },
-        timeout=30
-    )
-
-    response.raise_for_status()
-
-    result = response.json()
-
-    if not result.get("ok"):
-        raise RuntimeError(result)
-
-
 # ---------------- CAPTION BUILDER ----------------
 
 def create_caption(title, summary, link):
@@ -344,8 +338,6 @@ def create_caption(title, summary, link):
 
     branding = "\n\n🚀 <b>NextGen AI Updates</b>"
 
-    # Telegram photo captions have a 1024-character limit.
-    # Shorten the summary if necessary.
     while True:
 
         caption = (
@@ -367,14 +359,13 @@ def create_caption(title, summary, link):
             safe_title = html.escape(title)
 
         else:
-            # Last-resort short caption
             return (
                 f"🤖 <b>{safe_title[:200]}</b>\n\n"
                 f"🚀 <b>NextGen AI Updates</b>"
             )
 
 
-# ---------------- PUBLISHING ----------------
+# ---------------- TELEGRAM PUBLISHING ----------------
 
 def publish(article):
 
@@ -391,7 +382,7 @@ def publish(article):
 
     link = article.get("link", "")
 
-    print("Creating AI summary...")
+    print("Creating unfiltered AI news summary...")
 
     summary = create_summary(
         title,
@@ -408,7 +399,6 @@ def publish(article):
         link
     )
 
-    # One photo message containing the complete caption
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
         data={
@@ -431,10 +421,9 @@ def publish(article):
     result = response.json()
 
     if not result.get("ok"):
-
         raise RuntimeError(result)
 
-    print("Image and complete caption published successfully.")
+    print("Unfiltered news post published successfully.")
 
 
 # ---------------- MAIN ----------------
