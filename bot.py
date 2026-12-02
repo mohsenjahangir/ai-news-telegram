@@ -245,116 +245,132 @@ def fetch_news():
 
 
 # =========================================================
-# GEMINI NEWS SUMMARY - DIRECT REST API
 # =========================================================
+# GEMINI NEWS SUMMARY - WITH RETRIES AND EDITORIAL FALLBACK
+# =========================================================
+
+import time
+
+
+def fallback_summary(title, description):
+    """Create a short, factual fallback when Gemini is unavailable."""
+    facts = clean_text(description) or title
+    facts = facts[:430].rstrip()
+    if facts and facts[-1] not in ".!?":
+        facts += "."
+
+    lower_title = title.lower()
+    if any(word in lower_title for word in ("invest", "funding", "investment", "raises")):
+        hook = "More money is entering the AI circus."
+    elif any(word in lower_title for word in ("launch", "release", "unveil", "introduces")):
+        hook = "Another AI launch. The announcement machine never sleeps."
+    elif any(word in lower_title for word in ("partner", "partners", "partnership", "teams up")):
+        hook = "The AI industry has found another partner to put in the press release."
+    else:
+        hook = "Here's another development from the wonderfully normal world of AI."
+
+    return f"{hook} {facts} The hype can wait; the actual details are what matter."
+
 
 def create_summary(article):
     title = clean_text(article["title"])
     description = clean_text(article["description"])
 
     prompt = f"""
-You are the irreverent tech-news writer for Fucking AI News.
-Your job is to turn dry corporate announcements into sharp, entertaining news posts.
-Sound like a witty, slightly rude friend who knows the tech industry inside out.
-Never sound like a company blog or a polite press release.
+You write for Fucking AI News: sharp, funny, irreverent tech journalism.
+Turn the source into a post that sounds like a witty friend, not a corporate press release.
 
 SOURCE FACTS:
 HEADLINE: {title}
 ARTICLE: {description[:4000]}
 
-VOICE AND STYLE:
-- Lead with a bold, funny hook. A little dark humor or cheeky sarcasm is welcome when appropriate.
-- Be genuinely funny and slightly rude, not merely informal.
-- Use punchy, conversational English and vivid phrasing.
-- Roast corporate hype, absurd partnerships, ridiculous claims and tech-industry nonsense.
-- Profanity is allowed when it lands naturally: "fuck", "fucking", "bullshit", "damn", "shitshow". Don't cram it into every post.
-- Make the reader think: "Damn, that's a good way to put it."
-- Explain what happened and why it matters without losing the facts.
-- Avoid bland phrases like "the future is here", "game changer", "highlighting the importance", or "in today's rapidly evolving landscape".
-- Do not invent details, quotes, statistics, motives, risks or allegations. Any joke must be clearly a joke, not a new factual claim.
-- For serious subjects (biological risks, war, death, abuse, disasters), keep the facts serious and aim the humor at corporate absurdity or institutional language—not victims or potential harm.
-- Keep it around 45–75 words, in 3–5 short sentences.
-- No hashtags, no title, no greeting, no links and no call to action. Return ONLY the post text.
+STYLE:
+- Open with a punchy, funny hook. Be genuinely entertaining, sarcastic and occasionally cheeky.
+- Profanity is welcome when natural: fuck, fucking, bullshit, damn, shitshow. Do not force it.
+- Explain exactly what happened and why it matters in plain conversational English.
+- Roast corporate hype, absurd partnerships, inflated promises and tech-industry nonsense.
+- Avoid generic filler such as "game changer", "the future is here", and "in today's rapidly evolving landscape".
+- Do not invent facts, quotes, numbers, motives, risks or allegations. Distinguish jokes from factual claims.
+- For serious topics, keep the facts respectful and direct; aim jokes at institutional absurdity, never victims.
+- Write 45–75 words in 3–5 short sentences.
+- No headline, hashtags, greeting, links or call to action. Return ONLY the post.
 
-TONE EXAMPLE (style only; do not copy facts):
+STYLE EXAMPLE (do not copy its facts):
 "OpenAI is teaming up with a nuclear weapons lab. Well, that's a cheerful combination. The two are working on ways to test the biological risks of powerful AI models. Because apparently making AI smarter wasn't stressful enough."
 
-Now write the post for the source above.
+Write the post now.
 """
 
     payload = {
-        "contents": [
-            {
-                "role": "user",
-                "parts": [
-                    {"text": prompt}
-                ],
-            }
-        ],
-        "generationConfig": {
-            "temperature": 0.85,
-            "maxOutputTokens": 250,
-        },
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 250},
     }
-
     headers = {
         "x-goog-api-key": GEMINI_API_KEY,
         "Content-Type": "application/json",
     }
 
-    try:
-        print("Sending direct Gemini REST request...", flush=True)
-
-        response = session.post(
-            GEMINI_API_URL,
-            headers=headers,
-            json=payload,
-            timeout=(10, 30),
-        )
-
-        response.raise_for_status()
-
-        result = response.json()
-
-        candidates = result.get("candidates", [])
-
-        if candidates:
-            parts = (
-                candidates[0]
-                .get("content", {})
-                .get("parts", [])
+    delays = [2, 5, 10]
+    for attempt in range(len(delays) + 1):
+        try:
+            print(f"Sending Gemini request (attempt {attempt + 1}/4)...", flush=True)
+            response = session.post(
+                GEMINI_API_URL,
+                headers=headers,
+                json=payload,
+                timeout=(10, 30),
             )
 
-            summary = " ".join(
-                part.get("text", "").strip()
-                for part in parts
-                if part.get("text")
-            ).strip()
+            if response.status_code == 429 or response.status_code >= 500:
+                if attempt < len(delays):
+                    retry_after = response.headers.get("Retry-After")
+                    try:
+                        wait_seconds = min(20, max(1, int(float(retry_after)))) if retry_after else delays[attempt]
+                    except (TypeError, ValueError):
+                        wait_seconds = delays[attempt]
+                    print(
+                        f"Gemini returned HTTP {response.status_code}; retrying in {wait_seconds}s.",
+                        flush=True,
+                    )
+                    time.sleep(wait_seconds)
+                    continue
 
-            if summary:
-                print("Gemini summary generated successfully.", flush=True)
-                return summary
+            response.raise_for_status()
+            result = response.json()
+            candidates = result.get("candidates", [])
 
-        print("Gemini returned no usable text.", flush=True)
+            if candidates:
+                parts = candidates[0].get("content", {}).get("parts", [])
+                summary = " ".join(
+                    part.get("text", "").strip()
+                    for part in parts
+                    if part.get("text")
+                ).strip()
+                if summary:
+                    print("Gemini summary generated successfully.", flush=True)
+                    return summary
 
-    except requests.Timeout:
-        print(
-            "Gemini timed out after 30 seconds. Using RSS fallback.",
-            flush=True,
-        )
+            print("Gemini returned no usable text.", flush=True)
+            break
 
-    except requests.RequestException as error:
-        print(f"Gemini API request failed: {error}", flush=True)
+        except requests.Timeout:
+            print("Gemini request timed out.", flush=True)
+            if attempt < len(delays):
+                time.sleep(delays[attempt])
+                continue
+            break
 
-    except (ValueError, KeyError, TypeError) as error:
-        print(f"Gemini response error: {error}", flush=True)
+        except requests.RequestException as error:
+            status = getattr(getattr(error, "response", None), "status_code", None)
+            print(f"Gemini request failed (HTTP {status}): {error}", flush=True)
+            break
 
-    print("Using RSS fallback summary.", flush=True)
+        except (ValueError, KeyError, TypeError) as error:
+            print(f"Gemini response parsing failed: {error}", flush=True)
+            break
 
-    return (
-        clean_text(description)[:700]
-        or "A new development in the world of AI."
-    )
+    print("Using witty factual fallback summary.", flush=True)
+    return fallback_summary(title, description)
 
 
 # =========================================================
