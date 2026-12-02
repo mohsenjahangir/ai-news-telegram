@@ -723,6 +723,25 @@ def get_article_image(article):
 
 # TELEGRAM PUBLISHING
 # =========================================================
+def build_hashtags(title, description=""):
+    """Return exactly two topic-relevant hashtags for every post."""
+    text = f"{title} {description}".lower()
+    topics = [
+        (("robot", "humanoid", "robotics"), "#Robotics"),
+        (("chip", "gpu", "nvidia", "semiconductor"), "#AIChips"),
+        (("openai", "gpt", "chatgpt"), "#OpenAI"),
+        (("google", "gemini", "deepmind"), "#GoogleAI"),
+        (("anthropic", "claude"), "#Anthropic"),
+        (("video", "sora", "runway"), "#AIVideo"),
+        (("research", "study", "scientist", "paper"), "#AIResearch"),
+        (("startup", "funding", "investment"), "#AIStartups"),
+        (("security", "privacy", "cyber"), "#AISecurity"),
+        (("jobs", "workforce", "employment"), "#FutureOfWork"),
+    ]
+    topic_tag = next((tag for words, tag in topics if any(word in text for word in words)), "#TechNews")
+    return f"#AI {topic_tag}"
+
+
 def publish(article, force_video=False, recent_posts=None):
     title = clean_text(article["title"])
     link = article["link"]
@@ -737,13 +756,13 @@ def publish(article, force_video=False, recent_posts=None):
         return False
 
     print("Finding a high-quality image relevant to this story...", flush=True)
-    # Noon UTC is reserved for the daily video post.
+    # Aim for video on roughly 75% of posts, plus the daily video slot.
+    video_slot = force_video or (
+        int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 != 0
+    )
     video = None
-    if force_video:
-        print("Daily video slot: checking publisher video sources.", flush=True)
-        video = get_article_video(article)
-    elif int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 == 0:
-        print("This story is eligible for an occasional publisher video; checking embeds.", flush=True)
+    if video_slot:
+        print("Video slot: checking publisher video sources first.", flush=True)
         video = get_article_video(article)
 
     image = None
@@ -752,10 +771,10 @@ def publish(article, force_video=False, recent_posts=None):
         if image is None:
             print("Skipping post because neither a suitable source image nor a generated fallback is available.", flush=True)
             return False
-        if force_video:
+        if video_slot:
             video = make_video_from_image(image)
             if video is None:
-                print("Daily video conversion failed; publishing the single image instead.", flush=True)
+                print("Video creation failed; publishing the single image instead.", flush=True)
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
@@ -775,7 +794,8 @@ def publish(article, force_video=False, recent_posts=None):
 
     safe_summary = html.escape(summary[:available])
 
-    caption = prefix + safe_summary + footer
+    hashtags = html.escape(build_hashtags(title, article.get("description", "")))
+    caption = prefix + safe_summary + "\n\n" + hashtags + footer
 
     try:
         if video is not None:
