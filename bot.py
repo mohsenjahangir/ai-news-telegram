@@ -446,7 +446,7 @@ def rss_video_candidates(entry):
     for item in entry.get("media_content", []) or []:
         media_type = (item.get("type") or "").lower()
         url = item.get("url")
-        if url and (media_type.startswith("video/") or re.search(r"\\.(mp4|mov|webm)(?:[?#]|$)", url, re.I)):
+        if url and (media_type.startswith("video/") or re.search(r"\.(mp4|mov|webm)(?:[?#]|$)", url, re.I)):
             candidates.append(url)
     for item in entry.get("links", []) or []:
         media_type = (item.get("type") or "").lower()
@@ -481,7 +481,7 @@ def download_article_video(video_url):
         response = session.get(video_url, timeout=(10, 40), stream=True, allow_redirects=True)
         response.raise_for_status()
         content_type = response.headers.get("content-type", "").lower()
-        if not (content_type.startswith("video/") or re.search(r"\\.mp4(?:[?#]|$)", video_url, re.I)):
+        if not (content_type.startswith("video/") or re.search(r"\.mp4(?:[?#]|$)", video_url, re.I)):
             print(f"Skipping non-video media: {content_type}", flush=True)
             return None
         chunks = []
