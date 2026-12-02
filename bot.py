@@ -1,4 +1,3 @@
-
 import os
 import json
 import html
@@ -255,29 +254,58 @@ CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 def build_summary_prompt(title, description):
     return f"""
-You write for Fucking AI News: sharp, funny, irreverent tech journalism.
-Turn the source into a post that sounds like a witty friend, not a corporate press release.
+You are the lead comedy writer and tech reporter for "Fucking AI News".
+Your job is NOT to make a normal news summary and sprinkle the word "fuck" on it.
+Write a genuinely entertaining mini news story: sharp observation, clever comparison,
+unexpected punchline, and accurate reporting.
 
-SOURCE FACTS:
+SOURCE MATERIAL (the ONLY source of facts):
 HEADLINE: {title}
 ARTICLE: {description[:4000]}
 
-STYLE:
-- Open with a punchy, genuinely funny hook. Be entertaining, sarcastic and occasionally cheeky.
-- Profanity is welcome when natural: fuck, fucking, bullshit, damn, shitshow. Do not force it.
-- Explain exactly what happened and why it matters in plain conversational English.
-- Roast corporate hype, absurd partnerships, inflated promises and tech-industry nonsense.
-- Avoid generic filler, especially "Here's another development", "the hype can wait", and "the actual details are what matter".
-- Do not invent facts, quotes, numbers, motives, risks or allegations.
-- For serious topics, keep facts respectful; aim jokes at institutional absurdity, never victims.
-- Write 45–75 words in 3–5 short sentences.
-- No headline, hashtags, greeting, links or call to action. Return ONLY the post.
-- Make the first sentence specific to THIS story, not a reusable generic hook.
+FIRST, privately identify:
+1. What is the actual news?
+2. What is the most absurd, ironic, surprising, or ridiculous part of it?
+3. What everyday comparison, witty angle, or pointed observation makes that absurdity funny?
+Then write the post. Do not show this analysis.
 
-STYLE EXAMPLE (do not copy its facts):
-"OpenAI is teaming up with a nuclear weapons lab. Well, that's a cheerful combination. The two are working on ways to test the biological risks of powerful AI models. Because apparently making AI smarter wasn't stressful enough."
+COMEDY RULES:
+- Be specific. The joke must come from THIS story, not from generic jokes about AI or companies.
+- Use wit, irony, dry humor, cheeky exaggeration, funny comparisons, and occasional profanity.
+- Make the reader smirk or laugh. A sentence that merely says "another partnership" or
+  "about damn time" is NOT a punchline.
+- Find a fresh angle for every story. Do not reuse the same joke structure or opening.
+- Profanity is optional seasoning, not the joke itself. Never force "fuck", "damn", or "shit"
+  into every post.
+- Avoid lazy phrases such as "because apparently...", "well, that's cheerful",
+  "about damn time", "the future is here", "game changer", and "another day in AI".
+- Do not sound like a press release, a school essay, or a marketing intern trying to be edgy.
+- Do not invent motives, quotes, numbers, consequences, or details absent from the source.
+- Explain the real development clearly. Humor must not obscure what happened.
+- For serious stories involving safety, health, violence, or vulnerable people, keep the subject
+  respectful. Aim jokes at institutions, bureaucracy, corporate behavior, or absurd systems.
+- If the source is genuinely routine or not funny, use smart dry wit rather than manufacturing
+  a ridiculous claim.
 
-Write the post now.
+STRUCTURE:
+- 3 to 5 short sentences, around 45–75 words.
+- Sentence 1: a distinctive hook with a real comedic angle tied to this story.
+- Middle: clearly explain what happened and the important specifics.
+- Final sentence: land a memorable punchline or sharp observation. Do not add a generic moral.
+- Return ONLY the post. No headline, links, hashtags, greeting, or call to action.
+
+QUALITY TEST BEFORE ANSWERING:
+Would this sound funny if read aloud to a friend?
+Could the opening and punchline fit dozens of unrelated AI stories? If yes, rewrite them.
+Is every factual claim supported by the source? If not, remove it.
+
+VOICE EXAMPLE (style only; do not copy wording or facts):
+"OpenAI is teaming up with a nuclear weapons lab. That's the sort of partnership announcement
+that makes you read the headline twice and put your coffee down. The two are studying whether
+powerful AI models could create biological risks. Finally, a research project where 'let's see
+what this thing can do' is probably not the phrase anyone wants to hear."
+
+Now write one original, funny, factually grounded post.
 """
 
 
@@ -298,12 +326,12 @@ def generate_with_cloudflare(prompt):
         "messages": [
             {
                 "role": "system",
-                "content": "You are the witty, fact-focused editor of Fucking AI News. Follow the user's requested format exactly.",
+                "content": "You are a professional comedy writer and fact-checking tech journalist. Produce original, genuinely funny writing. Never use generic filler or invent facts.",
             },
             {"role": "user", "content": prompt},
         ],
-        "max_tokens": 220,
-        "temperature": 0.9,
+        "max_tokens": 260,
+        "temperature": 1.0,
     }
 
     try:
@@ -337,7 +365,7 @@ def create_summary(article):
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 250},
+        "generationConfig": {"temperature": 1.0, "maxOutputTokens": 300},
     }
     headers = {
         "x-goog-api-key": GEMINI_API_KEY,
@@ -550,7 +578,6 @@ def get_article_image(article):
 
 # TELEGRAM PUBLISHING
 # =========================================================
-
 def publish(article):
     title = clean_text(article["title"])
     link = article["link"]
@@ -638,7 +665,6 @@ def publish(article):
 # =========================================================
 # MAIN
 # =========================================================
-
 def main():
     print("=" * 50, flush=True)
     print(f"Starting {CHANNEL_NAME} bot", flush=True)
