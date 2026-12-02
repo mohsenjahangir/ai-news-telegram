@@ -31,6 +31,8 @@ IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
+COMEDY_HISTORY_FILE = "comedy_history.json"
+MAX_COMEDY_HISTORY = 15
 
 GEMINI_API_URL = (
     "https://generativelanguage.googleapis.com/v1beta/"
@@ -161,6 +163,20 @@ def load_posted():
         return set()
 
 
+def load_comedy_history():
+    try:
+        with open(COMEDY_HISTORY_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_comedy_history(history):
+    with open(COMEDY_HISTORY_FILE, "w", encoding="utf-8") as file:
+        json.dump(history[-MAX_COMEDY_HISTORY:], file, ensure_ascii=False, indent=2)
+
+
 def save_posted(posted):
     with open(POSTED_FILE, "w", encoding="utf-8") as file:
         json.dump(sorted(posted), file, indent=2)
@@ -255,10 +271,15 @@ import time
 CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
-def build_summary_prompt(title, description):
+def build_summary_prompt(title, description, recent_posts=None):
+    recent_posts = recent_posts or []
+    recent_examples = "\\n".join(f"- {post[:220]}" for post in recent_posts[-MAX_COMEDY_HISTORY:]) or "- No previous posts supplied."
     return f"""
 You write the news for FUCKING AI NEWS: a brutally funny, sharp-tongued technology channel.
 You are a comedy writer who understands the technology, not a bot that adds random swear words.
+
+RECENT CHANNEL POSTS — DO NOT COPY THEIR JOKES, OPENINGS, METAPHORS, OR RHYTHMS:
+{recent_examples}
 
 SOURCE FACTS — do not go beyond these:
 HEADLINE: {title}
@@ -274,7 +295,11 @@ WRITE A MINI STORY, NOT A PRESS RELEASE:
   bullshit, bastard, dumbass are allowed. Profanity should land like a punchline, not seasoning.
 - Be irreverent, cheeky, audacious and a little outrageous. Roast corporate nonsense,
   ridiculous product claims, bureaucracy, hype, and bad decisions.
-- Use a fresh comedic premise for every article. No repeated templates, metaphors, or endings.
+- Every post must use a different comedic engine: absurd scene, deadpan observation, mock instruction, sharp comparison, miniature dialogue, unexpected analogy, or pointed roast. Choose naturally; do not follow a fixed rotation.
+- Never reuse the same opening shape, sentence rhythm, metaphor family, punchline pattern, or joke target from recent posts.
+- Do not default to paperwork, coworkers, coffee, robots, babysitting, or 'AI needs...' jokes unless uniquely relevant to the story.
+- Do not force a joke into every sentence. One strong original joke beats four weak ones.
+- Read recent posts above and deliberately choose a noticeably different angle.
 - Make the humor understandable to an ordinary reader. Avoid tech jargon unless explained.
 
 NEVER:
@@ -345,10 +370,10 @@ def generate_with_cloudflare(prompt):
     return None
 
 
-def create_summary(article):
+def create_summary(article, recent_posts=None):
     title = clean_text(article["title"])
     description = clean_text(article["description"])
-    prompt = build_summary_prompt(title, description)
+    prompt = build_summary_prompt(title, description, recent_posts)
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -698,7 +723,7 @@ def get_article_image(article):
 
 # TELEGRAM PUBLISHING
 # =========================================================
-def publish(article, force_video=False):
+def publish(article, force_video=False, recent_posts=None):
     title = clean_text(article["title"])
     link = article["link"]
 
@@ -706,7 +731,7 @@ def publish(article, force_video=False):
     print(f"Importance score: {article.get('score', 0)}", flush=True)
 
     print("Creating news summary...", flush=True)
-    summary = create_summary(article)
+    summary = create_summary(article, recent_posts)
     if not summary:
         print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
         return False
@@ -795,6 +820,7 @@ def main():
     print("=" * 50, flush=True)
 
     posted = load_posted()
+    comedy_history = load_comedy_history()
     articles = fetch_news()
 
     published_count = 0
@@ -815,11 +841,13 @@ def main():
             flush=True,
         )
 
-        success = publish(article, force_video=force_daily_video)
+        success = publish(article, force_video=force_daily_video, recent_posts=comedy_history)
 
         if success:
             posted.add(article["link"])
             save_posted(posted)
+            comedy_history.append(clean_text(summary))
+            save_comedy_history(comedy_history)
 
             published_count += 1
 
