@@ -5,10 +5,15 @@ import html
 import re
 import requests
 import feedparser
+from google import genai
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+MODEL = "gemini-3.8-flash"
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 
@@ -31,6 +36,42 @@ def clean_text(text):
     text = re.sub(r"<[^>]+>", "", text or "")
     return html.unescape(text).strip()
 
+def create_summary(title, description):
+    source_text = f"Title: {title}\nArticle description: {description}"
+
+    prompt = f"""
+You are an expert technology news editor.
+
+Write a clear, engaging English summary of this AI news article.
+
+Requirements:
+- 60 to 90 words.
+- Explain what happened and why it matters.
+- Use simple, professional English.
+- Do not invent facts or add information not in the source.
+- Do not include a headline or hashtags.
+- Return only the summary.
+
+Article:
+{source_text}
+"""
+
+    try:
+        result = client.interactions.create(
+            model=MODEL,
+            input=prompt
+        )
+        summary = (result.output_text or "").strip()
+
+        if summary:
+            return summary
+
+    except Exception as error:
+        print(f"Gemini summary failed: {error}")
+    
+    print("Using original RSS description instead.")
+    return description[:600]
+
 def get_image(article):
     for item in article.get("media_content", []):
         if item.get("url"):
@@ -46,13 +87,19 @@ def get_image(article):
 
     content = article.get("summary", "")
     match = re.search(r'<img[^>]+src=["\']([^"\']+)', content)
+
     return match.group(1) if match else None
 
 def publish(article):
-    title = html.escape(clean_text(article.get("title", "AI News")))
-    summary = html.escape(clean_text(
+    raw_title = clean_text(article.get("title", "AI News"))
+    raw_description = clean_text(
         article.get("summary", article.get("description", ""))
-    )[:500])
+    )
+
+    summary = create_summary(raw_title, raw_description)
+
+    title = html.escape(raw_title)
+    summary = html.escape(summary)
 
     link = html.escape(article.get("link", ""), quote=True)
 
@@ -80,7 +127,7 @@ def publish(article):
         if response.ok and response.json().get("ok"):
             return
 
-        print("Image unavailable; sending text instead.")
+        print("Image unavailable. Sending text instead.")
 
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
@@ -103,6 +150,7 @@ def main():
 
         for article in feed.entries:
             link = article.get("link", "")
+
             if link and link not in posted:
                 articles.append(article)
 
@@ -118,8 +166,10 @@ def main():
             break
 
         publish(article)
+
         posted.add(article["link"])
         count += 1
+
         print("Published:", article.get("title", "AI News"))
 
     with open(POSTED_FILE, "w") as file:
