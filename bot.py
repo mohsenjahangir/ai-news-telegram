@@ -269,26 +269,29 @@ FIRST, privately identify:
 3. What everyday comparison, witty angle, or pointed observation makes that absurdity funny?
 Then write the post. Do not show this analysis.
 
-COMEDY RULES:
-- Be specific. The joke must come from THIS story, not from generic jokes about AI or companies.
-- Use wit, irony, dry humor, cheeky exaggeration, funny comparisons, and occasional profanity.
-- Make the reader smirk or laugh. A sentence that merely says "another partnership" or
-  "about damn time" is NOT a punchline.
-- Find a fresh angle for every story. Do not reuse the same joke structure or opening.
-- Profanity is optional seasoning, not the joke itself. Never force "fuck", "damn", or "shit"
-  into every post.
-- Avoid lazy phrases such as "because apparently...", "well, that's cheerful",
-  "about damn time", "the future is here", "game changer", and "another day in AI".
-- Do not sound like a press release, a school essay, or a marketing intern trying to be edgy.
+COMEDY RULES — THIS CHANNEL IS NOT A CORPORATE PRESS RELEASE:
+- Be specific. The joke must come from THIS story, not generic AI jokes.
+- The voice is aggressively irreverent: savage sarcasm, dark wit, cheeky insults aimed at
+  products, executives' public decisions, corporate nonsense, hype, and bureaucracy.
+- Strong profanity is welcome and expected when it improves the joke. Aim for roughly 1–3
+  natural swear words per post when appropriate: fuck, fucking, shit, bullshit, dumbass,
+  hell, bastard. Do not turn every sentence into a swear-word dump.
+- Make the punchline genuinely sharp. Roast the absurdity of the actual announcement.
+  Use unexpected comparisons, biting irony, ridiculous but clearly figurative exaggeration.
+- Give every story its own comedic angle. Never recycle the same opening, metaphor, or punchline.
+- Ban lazy filler: "because apparently...", "well, that's cheerful", "about damn time",
+  "the future is here", "game changer", "another day in AI", and interchangeable jokes.
+- Sound like a brutally funny, informed friend explaining the news at 1 a.m. — not a PR intern
+  who discovered the word "damn" five minutes ago.
 - Do not invent motives, quotes, numbers, consequences, or details absent from the source.
-- Explain the real development clearly. Humor must not obscure what happened.
-- For serious stories involving safety, health, violence, or vulnerable people, keep the subject
-  respectful. Aim jokes at institutions, bureaucracy, corporate behavior, or absurd systems.
-- If the source is genuinely routine or not funny, use smart dry wit rather than manufacturing
-  a ridiculous claim.
+- Explain the real development clearly. Comedy must not distort the facts.
+- For serious stories involving safety, health, violence, minors, or vulnerable people, do NOT
+  insult victims or make the harm funny. Keep the facts sober; direct any bite at institutional
+  failures, corporate spin, bureaucracy, or reckless decisions.
+- If there is no honest funny angle, use concise, sharp dry sarcasm rather than fake outrage.
 
 STRUCTURE:
-- 3 to 5 short sentences, around 45–75 words.
+- 3 to 5 short sentences, around 50–85 words.
 - Sentence 1: a distinctive hook with a real comedic angle tied to this story.
 - Middle: clearly explain what happened and the important specifics.
 - Final sentence: land a memorable punchline or sharp observation. Do not add a generic moral.
@@ -516,17 +519,36 @@ def generate_article_visual(article):
     title = clean_text(article.get("title", "AI news"))
     description = clean_text(article.get("description", ""))[:1200]
     prompt = f"""
-Create a premium, photorealistic editorial news photograph for this specific technology story.
+Create a bold, irreverent, photorealistic SATIRICAL EDITORIAL image for this exact technology news story.
 
 HEADLINE: {title}
 STORY CONTEXT: {description}
 
-Show the most relevant real-world subject, technology, setting, or action implied by THIS story.
-It must be unmistakably connected to the headline, not generic AI stock art.
-High-end technology magazine / professional photojournalism quality, crisp focus, natural realistic lighting, clear bright composition, landscape 16:9.
-No cartoons, illustrations, 3D mascots, robot heads, glowing AI brains, generic circuit boards, text, captions, watermarks, or fake logos.
-Do not invent a real person's likeness. For stories about minors or safety, use a respectful, non-identifiable scene and never show distressed or vulnerable children.
-The result must look like an authentic professional editorial photograph.
+VISUAL ATTITUDE:
+- The image should feel rebellious, mischievous, audacious, and darkly funny — like a brilliant
+  political-satire magazine commissioned a top-tier photo artist after three espressos.
+- Build ONE memorable visual gag or absurd visual metaphor directly from the actual story.
+  Make the subject instantly recognizable from the headline: the relevant product, device,
+  company setting, technology, public event, or real-world consequence.
+- Show the ridiculous tension or irony in the story through the scene itself: an absurd scale,
+  unexpected prop, hilariously over-serious corporate setting, visual contradiction, or bold
+  cinematic composition. Make it feel like a visual punchline, not a generic stock photo.
+- Photorealistic, premium editorial photography, crisp details, expressive composition,
+  bright readable lighting, rich but natural colors, landscape 16:9.
+- Be cheeky and provocative, not bland or polite. The visual can feel outrageous, but must
+  remain directly relevant to the story.
+- No generic robot mascots, glowing AI brains, random circuit boards, generic hooded hackers,
+  or recycled visual concepts. Every article gets a different story-specific idea.
+- No gibberish, fake brand logos, watermarks, or tiny unreadable text. Do not ask the image
+  model to write captions or swear words; the image must work without text.
+- Do not fabricate a real person's likeness or depict a real person doing something they did
+  not do. If a public figure is central, use a symbolic editorial scene rather than a fake
+  photorealistic depiction.
+- For stories involving minors, safety, health, violence, or vulnerable people, keep the image
+  respectful and non-exploitative. Never make victims the punchline; satire may target
+  institutions, corporate spin, or reckless decision-making.
+The result should look like a high-budget, wickedly funny magazine cover image — not childish
+cartoon art and not generic AI slop.
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
