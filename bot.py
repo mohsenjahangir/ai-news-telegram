@@ -22,6 +22,7 @@ GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 MODEL = "gemini-3.8-flash"
+
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 
@@ -45,8 +46,9 @@ def clean_text(text):
 
 def load_posted():
     try:
-        with open(POSTED_FILE) as file:
+        with open(POSTED_FILE, encoding="utf-8") as file:
             return set(json.load(file))
+
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
 
@@ -63,17 +65,16 @@ def create_summary(title, description):
     prompt = f"""
 You are a professional technology journalist writing for an AI news channel.
 
-Write a detailed, engaging news summary based on the article below.
+Write an engaging news summary based only on the article below.
 
 Requirements:
-- Write 120–150 words.
-- Use 4–5 complete sentences.
+- Write 70–90 words.
+- Use 3–4 complete sentences.
 - Explain what happened and who is involved.
-- Include important details, figures, and developments when available.
-- Explain why this news matters to AI users, businesses, or the technology industry.
-- Provide useful context without repeating information.
+- Include important details when available.
+- Explain why the news matters.
 - Use clear, natural, professional English.
-- Do not invent facts or add unsupported information.
+- Do not invent facts.
 - Do not write a headline or hashtags.
 - Return only the summary.
 
@@ -96,6 +97,7 @@ Article:
         print(f"Gemini summary failed: {error}")
 
     print("Using original RSS description instead.")
+
     return description[:600] or "Read the full article for more information."
 
 
@@ -116,6 +118,7 @@ def get_font(size, bold=False):
     for path in font_paths:
         try:
             return ImageFont.truetype(path, size)
+
         except OSError:
             continue
 
@@ -130,9 +133,7 @@ def wrap_text(draw, text, font, max_width):
 
     for word in words:
 
-        test_line = (
-            f"{current_line} {word}".strip()
-        )
+        test_line = f"{current_line} {word}".strip()
 
         width = draw.textbbox(
             (0, 0),
@@ -142,6 +143,7 @@ def wrap_text(draw, text, font, max_width):
 
         if width <= max_width:
             current_line = test_line
+
         else:
             if current_line:
                 lines.append(current_line)
@@ -159,11 +161,7 @@ def generate_news_image(title):
     width = 1200
     height = 675
 
-    image = Image.new(
-        "RGB",
-        (width, height)
-    )
-
+    image = Image.new("RGB", (width, height))
     draw = ImageDraw.Draw(image)
 
     # Dark blue gradient background
@@ -180,7 +178,7 @@ def generate_news_image(title):
             fill=(r, g, b)
         )
 
-    # Deterministic decorative network
+    # Decorative network
     seed = int(
         hashlib.sha256(
             title.encode("utf-8")
@@ -215,7 +213,7 @@ def generate_news_image(title):
                     width=2
                 )
 
-    # Glowing network nodes
+    # Network nodes
     for x, y in points:
 
         draw.ellipse(
@@ -236,7 +234,7 @@ def generate_news_image(title):
         width=2
     )
 
-    # Top branding
+    # Branding
     brand_font = get_font(25, bold=True)
 
     draw.text(
@@ -246,7 +244,7 @@ def generate_news_image(title):
         fill=(100, 190, 255)
     )
 
-    # Small accent line
+    # Accent line
     draw.rounded_rectangle(
         (65, 100, 230, 107),
         radius=4,
@@ -263,7 +261,6 @@ def generate_news_image(title):
         760
     )
 
-    # Limit to four lines
     if len(lines) > 4:
         lines = lines[:4]
         lines[-1] = lines[-1].rstrip(".,") + "..."
@@ -283,7 +280,7 @@ def generate_news_image(title):
 
         y_position += 75
 
-    # Bottom label
+    # Footer
     footer_font = get_font(20)
 
     draw.text(
@@ -293,7 +290,6 @@ def generate_news_image(title):
         fill=(130, 155, 190)
     )
 
-    # Save image in memory
     output = BytesIO()
 
     image.save(
@@ -307,7 +303,7 @@ def generate_news_image(title):
     return output
 
 
-# ---------------- TELEGRAM PUBLISHING ----------------
+# ---------------- TELEGRAM MESSAGING ----------------
 
 def send_message(text):
 
@@ -330,6 +326,56 @@ def send_message(text):
         raise RuntimeError(result)
 
 
+# ---------------- CAPTION BUILDER ----------------
+
+def create_caption(title, summary, link):
+
+    safe_title = html.escape(title)
+    safe_summary = html.escape(summary)
+
+    safe_link = html.escape(link, quote=True)
+
+    link_part = ""
+
+    if link:
+        link_part = (
+            f'\n\n🔗 <a href="{safe_link}">Read the full story</a>'
+        )
+
+    branding = "\n\n🚀 <b>NextGen AI Updates</b>"
+
+    # Telegram photo captions have a 1024-character limit.
+    # Shorten the summary if necessary.
+    while True:
+
+        caption = (
+            f"🤖 <b>{safe_title}</b>\n\n"
+            f"{safe_summary}"
+            f"{branding}"
+            f"{link_part}"
+        )
+
+        if len(caption) <= 1024:
+            return caption
+
+        if len(summary) > 30:
+            summary = summary[:-40].rstrip() + "..."
+            safe_summary = html.escape(summary)
+
+        elif len(title) > 40:
+            title = title[:len(title) - 20].rstrip() + "..."
+            safe_title = html.escape(title)
+
+        else:
+            # Last-resort short caption
+            return (
+                f"🤖 <b>{safe_title[:200]}</b>\n\n"
+                f"🚀 <b>NextGen AI Updates</b>"
+            )
+
+
+# ---------------- PUBLISHING ----------------
+
 def publish(article):
 
     title = clean_text(
@@ -346,22 +392,24 @@ def publish(article):
     link = article.get("link", "")
 
     print("Creating AI summary...")
-    summary = create_summary(title, description)
 
-    print("Generating original news graphic...")
-    image = generate_news_image(title)
-
-    safe_title = html.escape(title)
-    safe_summary = html.escape(summary)
-    safe_link = html.escape(link, quote=True)
-
-    caption = (
-        f"🤖 <b>{safe_title}</b>\n\n"
-        f"🚀 <b>NextGen AI Updates</b>"
+    summary = create_summary(
+        title,
+        description
     )
 
-    # Upload our own generated image to Telegram
-    photo_response = requests.post(
+    print("Generating original news graphic...")
+
+    image = generate_news_image(title)
+
+    caption = create_caption(
+        title,
+        summary,
+        link
+    )
+
+    # One photo message containing the complete caption
+    response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
         data={
             "chat_id": CHANNEL,
@@ -378,38 +426,15 @@ def publish(article):
         timeout=60
     )
 
-    photo_ok = False
+    response.raise_for_status()
 
-    try:
-        photo_ok = (
-            photo_response.ok
-            and photo_response.json().get("ok")
-        )
-    except ValueError:
-        pass
+    result = response.json()
 
-    if not photo_ok:
-        print("Image upload failed:")
-        print(photo_response.text)
+    if not result.get("ok"):
 
-        # Fall back to a text-only post
-        message = (
-            f"🤖 <b>{safe_title}</b>\n\n"
-            f"{safe_summary}\n\n"
-            f'🔗 <a href="{safe_link}">Read the full story</a>\n\n'
-            f"🚀 <b>NextGen AI Updates</b>"
-        )
+        raise RuntimeError(result)
 
-        send_message(message)
-        return
-
-    # Send the detailed summary separately
-    message = (
-        f"{safe_summary}\n\n"
-        f'🔗 <a href="{safe_link}">Read the full story</a>'
-    )
-
-    send_message(message)
+    print("Image and complete caption published successfully.")
 
 
 # ---------------- MAIN ----------------
@@ -438,6 +463,7 @@ def main():
                     seen.add(link)
 
         except Exception as error:
+
             print(f"Feed error: {error}")
 
     articles.sort(
@@ -473,11 +499,13 @@ def main():
                 error
             )
 
-    with open(POSTED_FILE, "w") as file:
+    with open(POSTED_FILE, "w", encoding="utf-8") as file:
 
         json.dump(
             list(posted),
-            file
+            file,
+            ensure_ascii=False,
+            indent=2
         )
 
     print(f"Finished. Published {count} article(s).")
