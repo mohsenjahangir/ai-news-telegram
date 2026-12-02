@@ -9,7 +9,7 @@ import feedparser
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHANNEL = os.environ["CHANNEL"]
 
-MAX_POSTS = 2
+MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 
 FEEDS = [
@@ -22,7 +22,7 @@ FEEDS = [
 
 def load_posted():
     try:
-        with open(POSTED_FILE, "r") as file:
+        with open(POSTED_FILE) as file:
             return set(json.load(file))
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
@@ -31,56 +31,96 @@ def clean_text(text):
     text = re.sub(r"<[^>]+>", "", text or "")
     return html.unescape(text).strip()
 
-def send_message(text):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    response = requests.post(url, data={
-        "chat_id": CHANNEL,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": False
-    })
+def get_image(article):
+    for item in article.get("media_content", []):
+        if item.get("url"):
+            return item["url"]
+
+    for item in article.get("media_thumbnail", []):
+        if item.get("url"):
+            return item["url"]
+
+    for item in article.get("enclosures", []):
+        if item.get("type", "").startswith("image/"):
+            return item.get("href") or item.get("url")
+
+    content = article.get("summary", "")
+    match = re.search(r'<img[^>]+src=["\']([^"\']+)', content)
+    return match.group(1) if match else None
+
+def publish(article):
+    title = html.escape(clean_text(article.get("title", "AI News")))
+    summary = html.escape(clean_text(
+        article.get("summary", article.get("description", ""))
+    )[:500])
+
+    link = html.escape(article.get("link", ""), quote=True)
+
+    caption = (
+        f"🤖 <b>{title}</b>\n\n"
+        f"{summary}\n\n"
+        f'🔗 <a href="{link}">Read the full story</a>\n\n'
+        f"🚀 <b>NextGen AI Updates</b>"
+    )
+
+    image = get_image(article)
+
+    if image:
+        response = requests.post(
+            f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
+            data={
+                "chat_id": CHANNEL,
+                "photo": image,
+                "caption": caption,
+                "parse_mode": "HTML"
+            },
+            timeout=30
+        )
+
+        if response.ok and response.json().get("ok"):
+            return
+
+        print("Image unavailable; sending text instead.")
+
+    response = requests.post(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        data={
+            "chat_id": CHANNEL,
+            "text": caption,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": False
+        },
+        timeout=30
+    )
     response.raise_for_status()
 
 def main():
     posted = load_posted()
-    new_articles = []
+    articles = []
 
     for feed_url in FEEDS:
         feed = feedparser.parse(feed_url)
 
-        for entry in feed.entries:
-            link = entry.get("link", "")
+        for article in feed.entries:
+            link = article.get("link", "")
             if link and link not in posted:
-                new_articles.append(entry)
+                articles.append(article)
 
-    new_articles.sort(
-        key=lambda item: item.get("published_parsed") or (0,),
+    articles.sort(
+        key=lambda a: a.get("published_parsed") or (0,),
         reverse=True
     )
 
     count = 0
 
-    for article in new_articles:
+    for article in articles:
         if count >= MAX_POSTS:
             break
 
-        title = html.escape(clean_text(article.get("title", "AI News")))
-        summary = html.escape(clean_text(
-            article.get("summary", article.get("description", ""))
-        )[:700])
-        link = html.escape(article.get("link", ""), quote=True)
-
-        message = (
-            f"🤖 <b>{title}</b>\n\n"
-            f"{summary}\n\n"
-            f"🔗 <a href=\"{link}\">Read the full story</a>\n\n"
-            f"🚀 <b>NextGen AI Updates</b>"
-        )
-
-        send_message(message)
+        publish(article)
         posted.add(article["link"])
         count += 1
-        print(f"Published: {title}")
+        print("Published:", article.get("title", "AI News"))
 
     with open(POSTED_FILE, "w") as file:
         json.dump(list(posted), file)
