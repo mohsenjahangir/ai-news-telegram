@@ -252,39 +252,24 @@ def create_summary(article):
     description = clean_text(article["description"])
 
     prompt = f"""
-You are an absolutely UNFILTERED, foul-mouthed, sarcastic
-technology journalist writing for Fucking AI News.
+You write for Fucking AI News: a sharp, funny, irreverent tech-news channel.
+Write like a brutally honest friend who understands technology, not a corporate press release.
 
-Turn this news into an entertaining, sharp, hilarious,
-and informative Telegram post.
+FACTS FROM THE SOURCE:
+HEADLINE: {title}
+SOURCE TEXT: {description[:4000]}
 
-NEWS HEADLINE:
-{title}
-
-ORIGINAL NEWS:
-{description[:4000]}
-
-WRITING STYLE:
-
-- Be bold, sarcastic, irreverent, and genuinely funny.
-- Roast corporate hype, ridiculous claims, dumb product
-  decisions, and absurd technology developments.
-- Use profanity naturally when it makes the joke better.
-- Words like fuck, fucking, bullshit, motherfucker,
-  shitshow, damn, and occasionally bitch are allowed.
-- Don't force profanity into every sentence.
-- Sound like a brutally honest tech journalist.
-- Start with an attention-grabbing sentence.
-- Explain what happened and why it matters.
-- Keep it between 70 and 100 words.
-- Use 3 to 5 sentences.
-- Do not invent facts, quotes, statistics, or allegations.
-- Do not present speculation as confirmed information.
-- Never insult people based on personal characteristics.
-- Respect victims when reporting tragedies or serious harm.
-
-Return ONLY the finished news summary.
-No title, hashtags, or explanations.
+STYLE:
+- Open with a punchy hook that makes people want to read.
+- Explain what actually happened and why it matters in plain English.
+- Be witty, sarcastic and cheeky. Roast hype or absurd decisions when the facts justify it.
+- Natural profanity is welcome: fuck, fucking, bullshit, shitshow, damn. Never force it.
+- Avoid corporate filler such as "highlighting the importance" or "in an increasingly...".
+- Never invent facts, quotes, statistics, motives or allegations.
+- Do not exaggerate what the source establishes.
+- Treat serious harm and victims respectfully.
+- Write 45–75 words in 3–5 short sentences.
+- No hashtags, greeting, title or call to action. Return only the finished post.
 """
 
     payload = {
@@ -366,56 +351,69 @@ No title, hashtags, or explanations.
 # FALLBACK IMAGE
 # =========================================================
 
-def create_fallback_image(title):
-    image = Image.new("RGB", (1200, 675), (15, 15, 25))
-    draw = ImageDraw.Draw(image)
-
-    draw.rectangle(
-        (0, 0, 1200, 675),
-        fill=(20, 15, 35),
-    )
-
-    draw.ellipse(
-        (750, -250, 1400, 400),
-        fill=(100, 30, 130),
-    )
-
-    draw.ellipse(
-        (-200, 400, 450, 1050),
-        fill=(130, 25, 40),
-    )
-
+def add_image_branding(image, title):
+    """Overlay the real story headline and channel identity on every image."""
+    image = ImageOps.fit(image.convert("RGB"), (1200, 675),
+                         method=Image.Resampling.LANCZOS)
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    draw.rounded_rectangle((32, 365, 1168, 638), radius=26,
+                           fill=(7, 8, 18, 218),
+                           outline=(255, 65, 85, 230), width=3)
     try:
-        font = ImageFont.truetype(
-            "DejaVuSans-Bold.ttf",
-            52,
-        )
+        headline_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 39)
+        brand_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 27)
+        handle_font = ImageFont.truetype("DejaVuSans.ttf", 23)
     except OSError:
-        font = ImageFont.load_default()
+        headline_font = brand_font = handle_font = ImageFont.load_default()
 
-    draw.text(
-        (65, 250),
-        "FUCKING AI NEWS",
-        font=font,
-        fill=(255, 255, 255),
-    )
+    # Show the actual article headline, not an invented claim.
+    words, lines, current = clean_text(title).split(), [], ""
+    for word in words:
+        candidate = (current + " " + word).strip()
+        if len(candidate) > 38 and current:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        lines.append(current)
+    if len(lines) > 3:
+        lines = lines[:3]
+        lines[2] = lines[2].rstrip(" .") + "..."
 
-    draw.text(
-        (65, 330),
-        "NO CORPORATE BULLSHIT.",
-        font=font,
-        fill=(255, 190, 40),
-    )
+    y = 390
+    for line in lines:
+        draw.text((64, y), line, font=headline_font,
+                  fill=(255, 255, 255, 255))
+        y += 51
+    draw.text((64, 575), "FUCKING AI NEWS", font=brand_font,
+              fill=(255, 205, 55, 255))
+    draw.text((825, 580), "@FuckingAINews", font=handle_font,
+              fill=(235, 235, 245, 255))
 
+    branded = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
     output = BytesIO()
-    image.save(output, format="JPEG", quality=90)
+    branded.save(output, format="JPEG", quality=91)
     output.seek(0)
-
     return output
 
 
-# =========================================================
-# CLOUDFLARE AI IMAGE GENERATION
+def create_fallback_image(title):
+    image = Image.new("RGB", (1200, 675), (20, 15, 35))
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((760, -240, 1420, 420), fill=(100, 30, 130))
+    draw.ellipse((-220, 390, 430, 1040), fill=(130, 25, 40))
+    # A comic robot keeps fallback posts on-brand.
+    draw.rounded_rectangle((430, 85, 770, 390), radius=85, fill=(75, 88, 120))
+    draw.rounded_rectangle((480, 175, 720, 270), radius=28, fill=(12, 15, 28))
+    draw.ellipse((520, 200, 575, 245), fill=(80, 220, 255))
+    draw.ellipse((625, 200, 680, 245), fill=(80, 220, 255))
+    draw.arc((535, 255, 675, 350), 10, 170, fill=(255, 205, 55), width=9)
+    draw.rounded_rectangle((510, 55, 690, 125), radius=18, fill=(220, 35, 55))
+    return add_image_branding(image, title)
+
+
 # =========================================================
 
 def generate_ai_image(article):
@@ -516,25 +514,8 @@ Create a polished, eye-catching editorial illustration.
             BytesIO(image_bytes)
         ).convert("RGB")
 
-        image = ImageOps.fit(
-            image,
-            (1200, 675),
-            method=Image.Resampling.LANCZOS,
-        )
-
-        output = BytesIO()
-
-        image.save(
-            output,
-            format="JPEG",
-            quality=90,
-        )
-
-        output.seek(0)
-
         print("Cloudflare image generated successfully.", flush=True)
-
-        return output
+        return add_image_branding(image, title)
 
     except Exception as error:
         print(f"Cloudflare image generation failed: {error}", flush=True)
