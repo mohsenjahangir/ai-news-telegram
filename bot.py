@@ -803,6 +803,9 @@ def publish(article, force_video=False, recent_posts=None):
             raise RuntimeError(f"Telegram error: {result}")
 
         print(f"{CHANNEL_NAME} post published successfully.", flush=True)
+        if recent_posts is not None:
+            recent_posts.append(clean_text(summary))
+            save_comedy_history(recent_posts)
         return True
 
     except Exception as error:
@@ -846,9 +849,6 @@ def main():
         if success:
             posted.add(article["link"])
             save_posted(posted)
-            comedy_history.append(clean_text(summary))
-            save_comedy_history(comedy_history)
-
             published_count += 1
 
             print(
