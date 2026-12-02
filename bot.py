@@ -46,7 +46,97 @@ FEEDS = [
 
 
 # =========================================================
-# HISTORY
+# TEXT CLEANING
+# =========================================================
+
+def clean_text(text):
+    from html import unescape
+    import re
+
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = unescape(text)
+    text = re.sub(r"\s+", " ", text)
+
+    return text.strip()
+
+
+# =========================================================
+# NEWS IMPORTANCE SCORING
+# =========================================================
+
+def score_article(article):
+    title = clean_text(article["title"]).lower()
+    description = clean_text(article["description"]).lower()
+
+    score = 0
+
+    high_priority = [
+        "breakthrough",
+        "launches",
+        "announces",
+        "released",
+        "new model",
+        "frontier model",
+        "major update",
+        "artificial general intelligence",
+        "agi",
+        "gpt-5",
+        "gemini",
+        "claude",
+        "openai",
+        "anthropic",
+        "nvidia",
+        "deepmind",
+        "ai chip",
+        "robotics",
+        "autonomous",
+    ]
+
+    medium_priority = [
+        "artificial intelligence",
+        "machine learning",
+        "generative ai",
+        "large language model",
+        "funding",
+        "investment",
+        "acquisition",
+        "partnership",
+        "research",
+        "startup",
+        "chatbot",
+        "agent",
+        "automation",
+    ]
+
+    low_priority = [
+        "opinion",
+        "podcast",
+        "interview",
+        "weekly roundup",
+        "newsletter",
+    ]
+
+    for keyword in high_priority:
+        if keyword in title:
+            score += 5
+        elif keyword in description:
+            score += 2
+
+    for keyword in medium_priority:
+        if keyword in title:
+            score += 3
+        elif keyword in description:
+            score += 1
+
+    for keyword in low_priority:
+        if keyword in title:
+            score -= 3
+
+    return score
+
+
+# =========================================================
+# POSTED NEWS HISTORY
 # =========================================================
 
 def load_posted():
@@ -69,13 +159,14 @@ def save_posted(posted):
 
 
 # =========================================================
-# FETCH NEWS
+# FETCH AND RANK NEWS
 # =========================================================
 
 def fetch_news():
     print("Checking RSS feeds...")
 
     articles = []
+    seen_urls = set()
 
     for feed_url in FEEDS:
         try:
@@ -84,8 +175,10 @@ def fetch_news():
             for entry in feed.entries:
                 link = entry.get("link")
 
-                if not link:
+                if not link or link in seen_urls:
                     continue
+
+                seen_urls.add(link)
 
                 description = (
                     entry.get("summary")
@@ -93,37 +186,40 @@ def fetch_news():
                     or ""
                 )
 
-                articles.append({
+                article = {
                     "title": entry.get("title", "Untitled"),
                     "link": link,
                     "description": description,
                     "published_parsed": entry.get("published_parsed"),
-                })
+                }
+
+                article["score"] = score_article(article)
+
+                articles.append(article)
 
         except Exception as error:
             print(f"Feed error: {error}")
 
     articles.sort(
-        key=lambda article: article["published_parsed"] or (0,),
+        key=lambda article: (
+            article["score"],
+            article["published_parsed"] or (0,)
+        ),
         reverse=True,
     )
 
+    print(f"Found {len(articles)} articles.")
+
+    if articles:
+        print("Top news candidates:")
+
+        for article in articles[:5]:
+            print(
+                f"Score: {article['score']} | "
+                f"{article['title']}"
+            )
+
     return articles
-
-
-# =========================================================
-# CLEAN TEXT
-# =========================================================
-
-def clean_text(text):
-    from html import unescape
-    import re
-
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = unescape(text)
-    text = re.sub(r"\s+", " ", text)
-
-    return text.strip()
 
 
 # =========================================================
@@ -175,7 +271,10 @@ No title, no hashtags, no explanations.
 
     for attempt in range(3):
         try:
-            print(f"Generating Gemini summary (attempt {attempt + 1}/3)...")
+            print(
+                f"Generating Gemini summary "
+                f"(attempt {attempt + 1}/3)..."
+            )
 
             response = client.interactions.create(
                 model=GEMINI_MODEL,
@@ -192,12 +291,16 @@ No title, no hashtags, no explanations.
 
             if attempt < 2:
                 wait_time = 10 * (attempt + 1)
+
                 print(f"Retrying in {wait_time} seconds...")
                 time.sleep(wait_time)
 
     print("Gemini unavailable. Using original RSS description.")
 
-    return description[:900] or "A new development in the world of AI."
+    return (
+        description[:900]
+        or "A new development in the world of AI."
+    )
 
 
 # =========================================================
@@ -224,7 +327,10 @@ def create_fallback_image(title):
     )
 
     try:
-        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 52)
+        font = ImageFont.truetype(
+            "DejaVuSans-Bold.ttf",
+            52,
+        )
     except OSError:
         font = ImageFont.load_default()
 
@@ -260,7 +366,7 @@ def generate_ai_image(article):
     print("Creating news image...")
 
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
-        print("Cloudflare credentials missing. Using fallback image.")
+        print("Cloudflare credentials missing.")
         return create_fallback_image(title)
 
     endpoint = (
@@ -358,7 +464,9 @@ beautiful, funny, bold, and highly shareable.
 
             image_bytes = base64.b64decode(image_data)
 
-        image = Image.open(BytesIO(image_bytes)).convert("RGB")
+        image = Image.open(
+            BytesIO(image_bytes)
+        ).convert("RGB")
 
         image = ImageOps.fit(
             image,
@@ -390,6 +498,7 @@ def publish(article):
     link = article["link"]
 
     print(f"Preparing article: {title}")
+    print(f"Importance score: {article.get('score', 0)}")
 
     print("Creating news summary...")
     summary = create_summary(article)
@@ -400,32 +509,32 @@ def publish(article):
     safe_title = html.escape(title)
     safe_summary = html.escape(summary)
 
-    caption = (
-        f"<b>🚨 {safe_title}</b>\n\n"
-        f"{safe_summary}\n\n"
-        f"🔥 <b>NextGen AI Updates</b>\n"
-        f'🔗 <a href="{html.escape(link, quote=True)}">'
-        f"Read the full story</a>"
+    safe_link = html.escape(link, quote=True)
+
+    footer = (
+        f"\n\n🔥 <b>NextGen AI Updates</b>\n"
+        f'🔗 <a href="{safe_link}">Read the full story</a>'
     )
 
-    # Telegram photo captions have a 1024-character limit.
+    caption = (
+        f"<b>🚨 {safe_title}</b>\n\n"
+        f"{safe_summary}"
+        f"{footer}"
+    )
+
     if len(caption) > 1024:
-        available = max(100, 1024 - len(
-            f"<b>🚨 {safe_title}</b>\n\n\n\n"
-            f"🔥 <b>NextGen AI Updates</b>\n"
-            f'🔗 <a href="{html.escape(link, quote=True)}">'
-            f"Read the full story</a>"
-        ))
+        fixed_length = len(
+            f"<b>🚨 {safe_title}</b>\n\n{footer}"
+        )
+
+        available = max(50, 1024 - fixed_length)
 
         short_summary = summary[:available].rsplit(" ", 1)[0]
-        safe_summary = html.escape(short_summary)
 
         caption = (
             f"<b>🚨 {safe_title}</b>\n\n"
-            f"{safe_summary}\n\n"
-            f"🔥 <b>NextGen AI Updates</b>\n"
-            f'🔗 <a href="{html.escape(link, quote=True)}">'
-            f"Read the full story</a>"
+            f"{html.escape(short_summary)}"
+            f"{footer}"
         )
 
     telegram_url = (
@@ -460,6 +569,7 @@ def publish(article):
             raise RuntimeError(f"Telegram error: {result}")
 
         print("News post published successfully.")
+
         return True
 
     except Exception as error:
@@ -492,9 +602,14 @@ def main():
 
             published_count += 1
 
-            print(f"Successfully published: {article['title']}")
+            print(
+                f"Successfully published: "
+                f"{article['title']}"
+            )
 
-    print(f"Finished. Published {published_count} article(s).")
+    print(
+        f"Finished. Published {published_count} article(s)."
+    )
 
 
 if __name__ == "__main__":
