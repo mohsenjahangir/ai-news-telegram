@@ -399,18 +399,18 @@ def add_image_branding(image, title):
 
 
 def create_fallback_image(title):
-    # Bright, clean fallback rather than a dark cartoon.
-    image = Image.new("RGB", (1200, 675), (225, 235, 242))
+    # Neutral, bright fallback with no recurring mascot or character.
+    image = Image.new("RGB", (1200, 675), (224, 237, 244))
     draw = ImageDraw.Draw(image)
-    draw.ellipse((690, 45, 1120, 475), fill=(90, 185, 210))
-    draw.ellipse((790, 115, 1040, 365), fill=(245, 180, 55))
-    draw.rounded_rectangle((110, 150, 500, 450), radius=42,
-                           fill=(35, 55, 80))
-    draw.rounded_rectangle((165, 205, 445, 330), radius=24,
-                           fill=(95, 220, 235))
-    draw.ellipse((220, 240, 275, 295), fill=(20, 45, 65))
-    draw.ellipse((335, 240, 390, 295), fill=(20, 45, 65))
-    draw.arc((235, 275, 380, 390), 5, 175, fill=(255, 255, 255), width=10)
+    draw.ellipse((720, -160, 1320, 440), fill=(95, 190, 210))
+    draw.ellipse((-180, 350, 420, 950), fill=(245, 190, 90))
+    draw.rounded_rectangle((500, 105, 760, 420), radius=42,
+                           fill=(245, 248, 250))
+    draw.rounded_rectangle((535, 145, 725, 375), radius=22,
+                           outline=(55, 85, 110), width=8)
+    draw.line((565, 190, 695, 190), fill=(90, 150, 175), width=8)
+    draw.line((565, 230, 675, 230), fill=(90, 150, 175), width=8)
+    draw.line((565, 270, 650, 270), fill=(90, 150, 175), width=8)
     return add_image_branding(image, title)
 
 
@@ -435,42 +435,41 @@ def generate_ai_image(article):
     }
 
     image_prompt = f"""
-Create a PHOTOREALISTIC editorial news photograph for a premium technology news publication.
-It must look like a real professional photograph, NOT an illustration.
+Create ONE PHOTOREALISTIC, story-specific editorial news photograph.
+This is a new image for this particular article. Do NOT reuse a mascot, character, person, scene, or visual concept from previous posts.
 
-NEWS HEADLINE:
+ARTICLE HEADLINE:
 {title}
 
-NEWS CONTEXT:
-{description[:700]}
+ARTICLE CONTEXT:
+{description[:850]}
 
-MAKE THE IMAGE SPECIFIC TO THIS STORY:
-- Identify the actual person, company, product, or event at the center of the headline.
-- If a named public figure is central (such as Sam Altman, Jensen Huang, Elon Musk, or Mark Zuckerberg), depict that real public figure with a recognizable, photorealistic likeness. They must be the main subject, not a generic robot or substitute.
-- If the story is about NVIDIA, use NVIDIA's recognizable real-world identity: Jensen Huang when relevant, his signature black leather jacket, NVIDIA's green-and-black visual palette, GPUs, AI servers or data-center hardware as appropriate to the actual story.
-- If the story is about OpenAI, show Sam Altman or relevant OpenAI products/real offices when appropriate. For Google, Microsoft, Anthropic and others, use their actual key people, products and recognizable brand identity when relevant.
-- If the story concerns a product, show that actual product or hardware prominently.
-- If no real person or product is central, create a realistic scene that directly depicts the reported event.
-- Do not add the channel's robot mascot unless the story itself calls for it.
+CHOOSE THE CORRECT MAIN SUBJECT:
+- Identify the single most important person, company, product, or event in this article.
+- If a named public figure is central, make THAT exact person the main subject with a recognizable photorealistic likeness. Examples: Donald Trump for a Trump story; Elon Musk for a story specifically about Musk; Sam Altman for a Sam Altman story; Jensen Huang for a Jensen Huang story. Never substitute a generic person or robot.
+- If the story is about a company, use that company's own recognizable identity, products, locations, and visual world. For Tesla, show the relevant Tesla vehicle, factory, robot, charging station, or Elon Musk only when he is actually central. For NVIDIA, show Jensen Huang only when he is central; otherwise focus on GPUs, AI servers, or relevant NVIDIA technology. For OpenAI, show Sam Altman only when he is central; otherwise show the actual product or research subject.
+- If the story is about a product, show that actual product prominently.
+- For research or events without a central person/product, create a realistic scene that clearly visualizes the exact finding or event.
+- Never use the same default character for unrelated stories. No recurring robot mascot. Each article gets its own subject and visual concept.
 
-PHOTOGRAPHIC LOOK:
-- Authentic photojournalism / high-end editorial photography.
-- Real human faces, natural skin texture, realistic materials and believable proportions.
-- Bright, clear exposure with balanced lighting; subjects must be easy to see.
-- Rich but natural colors, crisp focus, strong composition and visible detail.
+STORY-SPECIFIC VISUALS:
+- Make the subject large, prominent, and immediately recognizable.
+- Build the setting, props, and action around the precise news event.
+- Use one subtle visual joke only when it naturally fits the facts.
+- Avoid generic AI brains, glowing circuit heads, random robots, generic handshakes, and generic computer screens unless the story is genuinely about them.
+- Do not invent actions, quotes, scandals, or events involving real people.
+
+PHOTOGRAPHIC STYLE:
+- Realistic editorial photojournalism, like a professional news photograph.
+- Real people, natural skin texture, realistic materials and proportions.
+- Bright daylight or clean newsroom/studio lighting; clear exposure, vivid natural colors, crisp focus.
 - Use the real company's visual identity and colors where relevant.
-- No cartoon, caricature, anime, illustration, 3D render, plastic-looking CGI or fantasy scene.
-- Avoid gloomy black backgrounds, excessive darkness, heavy shadows and muddy colors.
-- Compose the important subject in the upper 80 percent; leave only the bottom strip visually simple for a small text overlay.
+- No cartoon, caricature, anime, illustration, 3D render, plastic CGI, fantasy art, or recurring mascot.
+- Avoid dark, muddy, underexposed backgrounds. The image must be clear on a phone.
+- Keep the main subject in the upper 80 percent; leave only a narrow, uncluttered bottom strip for the small headline overlay.
 
-ACCURACY:
-- Do not invent a real event, quote, scandal or action.
-- Do not imply a public figure did something unsupported by the article.
-- Make the visual metaphor subtle and clearly satirical only when suitable.
-- Treat tragedies and serious harm respectfully.
-- No text, captions, logos, signatures or watermarks; branding is added separately.
-
-The final result should look like a striking, bright, realistic editorial photograph illustrating this exact news story.
+No text, captions, logos, signatures, watermarks, or added branding in the generated image. Branding is overlaid separately.
+Create a bright, realistic editorial photograph made specifically for THIS article, not a reused template.
 """
 
     payload = {
