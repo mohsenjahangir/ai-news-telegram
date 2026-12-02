@@ -646,24 +646,20 @@ def get_article_video(article):
 
 
 def get_article_image(article):
-    """Prefer a custom, photorealistic satirical image; use publisher photo as fallback."""
-    print("Generating a custom funny photograph for this exact story first.", flush=True)
-    generated = generate_article_visual(article)
-    if generated is not None:
-        return generated
-
-    print("AI image generation failed; trying the publisher's original hero image.", flush=True)
+    """Use one relevant image from the article; generate a story-specific fallback only if needed."""
     candidates = article_page_images(article["link"])
     candidates.extend(article.get("image_candidates", []))
     candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
+
     for image_url in candidates[:10]:
-        print(f"Checking publisher image: {image_url}", flush=True)
+        print(f"Checking image from the source article: {image_url}", flush=True)
         image = download_quality_image(image_url)
         if image is not None:
+            print("Using one original publisher image for this story.", flush=True)
             return image
 
-    print("No acceptable image available; skipping this article.", flush=True)
-    return None
+    print("No suitable publisher image found; trying one story-specific generated image.", flush=True)
+    return generate_article_visual(article)
 
 
 # =========================================================
@@ -692,22 +688,11 @@ def publish(article):
         video = get_article_video(article)
 
     image = None
-    second_image = None
     if video is None:
         image = get_article_image(article)
         if image is None:
-            print("Skipping post because no acceptable image is available.", flush=True)
+            print("Skipping post because neither a suitable source image nor a generated fallback is available.", flush=True)
             return False
-
-        # A second frame is only added when a distinct publisher hero image exists.
-        # This avoids generating two near-identical AI pictures just to fill space.
-        if int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 3 == 1:
-            for candidate in article_page_images(link)[:5]:
-                second_image = download_quality_image(candidate)
-                if second_image is not None:
-                    break
-            if second_image is not None:
-                print("A second distinct publisher image is available; preparing an album.", flush=True)
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
@@ -738,23 +723,6 @@ def publish(article):
                 data={"chat_id": CHANNEL, "caption": caption, "parse_mode": "HTML"},
                 files={"video": ("publisher-news-video.mp4", video, "video/mp4")},
                 timeout=(15, 90),
-            )
-        elif second_image is not None:
-            print("Publishing a two-photo Telegram album...", flush=True)
-            image.seek(0)
-            second_image.seek(0)
-            media = [
-                {"type": "photo", "media": "attach://photo1", "caption": caption, "parse_mode": "HTML"},
-                {"type": "photo", "media": "attach://photo2"},
-            ]
-            response = session.post(
-                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMediaGroup",
-                data={"chat_id": CHANNEL, "media": json.dumps(media)},
-                files={
-                    "photo1": ("story-image.jpg", image, "image/jpeg"),
-                    "photo2": ("publisher-image.jpg", second_image, "image/jpeg"),
-                },
-                timeout=(15, 60),
             )
         else:
             print("Publishing a single-photo Telegram post...", flush=True)
