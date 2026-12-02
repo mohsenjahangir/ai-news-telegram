@@ -25,6 +25,7 @@ FEEDS = [
     "https://news.mit.edu/rss/topic/artificial-intelligence2",
 ]
 
+
 def load_posted():
     try:
         with open(POSTED_FILE) as file:
@@ -32,24 +33,30 @@ def load_posted():
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
 
+
 def clean_text(text):
     text = re.sub(r"<[^>]+>", "", text or "")
     return html.unescape(text).strip()
+
 
 def create_summary(title, description):
     source_text = f"Title: {title}\nArticle description: {description}"
 
     prompt = f"""
-You are an expert technology news editor.
+You are a professional technology journalist writing for an AI news channel.
 
-Write a clear, engaging English summary of this AI news article.
+Write a detailed, engaging news summary based on the article below.
 
 Requirements:
-- 60 to 90 words.
-- Explain what happened and why it matters.
-- Use simple, professional English.
-- Do not invent facts or add information not in the source.
-- Do not include a headline or hashtags.
+- Write 120–150 words.
+- Use 4–5 complete sentences.
+- Explain what happened and who is involved.
+- Include important details, figures, and developments when available.
+- Explain why this news matters to AI users, businesses, or the technology industry.
+- Provide useful context without repeating the same information.
+- Use clear, natural, professional English.
+- Do not invent facts or add unsupported information.
+- Do not write a headline or hashtags.
 - Return only the summary.
 
 Article:
@@ -61,6 +68,7 @@ Article:
             model=MODEL,
             input=prompt
         )
+
         summary = (result.output_text or "").strip()
 
         if summary:
@@ -68,9 +76,10 @@ Article:
 
     except Exception as error:
         print(f"Gemini summary failed: {error}")
-    
+
     print("Using original RSS description instead.")
     return description[:600]
+
 
 def get_image(article):
     for item in article.get("media_content", []):
@@ -90,8 +99,10 @@ def get_image(article):
 
     return match.group(1) if match else None
 
+
 def publish(article):
     raw_title = clean_text(article.get("title", "AI News"))
+
     raw_description = clean_text(
         article.get("summary", article.get("description", ""))
     )
@@ -139,11 +150,14 @@ def publish(article):
         },
         timeout=30
     )
+
     response.raise_for_status()
+
 
 def main():
     posted = load_posted()
     articles = []
+    seen = set(posted)
 
     for feed_url in FEEDS:
         feed = feedparser.parse(feed_url)
@@ -151,8 +165,9 @@ def main():
         for article in feed.entries:
             link = article.get("link", "")
 
-            if link and link not in posted:
+            if link and link not in seen:
                 articles.append(article)
+                seen.add(link)
 
     articles.sort(
         key=lambda a: a.get("published_parsed") or (0,),
@@ -174,6 +189,7 @@ def main():
 
     with open(POSTED_FILE, "w") as file:
         json.dump(list(posted), file)
+
 
 if __name__ == "__main__":
     main()
