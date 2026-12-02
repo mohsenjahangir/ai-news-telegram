@@ -207,6 +207,7 @@ def fetch_news():
                     "link": link,
                     "description": description,
                     "published_parsed": entry.get("published_parsed"),
+                    "image_candidates": rss_image_candidates(entry),
                 }
 
                 article["score"] = score_article(article)
@@ -357,170 +358,151 @@ Now write the post for the source above.
 
 
 # =========================================================
-# FALLBACK IMAGE
+# ORIGINAL ARTICLE IMAGES
 # =========================================================
 
-def short_image_headline(title):
-    """Create a compact overlay from the real article headline."""
-    words = clean_text(title).split()
-    if len(words) > 6:
-        return " ".join(words[:6]).rstrip(" ,:;") + "..."
-    return " ".join(words)
+from urllib.parse import urljoin
 
 
-def add_image_branding(image, title):
-    """Add a small, readable headline and channel name without hiding the photo."""
-    image = ImageOps.fit(image.convert("RGB"), (1200, 675),
-                         method=Image.Resampling.LANCZOS)
-    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
+def rss_image_candidates(entry):
+    """Collect original image URLs exposed by the RSS entry."""
+    candidates = []
 
-    # A narrow translucent footer only; most of the photograph stays visible.
-    draw.rectangle((0, 574, 1200, 675), fill=(0, 0, 0, 155))
+    for item in entry.get("media_content", []) or []:
+        if item.get("url"):
+            candidates.append(item["url"])
+
+    for item in entry.get("media_thumbnail", []) or []:
+        if item.get("url"):
+            candidates.append(item["url"])
+
+    for item in entry.get("links", []) or []:
+        if item.get("rel") == "enclosure" and item.get("href"):
+            candidates.append(item["href"])
+
+    html_content = " ".join([
+        entry.get("summary", "") or "",
+        entry.get("description", "") or "",
+    ])
+
+    for match in re.findall(
+        r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\']',
+        html_content,
+        flags=re.IGNORECASE,
+    ):
+        candidates.append(match)
+
+    return candidates
+
+
+def article_page_image(article_url):
+    """Read the article's Open Graph/Twitter image metadata."""
     try:
-        headline_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 31)
-        brand_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 23)
-    except OSError:
-        headline_font = brand_font = ImageFont.load_default()
-
-    headline = short_image_headline(title)
-    draw.text((42, 590), headline, font=headline_font,
-              fill=(255, 255, 255, 255), stroke_width=1,
-              stroke_fill=(0, 0, 0, 180))
-    draw.text((42, 640), "FUCKING AI NEWS", font=brand_font,
-              fill=(255, 205, 55, 255), stroke_width=1,
-              stroke_fill=(0, 0, 0, 180))
-
-    branded = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
-    output = BytesIO()
-    branded.save(output, format="JPEG", quality=92)
-    output.seek(0)
-    return output
-
-
-def create_fallback_image(title):
-    # Neutral, bright fallback with no recurring mascot or character.
-    image = Image.new("RGB", (1200, 675), (224, 237, 244))
-    draw = ImageDraw.Draw(image)
-    draw.ellipse((720, -160, 1320, 440), fill=(95, 190, 210))
-    draw.ellipse((-180, 350, 420, 950), fill=(245, 190, 90))
-    draw.rounded_rectangle((500, 105, 760, 420), radius=42,
-                           fill=(245, 248, 250))
-    draw.rounded_rectangle((535, 145, 725, 375), radius=22,
-                           outline=(55, 85, 110), width=8)
-    draw.line((565, 190, 695, 190), fill=(90, 150, 175), width=8)
-    draw.line((565, 230, 675, 230), fill=(90, 150, 175), width=8)
-    draw.line((565, 270, 650, 270), fill=(90, 150, 175), width=8)
-    return add_image_branding(image, title)
-
-
-def generate_ai_image(article):
-    title = clean_text(article["title"])
-    description = clean_text(article["description"])
-
-    print("Creating news image...", flush=True)
-
-    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
-        print("Cloudflare credentials missing.", flush=True)
-        return create_fallback_image(title)
-
-    endpoint = (
-        "https://api.cloudflare.com/client/v4/accounts/"
-        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
-    )
-
-    headers = {
-        "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
-        "Content-Type": "application/json",
-    }
-
-    image_prompt = f"""
-Create ONE PHOTOREALISTIC, story-specific editorial news photograph.
-This is a new image for this particular article. Do NOT reuse a mascot, character, person, scene, or visual concept from previous posts.
-
-ARTICLE HEADLINE:
-{title}
-
-ARTICLE CONTEXT:
-{description[:850]}
-
-CHOOSE THE CORRECT MAIN SUBJECT:
-- Identify the single most important person, company, product, or event in this article.
-- If a named public figure is central, make THAT exact person the main subject with a recognizable photorealistic likeness. Examples: Donald Trump for a Trump story; Elon Musk for a story specifically about Musk; Sam Altman for a Sam Altman story; Jensen Huang for a Jensen Huang story. Never substitute a generic person or robot.
-- If the story is about a company, use that company's own recognizable identity, products, locations, and visual world. For Tesla, show the relevant Tesla vehicle, factory, robot, charging station, or Elon Musk only when he is actually central. For NVIDIA, show Jensen Huang only when he is central; otherwise focus on GPUs, AI servers, or relevant NVIDIA technology. For OpenAI, show Sam Altman only when he is central; otherwise show the actual product or research subject.
-- If the story is about a product, show that actual product prominently.
-- For research or events without a central person/product, create a realistic scene that clearly visualizes the exact finding or event.
-- Never use the same default character for unrelated stories. No recurring robot mascot. Each article gets its own subject and visual concept.
-
-STORY-SPECIFIC VISUALS:
-- Make the subject large, prominent, and immediately recognizable.
-- Build the setting, props, and action around the precise news event.
-- Use one subtle visual joke only when it naturally fits the facts.
-- Avoid generic AI brains, glowing circuit heads, random robots, generic handshakes, and generic computer screens unless the story is genuinely about them.
-- Do not invent actions, quotes, scandals, or events involving real people.
-
-PHOTOGRAPHIC STYLE:
-- Realistic editorial photojournalism, like a professional news photograph.
-- Real people, natural skin texture, realistic materials and proportions.
-- Bright daylight or clean newsroom/studio lighting; clear exposure, vivid natural colors, crisp focus.
-- Use the real company's visual identity and colors where relevant.
-- No cartoon, caricature, anime, illustration, 3D render, plastic CGI, fantasy art, or recurring mascot.
-- Avoid dark, muddy, underexposed backgrounds. The image must be clear on a phone.
-- Keep the main subject in the upper 80 percent; leave only a narrow, uncluttered bottom strip for the small headline overlay.
-
-No text, captions, logos, signatures, watermarks, or added branding in the generated image. Branding is overlaid separately.
-Create a bright, realistic editorial photograph made specifically for THIS article, not a reused template.
-"""
-
-    payload = {
-        "prompt": image_prompt[:1950],
-        "steps": 4,
-    }
-
-    try:
-        print("Sending image request to Cloudflare FLUX...", flush=True)
-
-        response = session.post(
-            endpoint,
-            headers=headers,
-            json=payload,
-            timeout=(10, 90),
+        response = session.get(
+            article_url,
+            timeout=(8, 15),
+            allow_redirects=True,
         )
-
         response.raise_for_status()
+        page = response.text[:1_500_000]
 
-        content_type = response.headers.get("content-type", "")
-
-        if "image" in content_type:
-            image_bytes = response.content
-
-        else:
-            result = response.json()
-
-            image_data = (
-                result.get("result", {}).get("image")
-                or result.get("result", {}).get("images", [None])[0]
+        meta_tags = re.findall(r"<meta\b[^>]*>", page, flags=re.IGNORECASE)
+        for tag in meta_tags:
+            property_match = re.search(
+                r'(?:property|name)=["\']([^"\']+)["\']',
+                tag,
+                flags=re.IGNORECASE,
+            )
+            content_match = re.search(
+                r'content=["\']([^"\']+)["\']',
+                tag,
+                flags=re.IGNORECASE,
             )
 
-            if not image_data:
-                raise ValueError(
-                    f"No image returned by Cloudflare: {result}"
-                )
+            if not property_match or not content_match:
+                continue
 
-            image_bytes = base64.b64decode(image_data)
+            key = property_match.group(1).lower()
+            if key in ("og:image", "og:image:url", "twitter:image", "twitter:image:src"):
+                return urljoin(response.url, html.unescape(content_match.group(1)))
 
-        image = Image.open(
-            BytesIO(image_bytes)
-        ).convert("RGB")
+    except requests.RequestException as error:
+        print(f"Could not inspect article page for its image: {error}", flush=True)
 
-        print("Cloudflare image generated successfully.", flush=True)
-        return add_image_branding(image, title)
+    return None
 
-    except Exception as error:
-        print(f"Cloudflare image generation failed: {error}", flush=True)
-        print("Using fallback image.", flush=True)
 
-        return create_fallback_image(title)
+def get_article_image(article):
+    """Download the publisher's real article image; never generate a substitute."""
+    candidates = list(article.get("image_candidates", []))
+
+    if not candidates:
+        print("No image in RSS; checking article metadata...", flush=True)
+        page_image = article_page_image(article["link"])
+        if page_image:
+            candidates.append(page_image)
+
+    # De-duplicate while preserving source priority.
+    candidates = list(dict.fromkeys(
+        urljoin(article["link"], url) for url in candidates if url
+    ))
+
+    for image_url in candidates[:8]:
+        try:
+            print(f"Trying original article image: {image_url}", flush=True)
+            response = session.get(
+                image_url,
+                timeout=(8, 25),
+                stream=True,
+                allow_redirects=True,
+            )
+            response.raise_for_status()
+
+            content_type = response.headers.get("content-type", "").lower()
+            if not content_type.startswith("image/"):
+                print(f"Skipping non-image response: {content_type}", flush=True)
+                continue
+
+            image_bytes = response.content
+            if len(image_bytes) > 10 * 1024 * 1024:
+                print("Skipping image larger than 10 MB.", flush=True)
+                continue
+
+            # Validate the file and normalize its encoding for Telegram.
+            with Image.open(BytesIO(image_bytes)) as source:
+                source.verify()
+
+            with Image.open(BytesIO(image_bytes)) as source:
+                image = source.convert("RGB")
+                output = BytesIO()
+                image.save(output, format="JPEG", quality=94)
+                output.seek(0)
+
+            print("Original publisher image downloaded successfully.", flush=True)
+            return output
+
+        except (requests.RequestException, OSError, ValueError) as error:
+            print(f"Could not use image {image_url}: {error}", flush=True)
+
+    # One page-metadata attempt even when RSS had candidates that failed.
+    page_image = article_page_image(article["link"])
+    if page_image and page_image not in candidates:
+        try:
+            response = session.get(page_image, timeout=(8, 25))
+            response.raise_for_status()
+            if response.headers.get("content-type", "").lower().startswith("image/"):
+                with Image.open(BytesIO(response.content)) as source:
+                    image = source.convert("RGB")
+                    output = BytesIO()
+                    image.save(output, format="JPEG", quality=94)
+                    output.seek(0)
+                print("Original article image downloaded from page metadata.", flush=True)
+                return output
+        except (requests.RequestException, OSError, ValueError) as error:
+            print(f"Page image download failed: {error}", flush=True)
+
+    print("No usable original image found; this article will be skipped.", flush=True)
+    return None
 
 
 # =========================================================
@@ -537,8 +519,11 @@ def publish(article):
     print("Creating news summary...", flush=True)
     summary = create_summary(article)
 
-    print("Creating news image...", flush=True)
-    image = generate_ai_image(article)
+    print("Fetching the original article image...", flush=True)
+    image = get_article_image(article)
+    if image is None:
+        print("Skipping post because no original image is available.", flush=True)
+        return False
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
@@ -567,7 +552,7 @@ def publish(article):
     image.seek(0)
 
     files = {
-        "photo": ("ai-news.jpg", image, "image/jpeg"),
+        "photo": ("original-news-photo.jpg", image, "image/jpeg"),
     }
 
     data = {
