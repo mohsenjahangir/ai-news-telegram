@@ -245,38 +245,16 @@ def fetch_news():
 
 
 # =========================================================
-# =========================================================
-# GEMINI NEWS SUMMARY - WITH RETRIES AND EDITORIAL FALLBACK
+# AI NEWS SUMMARY - GEMINI PRIMARY, CLOUDFLARE BACKUP
 # =========================================================
 
 import time
 
-
-def fallback_summary(title, description):
-    """Create a short, factual fallback when Gemini is unavailable."""
-    facts = clean_text(description) or title
-    facts = facts[:430].rstrip()
-    if facts and facts[-1] not in ".!?":
-        facts += "."
-
-    lower_title = title.lower()
-    if any(word in lower_title for word in ("invest", "funding", "investment", "raises")):
-        hook = "More money is entering the AI circus."
-    elif any(word in lower_title for word in ("launch", "release", "unveil", "introduces")):
-        hook = "Another AI launch. The announcement machine never sleeps."
-    elif any(word in lower_title for word in ("partner", "partners", "partnership", "teams up")):
-        hook = "The AI industry has found another partner to put in the press release."
-    else:
-        hook = "Here's another development from the wonderfully normal world of AI."
-
-    return f"{hook} {facts} The hype can wait; the actual details are what matter."
+CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
-def create_summary(article):
-    title = clean_text(article["title"])
-    description = clean_text(article["description"])
-
-    prompt = f"""
+def build_summary_prompt(title, description):
+    return f"""
 You write for Fucking AI News: sharp, funny, irreverent tech journalism.
 Turn the source into a post that sounds like a witty friend, not a corporate press release.
 
@@ -285,21 +263,77 @@ HEADLINE: {title}
 ARTICLE: {description[:4000]}
 
 STYLE:
-- Open with a punchy, funny hook. Be genuinely entertaining, sarcastic and occasionally cheeky.
+- Open with a punchy, genuinely funny hook. Be entertaining, sarcastic and occasionally cheeky.
 - Profanity is welcome when natural: fuck, fucking, bullshit, damn, shitshow. Do not force it.
 - Explain exactly what happened and why it matters in plain conversational English.
 - Roast corporate hype, absurd partnerships, inflated promises and tech-industry nonsense.
-- Avoid generic filler such as "game changer", "the future is here", and "in today's rapidly evolving landscape".
-- Do not invent facts, quotes, numbers, motives, risks or allegations. Distinguish jokes from factual claims.
-- For serious topics, keep the facts respectful and direct; aim jokes at institutional absurdity, never victims.
+- Avoid generic filler, especially "Here's another development", "the hype can wait", and "the actual details are what matter".
+- Do not invent facts, quotes, numbers, motives, risks or allegations.
+- For serious topics, keep facts respectful; aim jokes at institutional absurdity, never victims.
 - Write 45–75 words in 3–5 short sentences.
 - No headline, hashtags, greeting, links or call to action. Return ONLY the post.
+- Make the first sentence specific to THIS story, not a reusable generic hook.
 
 STYLE EXAMPLE (do not copy its facts):
 "OpenAI is teaming up with a nuclear weapons lab. Well, that's a cheerful combination. The two are working on ways to test the biological risks of powerful AI models. Because apparently making AI smarter wasn't stressful enough."
 
 Write the post now.
 """
+
+
+def generate_with_cloudflare(prompt):
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        print("Cloudflare backup is not configured; missing account credentials.", flush=True)
+        return None
+
+    url = (
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{CLOUDFLARE_TEXT_MODEL}"
+    )
+    headers = {
+        "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are the witty, fact-focused editor of Fucking AI News. Follow the user's requested format exactly.",
+            },
+            {"role": "user", "content": prompt},
+        ],
+        "max_tokens": 220,
+        "temperature": 0.9,
+    }
+
+    try:
+        print(f"Trying Cloudflare AI backup ({CLOUDFLARE_TEXT_MODEL})...", flush=True)
+        response = session.post(url, headers=headers, json=payload, timeout=(10, 45))
+        response.raise_for_status()
+        data = response.json()
+        result = data.get("result") or {}
+        summary = (
+            result.get("response")
+            or (result.get("choices") or [{}])[0].get("message", {}).get("content")
+            or ""
+        ).strip()
+
+        if summary:
+            print("Cloudflare AI summary generated successfully.", flush=True)
+            return summary
+
+        print(f"Cloudflare AI returned no usable text: {data}", flush=True)
+
+    except (requests.RequestException, ValueError, TypeError, KeyError) as error:
+        print(f"Cloudflare AI backup failed: {error}", flush=True)
+
+    return None
+
+
+def create_summary(article):
+    title = clean_text(article["title"])
+    description = clean_text(article["description"])
+    prompt = build_summary_prompt(title, description)
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -310,10 +344,11 @@ Write the post now.
         "Content-Type": "application/json",
     }
 
-    delays = [2, 5, 10]
-    for attempt in range(len(delays) + 1):
+    # A 429 is a quota/rate-limit response: don't waste another 17 seconds
+    # retrying the same exhausted quota. Fall back to the independent provider.
+    for attempt in range(2):
         try:
-            print(f"Sending Gemini request (attempt {attempt + 1}/4)...", flush=True)
+            print(f"Sending Gemini request (attempt {attempt + 1}/2)...", flush=True)
             response = session.post(
                 GEMINI_API_URL,
                 headers=headers,
@@ -321,24 +356,21 @@ Write the post now.
                 timeout=(10, 30),
             )
 
-            if response.status_code == 429 or response.status_code >= 500:
-                if attempt < len(delays):
-                    retry_after = response.headers.get("Retry-After")
-                    try:
-                        wait_seconds = min(20, max(1, int(float(retry_after)))) if retry_after else delays[attempt]
-                    except (TypeError, ValueError):
-                        wait_seconds = delays[attempt]
-                    print(
-                        f"Gemini returned HTTP {response.status_code}; retrying in {wait_seconds}s.",
-                        flush=True,
-                    )
-                    time.sleep(wait_seconds)
+            if response.status_code == 429:
+                print("Gemini rate limit (429); switching to Cloudflare AI.", flush=True)
+                break
+
+            if response.status_code >= 500:
+                if attempt == 0:
+                    print(f"Gemini server error ({response.status_code}); retrying once in 3s.", flush=True)
+                    time.sleep(3)
                     continue
+                print(f"Gemini server error ({response.status_code}); switching provider.", flush=True)
+                break
 
             response.raise_for_status()
             result = response.json()
             candidates = result.get("candidates", [])
-
             if candidates:
                 parts = candidates[0].get("content", {}).get("parts", [])
                 summary = " ".join(
@@ -350,26 +382,25 @@ Write the post now.
                     print("Gemini summary generated successfully.", flush=True)
                     return summary
 
-            print("Gemini returned no usable text.", flush=True)
+            print("Gemini returned no usable text; switching provider.", flush=True)
             break
 
         except requests.Timeout:
-            print("Gemini request timed out.", flush=True)
-            if attempt < len(delays):
-                time.sleep(delays[attempt])
-                continue
+            print("Gemini request timed out; switching provider.", flush=True)
             break
-
         except requests.RequestException as error:
             status = getattr(getattr(error, "response", None), "status_code", None)
-            print(f"Gemini request failed (HTTP {status}): {error}", flush=True)
+            print(f"Gemini request failed (HTTP {status}): {error}; switching provider.", flush=True)
             break
-
         except (ValueError, KeyError, TypeError) as error:
-            print(f"Gemini response parsing failed: {error}", flush=True)
+            print(f"Gemini response parsing failed: {error}; switching provider.", flush=True)
             break
 
-    print("Gemini failed; skipping this article instead of publishing a weak fallback.", flush=True)
+    summary = generate_with_cloudflare(prompt)
+    if summary:
+        return summary
+
+    print("Both AI providers failed; skipping this article.", flush=True)
     return None
 
 
