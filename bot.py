@@ -659,7 +659,7 @@ It must show the actual subject of THIS article, not generic "AI".
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
-    payload = {"prompt": prompt, "width": 1024, "height": 576, "num_steps": 4}
+    payload = {"prompt": prompt[:2048], "steps": 4}
 
     try:
         print(f"Generating photorealistic editorial photograph for: {title}", flush=True)
