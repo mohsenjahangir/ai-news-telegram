@@ -747,26 +747,11 @@ def get_article_video(article):
 
 
 def get_article_image(article):
-    """Generate the story-specific visual first; use publisher media only as a fallback."""
-    # Publisher Open Graph images are often generic title cards. Generate a tailored
-    # visual first so those promotional thumbnails cannot dominate the channel.
+    """Generate an original AI visual for the story; do not substitute publisher thumbnails."""
     generated = generate_article_visual(article)
     if generated is not None:
         return generated
-
-    print("Image generation unavailable; checking publisher images as fallback.", flush=True)
-    candidates = article_page_images(article["link"])
-    candidates.extend(article.get("image_candidates", []))
-    candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
-
-    for image_url in candidates[:10]:
-        print(f"Checking fallback publisher image: {image_url}", flush=True)
-        image = download_quality_image(image_url)
-        if image is not None:
-            print("Using a publisher image because story-specific generation failed.", flush=True)
-            return image
-
-    print("No suitable generated or publisher image available.", flush=True)
+    print("AI image generation failed; no publisher thumbnail will be substituted.", flush=True)
     return None
 
 
