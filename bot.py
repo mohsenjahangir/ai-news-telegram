@@ -696,6 +696,43 @@ def make_video_from_image(image):
         return None
 
 
+
+def optimize_video(video):
+    """Create a muted, compressed MP4 suitable for Telegram uploads."""
+    try:
+        video.seek(0)
+        command = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", "pipe:0", "-t", "60",
+            "-vf",
+            "scale=1280:720:force_original_aspect_ratio=decrease,"
+            "pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k",
+            "-movflags", "+faststart", "-f", "mp4", "pipe:1",
+        ]
+        result = subprocess.run(
+            command, input=video.getvalue(), stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, timeout=90, check=True
+        )
+        if not result.stdout:
+            return None
+        if len(result.stdout) > 20 * 1024 * 1024:
+            print("Optimized video exceeds the 20 MB upload cap; skipping it.", flush=True)
+            return None
+        output = BytesIO(result.stdout)
+        output.seek(0)
+        print(
+            f"Optimized video: {len(result.stdout) / (1024 * 1024):.2f} MB; "
+            "muted; maximum duration 60 seconds.",
+            flush=True,
+        )
+        return output
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"Video optimization failed: {error}", flush=True)
+        return None
+
+
 def get_article_video(article):
     candidates = article_page_videos(article["link"])
     candidates.extend(article.get("video_candidates", []))
@@ -788,6 +825,20 @@ def publish(article, force_video=False, recent_posts=None):
             video = make_video_from_image(image)
             if video is None:
                 print("Video creation failed; publishing the single image instead.", flush=True)
+
+    if video is not None:
+        optimized_video = optimize_video(video)
+        if optimized_video is not None:
+            video = optimized_video
+        else:
+            print("Video unavailable after optimization; falling back to an image post.", flush=True)
+            video = None
+
+    if video is None and image is None:
+        image = get_article_image(article)
+        if image is None:
+            print("No video or fallback image is available; skipping this post.", flush=True)
+            return False
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
