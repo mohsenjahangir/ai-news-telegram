@@ -707,8 +707,9 @@ def optimize_video(video):
             "-vf",
             "scale=1280:720:force_original_aspect_ratio=decrease,"
             "pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
-            "-an", "-c:v", "libx264", "-preset", "veryfast",
+            "-c:v", "libx264", "-preset", "veryfast",
             "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k",
+            "-c:a", "aac", "-b:a", "64k",
             "-movflags", "+faststart", "-f", "mp4", "pipe:1",
         ]
         result = subprocess.run(
@@ -724,7 +725,7 @@ def optimize_video(video):
         output.seek(0)
         print(
             f"Optimized video: {len(result.stdout) / (1024 * 1024):.2f} MB; "
-            "muted; maximum duration 60 seconds.",
+            "audio retained at low bitrate; maximum duration 60 seconds.",
             flush=True,
         )
         return output
