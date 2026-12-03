@@ -586,60 +586,97 @@ def download_quality_image(image_url):
 
 
 def generate_article_visual(article):
-    """Generate a distinct photorealistic editorial image tailored to this story."""
+    """Create a story-specific visual; choose photography or illustration from the story type."""
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
         print("Cloudflare image generation is not configured.", flush=True)
         return None
 
     title = clean_text(article.get("title", "AI news"))
-    description = clean_text(article.get("description", ""))[:1200]
+    description = clean_text(article.get("description", ""))[:1600]
+    story = f"{title} {description}".lower()
+
+    # Choose the visual language that best explains the actual story.
+    illustration_terms = (
+        "research", "study", "paper", "scientist", "discovery", "breakthrough",
+        "neural network", "algorithm", "benchmark", "mathematical", "training method",
+        "climate model", "protein", "biology", "physics", "simulation",
+    )
+    product_terms = (
+        "launch", "announces", "released", "unveils", "new model", "device",
+        "phone", "chip", "gpu", "robot", "humanoid", "car", "app", "platform",
+        "camera", "wearable", "hardware", "product",
+    )
+
+    if any(term in story for term in product_terms):
+        visual_style = "PHOTOREALISTIC EDITORIAL PHOTOGRAPHY"
+        style_guidance = """
+Show the specific product, machine, device, or real-world use case named in the story.
+Use believable scale, materials, controls, people, and surroundings. Make the subject
+large and unmistakable in the frame. Treat this like an exclusive technology magazine
+photograph, not an advertisement.
+"""
+    elif any(term in story for term in illustration_terms):
+        visual_style = "DETAILED CINEMATIC EDITORIAL ILLUSTRATION"
+        style_guidance = """
+Translate the actual research idea into one visually precise scene or metaphor. Show
+the real scientific or technical concept through recognizable objects, environments,
+processes, or mechanisms. Use sophisticated editorial illustration, layered depth,
+careful material detail, dramatic but controlled lighting, and an intelligent visual
+metaphor. It must explain THIS discovery, not merely look like generic science art.
+"""
+    else:
+        visual_style = "PHOTOREALISTIC EDITORIAL SCENE"
+        style_guidance = """
+Depict the concrete people, setting, technology, or consequence described in the
+article. Build one believable scene with a clear focal subject and a story-specific
+visual idea. If the story is abstract, use a carefully chosen physical metaphor that
+communicates its actual subject rather than generic AI imagery.
+"""
+
     prompt = f"""
-Create a genuinely funny, photorealistic editorial photograph for this exact news story.
-This is NOT a generic technology illustration and NOT a colorful abstract background.
+Create one highly specific visual for this exact technology news story.
 
-NEWS: {title}
-STORY DETAILS: {description}
+HEADLINE: {title}
+SOURCE DETAILS: {description}
 
-First invent one concrete visual gag that only makes sense for this headline. Then photograph
-that scene as if it were commissioned by a fearless, irreverent magazine.
+VISUAL STYLE: {visual_style}
+{style_guidance}
 
-MAKE THE STORY VISUALLY OBVIOUS:
-- Show the actual subject or a highly recognizable real-world setting from the story.
-- Use real people, believable expressions, physical objects, and a coherent environment
-  whenever the story naturally calls for them.
-- Make the joke readable in one second: an absurd but believable situation, ridiculous prop,
-  visual contradiction, or deadpan human reaction.
-- For healthcare administration stories, for example, show the absurd burden of forms,
-  insurance paperwork, disconnected systems, or a ridiculous administrative bottleneck —
-  never make patients or illness the joke.
-- For a product launch, show the product itself or a believable use scene. Do not substitute
-  a generic robot or random computer for the actual product.
-- Make the concept specific to THIS article. Never reuse a generic visual gag.
+STORY-SPECIFICITY IS THE MAIN REQUIREMENT:
+- Identify the actual named technology, product, research subject, or event in the source.
+- Make that subject the unmistakable focal point; do not replace it with a random laptop,
+  generic robot, glowing brain, circuit board, or anonymous person at a computer.
+- Build the composition around one concrete detail that distinguishes THIS story from
+  other AI news. Use a relevant physical setting, object, action, or visual metaphor.
+- If the story names a real product, depict its known form and function as accurately as
+  the available source details allow. Do not invent brand marks or unsupported features.
+- If exact appearance is unknown, depict a plausible use scene without pretending it is
+  an exact product photograph.
+- No fake likenesses of real people and no fabricated documentary scenes involving them.
 
-PHOTOGRAPHY:
-- Looks like a real, high-end editorial photograph taken with a professional camera.
-- Realistic skin, hands, objects, materials, lighting, reflections, and perspective.
-- Bright, clear exposure; natural rich colors; crisp details; strong composition.
-- Landscape 16:9. One coherent photograph, not a collage.
-- Humor should be bold, cheeky, slightly outrageous, and instantly understandable.
+COMPOSITION:
+- Premium technology magazine art direction; visually rich, intelligent, memorable.
+- Clear subject hierarchy, strong camera angle, realistic depth, refined lighting.
+- Landscape 16:9, one coherent image, no collage or split screen.
+- Make the image interesting even without the caption. Avoid empty backgrounds and
+  oversized decorative colour fields.
 
-ABSOLUTELY NO:
-- Abstract colorful shapes, gradients, neon wallpaper, random glowing icons, circuit boards.
-- Generic robots, glowing brains, hooded hackers, meaningless floating screens.
-- Cartoon, illustration, 3D render, poster art, collage, split screen, stock-photo blandness.
-- Fake logos, gibberish, watermarks, captions, or text inside the image.
-- Fake likenesses of real public figures or fabricated scenes involving them.
-- Exploitation or mockery of patients, victims, minors, or vulnerable people.
+STRICTLY EXCLUDE:
+- Any text, headline, letters, labels, logos, watermarks, UI mockups, or title-card layout.
+- Simple gradients, colourful abstract backgrounds, floating icons, generic stock art.
+- Generic humanoid robots, glowing brains, hooded hackers, meaningless screens.
+- Cartoonish 3D mascots, cheap clip-art, bland stock-photo compositions.
+- Mockery of patients, victims, minors, or vulnerable people.
 
-If the image could accompany 100 unrelated AI stories, it has failed. Make it a funny photograph
-of THIS story's absurdity, with a clear subject and a memorable visual punchline.
+The finished image should communicate the actual subject at a glance. A generic image
+that could accompany hundreds of unrelated AI articles is a failed result.
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
     payload = {"prompt": prompt, "width": 1024, "height": 576, "num_steps": 4}
 
     try:
-        print(f"Generating story-specific image with {IMAGE_MODEL}...", flush=True)
+        print(f"Generating {visual_style.lower()} tailored to: {title}", flush=True)
         response = session.post(url, headers=headers, json=payload, timeout=(15, 90))
         response.raise_for_status()
         data = response.json()
@@ -653,7 +690,7 @@ of THIS story's absurdity, with a clear subject and a memorable visual punchline
             output = BytesIO()
             image.save(output, format="JPEG", quality=95, optimize=True)
             output.seek(0)
-            print("Story-specific editorial image generated.", flush=True)
+            print(f"Story-specific {visual_style.lower()} generated.", flush=True)
             return output
     except (requests.RequestException, ValueError, OSError) as error:
         print(f"Story-specific image generation failed: {error}", flush=True)
@@ -703,20 +740,27 @@ def get_article_video(article):
 
 
 def get_article_image(article):
-    """Use one relevant image from the article; generate a story-specific fallback only if needed."""
+    """Generate the story-specific visual first; use publisher media only as a fallback."""
+    # Publisher Open Graph images are often generic title cards. Generate a tailored
+    # visual first so those promotional thumbnails cannot dominate the channel.
+    generated = generate_article_visual(article)
+    if generated is not None:
+        return generated
+
+    print("Image generation unavailable; checking publisher images as fallback.", flush=True)
     candidates = article_page_images(article["link"])
     candidates.extend(article.get("image_candidates", []))
     candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
 
     for image_url in candidates[:10]:
-        print(f"Checking image from the source article: {image_url}", flush=True)
+        print(f"Checking fallback publisher image: {image_url}", flush=True)
         image = download_quality_image(image_url)
         if image is not None:
-            print("Using one original publisher image for this story.", flush=True)
+            print("Using a publisher image because story-specific generation failed.", flush=True)
             return image
 
-    print("No suitable publisher image found; trying one story-specific generated image.", flush=True)
-    return generate_article_visual(article)
+    print("No suitable generated or publisher image available.", flush=True)
+    return None
 
 
 # =========================================================
