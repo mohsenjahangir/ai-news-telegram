@@ -806,26 +806,18 @@ def publish(article, force_video=False, recent_posts=None):
         print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
         return False
 
-    print("Finding a high-quality image relevant to this story...", flush=True)
-    # Aim for video on roughly 75% of posts, plus the daily video slot.
-    video_slot = force_video or (
-        int(__import__("hashlib").sha256(link.encode("utf-8")).hexdigest(), 16) % 4 != 0
-    )
-    video = None
-    if video_slot:
-        print("Video slot: checking publisher video sources first.", flush=True)
-        video = get_article_video(article)
+    print("Checking whether the article has an actual publisher video...", flush=True)
+    # Use a real related video whenever the publisher provides one.
+    # If there is no suitable video, publish a generated story image instead.
+    video = get_article_video(article)
 
     image = None
     if video is None:
+        print("No suitable video found; generating a story-specific picture.", flush=True)
         image = get_article_image(article)
         if image is None:
-            print("Skipping post because neither a suitable source image nor a generated fallback is available.", flush=True)
+            print("No suitable video or generated picture is available; skipping this post.", flush=True)
             return False
-        if video_slot:
-            video = make_video_from_image(image)
-            if video is None:
-                print("Video creation failed; publishing the single image instead.", flush=True)
 
     if video is not None:
         optimized_video = optimize_video(video)
@@ -834,12 +826,6 @@ def publish(article, force_video=False, recent_posts=None):
         else:
             print("Video unavailable after optimization; falling back to an image post.", flush=True)
             video = None
-
-    if video is None and image is None:
-        image = get_article_image(article)
-        if image is None:
-            print("No video or fallback image is available; skipping this post.", flush=True)
-            return False
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
