@@ -888,75 +888,91 @@ def get_article_image(article):
 # TELEGRAM PUBLISHING
 # =========================================================
 def build_hashtags(title, description="", summary=""):
-    """Generate up to three story-specific hashtags; avoid a generic tag on every post."""
+    """Create varied, topic-relevant hashtags from the actual story."""
     title_text = clean_text(title).lower()
-    full_text = f"{title_text} {clean_text(description).lower()} {clean_text(summary).lower()}"
-    matched = []
+    description_text = clean_text(description).lower()
+    summary_text = clean_text(summary).lower()
+    full_text = f"{title_text} {description_text} {summary_text}"
 
-    # Specific company/product tags are evaluated separately from topic tags.
-    entities = [
-        (("openai", "chatgpt", "gpt-4", "gpt-5", "sora"), "#OpenAI"),
-        (("anthropic", "claude"), "#Anthropic"),
-        (("google deepmind", "deepmind", "gemini"), "#GoogleAI"),
-        (("nvidia",), "#NVIDIA"),
-        (("microsoft", "copilot"), "#MicrosoftAI"),
-        (("meta ai", "llama model", "llama 3", "llama 4"), "#MetaAI"),
-        (("xai", "grok"), "#Grok"),
-        (("mistral",), "#MistralAI"),
-        (("perplexity",), "#PerplexityAI"),
-        (("amazon", "aws bedrock"), "#AmazonAI"),
-        (("apple intelligence",), "#AppleIntelligence"),
+    # Each tag has focused signals. Title matches carry more weight than
+    # passing mentions in the description or summary.
+    categories = [
+        (("#OpenAI", ("openai", "chatgpt", "gpt-4", "gpt-5", "sora")),),
+        (("#Anthropic", ("anthropic", "claude")),),
+        (("#GoogleAI", ("google deepmind", "deepmind", "gemini", "google ai")),),
+        (("#NVIDIA", ("nvidia", "cuda", "blackwell")),),
+        (("#MicrosoftAI", ("microsoft", "copilot", "azure ai")),),
+        (("#MetaAI", ("meta ai", "llama model", "llama 3", "llama 4")),),
+        (("#Grok", ("xai", "grok")),),
+        (("#MistralAI", ("mistral",)),),
+        (("#PerplexityAI", ("perplexity",)),),
+        (("#AppleIntelligence", ("apple intelligence",)),),
+        (("#Robotics", ("humanoid", "robotics", "robot", "industrial robot")),),
+        (("#AIChips", ("semiconductor", "gpu", "chip", "processor", "accelerator")),),
+        (("#LLMs", ("large language model", "language model", "llm", "foundation model")),),
+        (("#AIAgents", ("ai agent", "ai agents", "agentic", "autonomous agent")),),
+        (("#AIImage", ("text-to-image", "image generation", "image generator", "midjourney", "stable diffusion")),),
+        (("#AIVideo", ("video generation", "ai video", "text-to-video", "runway", "kling")),),
+        (("#AIAudio", ("voice cloning", "speech synthesis", "text-to-speech", "audio generation")),),
+        (("#AISecurity", ("cybersecurity", "data breach", "vulnerability", "privacy", "security")),),
+        (("#AIResearch", ("research", "study", "scientist", "paper", "benchmark", "experiment")),),
+        (("#AIStartups", ("startup", "funding", "investment", "venture capital", "raises")),),
+        (("#FutureOfWork", ("workforce", "employment", "layoff", "hiring", "jobs", "automation at work")),),
+        (("#AIHealthcare", ("healthcare", "medical", "medicine", "diagnosis", "drug discovery")),),
+        (("#EdTech", ("education", "classroom", "student", "teacher", "learning")),),
+        (("#AIRegulation", ("regulation", "regulatory", "legislation", "lawmakers", "copyright", "lawsuit")),),
+        (("#AIForDevelopers", ("developer", "coding", "programming", "code assistant", "software engineering")),),
+        (("#AIInfrastructure", ("cloud", "datacenter", "data center", "infrastructure")),),
+        (("#EnergyTech", ("energy", "electricity", "power grid", "renewable")),),
+        (("#EnterpriseAI", ("enterprise", "business software", "customer service", "sales automation")),),
+        (("#AutonomousVehicles", ("autonomous vehicle", "self-driving", "driverless")),),
+        (("#Deepfakes", ("deepfake", "synthetic media", "digital identity")),),
+        (("#AICreativity", ("creative", "design tool", "music generation", "content creation")),),
+        (("#AIData", ("data", "dataset", " 데이터", "analytics", "data centre")),),
+        (("#TechPolicy", ("policy", "government", "senate", "congress", "national security")),),
+        (("#TechBusiness", ("acquisition", "merger", "revenue", "valuation", "ipo")),),
     ]
 
-    topics = [
-        (("humanoid", "robotics", "robot", "warehouse automation"), "#Robotics"),
-        (("semiconductor", "gpu", "chip", "processor", "accelerator"), "#AIChips"),
-        (("large language model", "language model", "llm", "foundation model"), "#LLMs"),
-        (("ai agent", "ai agents", "agentic", "autonomous agent"), "#AIAgents"),
-        (("text-to-image", "image generation", "image generator", "midjourney", "stable diffusion"), "#AIImage"),
-        (("video generation", "ai video", "text-to-video", "runway", "kling"), "#AIVideo"),
-        (("voice cloning", "speech synthesis", "text-to-speech", "ai voice", "audio generation"), "#AIAudio"),
-        (("cybersecurity", "data breach", "vulnerability", "privacy"), "#AISecurity"),
-        (("research", "study", "scientist", "paper", "benchmark"), "#AIResearch"),
-        (("startup", "funding", "investment", "venture capital"), "#AIStartups"),
-        (("jobs", "workforce", "employment", "layoff", "hiring"), "#FutureOfWork"),
-        (("healthcare", "medical", "medicine", "diagnosis", "drug discovery"), "#AIHealthcare"),
-        (("education", "classroom", "student", "teacher", "learning"), "#EdTech"),
-        (("regulation", "regulatory", "legislation", "lawmakers", "copyright", "lawsuit"), "#AIRegulation"),
-        (("developer", "coding", "programming", "code assistant", "software engineering"), "#AIForDevelopers"),
-        (("cloud", "datacenter", "data center", "infrastructure"), "#AIInfrastructure"),
-        (("energy", "electricity", "power grid", "renewable"), "#EnergyTech"),
-        (("sales", "marketing", "customer service", "enterprise"), "#EnterpriseAI"),
-        (("autonomous vehicle", "self-driving", "driverless"), "#AutonomousVehicles"),
-        (("translation", "multilingual", "language learning"), "#LanguageAI"),
-        (("deepfake", "synthetic media", "digital identity"), "#Deepfakes"),
-    ]
+    scored = []
+    for group in categories:
+        tag, keywords = group[0]
+        title_hits = sum(1 for keyword in keywords if keyword in title_text)
+        body_hits = sum(1 for keyword in keywords if keyword in description_text or keyword in summary_text)
+        if title_hits or body_hits:
+            scored.append((title_hits * 5 + body_hits, tag))
 
-    # Title matches rank first; then use description and generated story context.
-    for keywords, tag in entities:
-        if any(keyword in title_text for keyword in keywords):
-            matched.append((3, tag))
-        elif any(keyword in full_text for keyword in keywords):
-            matched.append((2, tag))
-
-    for keywords, tag in topics:
-        if any(keyword in title_text for keyword in keywords):
-            matched.append((3, tag))
-        elif any(keyword in full_text for keyword in keywords):
-            matched.append((2, tag))
-
-    # Keep the strongest three distinct tags. If the story is unusually vague,
-    # use a subject-derived fallback rather than repeating a universal #AI tag.
+    # Prefer the story's strongest signals, but include a second topic when
+    # it adds context. Stable ordering keeps the same story reproducible.
+    scored.sort(key=lambda item: item[0], reverse=True)
     result = []
-    for _, tag in sorted(matched, key=lambda item: item[0], reverse=True):
+    for _, tag in scored:
         if tag not in result:
             result.append(tag)
         if len(result) == 3:
             break
 
+    # For stories outside the taxonomy, derive tags from meaningful headline
+    # terms instead of attaching the same generic hashtag to every post.
     if not result:
-        result = ["#ArtificialIntelligence"]
-    return " ".join(result)
+        stop_words = {
+            "about", "after", "before", "could", "their", "there", "these",
+            "those", "will", "would", "with", "from", "into", "over", "under",
+            "says", "said", "that", "this", "what", "when", "where", "which",
+            "while", "using", "uses", "new", "latest", "more", "than", "have",
+            "has", "how", "why", "the", "and", "for", "are", "was", "were",
+            "its", "his", "her", "they", "them", "you", "your", "can", "now",
+            "announces", "launches", "company", "today", "into", "after",
+        }
+        terms = []
+        for word in re.findall(r"[a-z0-9]+", title_text):
+            if len(word) >= 4 and word not in stop_words and word not in terms:
+                terms.append(word)
+        for word in terms[:2]:
+            result.append("#" + word.capitalize())
+
+    # #AI is a useful broad discovery tag, but it is never the entire set.
+    result.append("#AI")
+    return " ".join(result[:3])
 
 
 def publish(article, force_video=False, recent_posts=None):
