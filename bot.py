@@ -863,22 +863,39 @@ def get_article_image(article):
 # TELEGRAM PUBLISHING
 # =========================================================
 def build_hashtags(title, description=""):
-    """Return exactly two topic-relevant hashtags for every post."""
+    """Build up to three hashtags from the actual subject of this story."""
     text = f"{title} {description}".lower()
     topics = [
-        (("robot", "humanoid", "robotics"), "#Robotics"),
-        (("chip", "gpu", "nvidia", "semiconductor"), "#AIChips"),
-        (("openai", "gpt", "chatgpt"), "#OpenAI"),
-        (("google", "gemini", "deepmind"), "#GoogleAI"),
+        (("humanoid", "robotics", "robot", "warehouse automation"), "#Robotics"),
+        (("semiconductor", "gpu", "chip", "nvidia", "amd", "processor"), "#AIChips"),
+        (("openai", "chatgpt", "gpt-4", "gpt-5", "sora"), "#OpenAI"),
+        (("gemini", "deepmind", "google ai", "google's ai"), "#GoogleAI"),
         (("anthropic", "claude"), "#Anthropic"),
-        (("video", "sora", "runway"), "#AIVideo"),
-        (("research", "study", "scientist", "paper"), "#AIResearch"),
-        (("startup", "funding", "investment"), "#AIStartups"),
-        (("security", "privacy", "cyber"), "#AISecurity"),
-        (("jobs", "workforce", "employment"), "#FutureOfWork"),
+        (("llm", "large language model", "foundation model", "language model"), "#LLMs"),
+        (("ai agent", "ai agents", "agentic", "autonomous agent"), "#AIAgents"),
+        (("text-to-image", "image generation", "image generator", "midjourney", "stable diffusion"), "#AIImage"),
+        (("video generation", "ai video", "text-to-video", "runway", "kling"), "#AIVideo"),
+        (("voice cloning", "speech synthesis", "text-to-speech", "ai voice", "audio generation"), "#AIAudio"),
+        (("cybersecurity", "security", "privacy", "data breach", "vulnerability"), "#AISecurity"),
+        (("research", "study", "scientist", "paper", "benchmark"), "#AIResearch"),
+        (("startup", "funding", "investment", "venture capital"), "#AIStartups"),
+        (("jobs", "workforce", "employment", "layoff", "hiring"), "#FutureOfWork"),
+        (("healthcare", "medical", "medicine", "diagnosis", "drug discovery"), "#AIHealthcare"),
+        (("education", "classroom", "student", "teacher", "learning"), "#EdTech"),
+        (("regulation", "regulatory", "legislation", "lawmakers", "copyright"), "#AIRegulation"),
+        (("software", "developer", "coding", "programming", "code assistant"), "#AIForDevelopers"),
+        (("cloud", "datacenter", "data center", "infrastructure"), "#AIInfrastructure"),
+        (("energy", "electricity", "power grid", "renewable"), "#EnergyTech"),
+        (("sales", "marketing", "customer service", "enterprise"), "#EnterpriseAI"),
     ]
-    topic_tag = next((tag for words, tag in topics if any(word in text for word in words)), "#TechNews")
-    return f"#AI {topic_tag}"
+
+    matched = []
+    for keywords, tag in topics:
+        if any(keyword in text for keyword in keywords):
+            matched.append(tag)
+
+    # Keep one broad discovery tag and no more than two story-specific tags.
+    return " ".join(["#AI", *matched[:2]])
 
 
 def publish(article, force_video=False, recent_posts=None):
