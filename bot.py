@@ -569,7 +569,7 @@ def download_quality_image(image_url):
             source.verify()
         with Image.open(BytesIO(image_bytes)) as source:
             width, height = source.size
-            if width < 900 or height < 500 or width / max(height, 1) < 1.15:
+            if width < 640 or height < 360 or width / max(height, 1) < 1.15:
                 print(f"Rejecting unsuitable image dimensions: {width}x{height}.", flush=True)
                 return None
             image = ImageOps.exif_transpose(source).convert("RGB")
@@ -656,6 +656,22 @@ It must show the actual subject of THIS article, not generic "AI".
         image_bytes = base64.b64decode(encoded)
         with Image.open(BytesIO(image_bytes)) as source:
             image = source.convert("RGB")
+            draw = ImageDraw.Draw(image, "RGBA")
+            label = "AI-GENERATED"
+            font_size = max(18, image.width // 42)
+            try:
+                font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
+            except OSError:
+                font = ImageFont.load_default()
+            left, top, right, bottom = draw.textbbox((0, 0), label, font=font)
+            pad = max(10, image.width // 100)
+            x = image.width - (right - left) - pad * 2 - max(18, image.width // 40)
+            y = image.height - (bottom - top) - pad * 2 - max(18, image.width // 40)
+            draw.rounded_rectangle(
+                (x, y, x + (right-left) + pad*2, y + (bottom-top) + pad*2),
+                radius=max(6, pad), fill=(0, 0, 0, 165)
+            )
+            draw.text((x + pad, y + pad), label, font=font, fill=(255, 255, 255, 245))
             output = BytesIO()
             image.save(output, format="JPEG", quality=95, optimize=True)
             output.seek(0)
@@ -735,11 +751,7 @@ def optimize_video(video):
 
 
 def commons_search_media(article, media_kind):
-    """
-    Find story-related Wikimedia Commons media and accept only clearly reusable
-    Public Domain, CC0, CC BY, or CC BY-SA assets. Publisher-hosted media is
-    never downloaded or re-uploaded.
-    """
+    """Search Wikimedia Commons broadly, then verify MIME type and reuse license."""
     title = clean_text(article.get("title", ""))
     stop_words = {
         "about", "after", "before", "could", "their", "there", "these",
@@ -752,40 +764,42 @@ def commons_search_media(article, media_kind):
     words = [
         word for word in re.findall(r"[a-zA-Z0-9]{3,}", title.lower())
         if word not in stop_words
-    ][:8]
+    ][:6]
     if not words:
         return None
 
     filetype = "filetype:video" if media_kind == "video" else "filetype:bitmap"
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "search",
-        "gsrnamespace": 6,
-        "gsrsearch": f"{filetype} " + " ".join(words),
-        "gsrlimit": 12,
-        "prop": "imageinfo",
-        "iiprop": "url|mime|size|extmetadata",
-    }
-    headers = {
-        "User-Agent": "FuckingAINewsBot/1.0 (rights-cleared media lookup)"
-    }
+    # Exact multi-keyword searches are often too restrictive. Try progressively
+    # broader queries and deduplicate results before validating each asset.
+    searches = [
+        f"{filetype} " + " ".join(words[:4]),
+        f"{filetype} " + " ".join(words[:2]),
+        f"{filetype} " + words[0],
+    ]
+    headers = {"User-Agent": "FuckingAINewsBot/1.0 (rights-cleared media lookup)"}
+    pages_by_title = {}
 
-    try:
-        response = session.get(
-            "https://commons.wikimedia.org/w/api.php",
-            params=params,
-            headers=headers,
-            timeout=(8, 20),
-        )
-        response.raise_for_status()
-        pages = (response.json().get("query") or {}).get("pages") or {}
-    except (requests.RequestException, ValueError) as error:
-        print(f"Wikimedia Commons {media_kind} search failed: {error}", flush=True)
-        return None
+    for search_term in searches:
+        params = {
+            "action": "query", "format": "json", "generator": "search",
+            "gsrnamespace": 6, "gsrsearch": search_term, "gsrlimit": 30,
+            "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata",
+        }
+        try:
+            response = session.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params=params, headers=headers, timeout=(8, 20),
+            )
+            response.raise_for_status()
+            pages = (response.json().get("query") or {}).get("pages") or {}
+            pages_by_title.update(pages)
+            if pages_by_title:
+                break
+        except (requests.RequestException, ValueError) as error:
+            print(f"Wikimedia Commons {media_kind} search failed: {error}", flush=True)
 
     allowed_prefixes = ("cc0", "public domain", "cc by", "cc by-sa")
-    for page in pages.values():
+    for page in pages_by_title.values():
         imageinfo = (page.get("imageinfo") or [{}])[0]
         mime = (imageinfo.get("mime") or "").lower()
         if media_kind == "video" and not mime.startswith("video/"):
@@ -798,7 +812,6 @@ def commons_search_media(article, media_kind):
         normalized_license = license_name.lower().strip()
         if not any(normalized_license.startswith(prefix) for prefix in allowed_prefixes):
             continue
-        # Reject ambiguous/unsupported variants even if their label starts similarly.
         if "nc" in normalized_license or "nd" in normalized_license:
             continue
 
@@ -812,17 +825,10 @@ def commons_search_media(article, media_kind):
         file_title = page.get("title", "")
         file_page = "https://commons.wikimedia.org/wiki/" + requests.utils.quote(file_title.replace(" ", "_"))
         attribution = f"Media: {creator + ' — ' if creator else ''}{license_name} — {file_page}"
-        print(
-            f"Found rights-cleared Commons {media_kind}: {file_title} ({license_name}).",
-            flush=True,
-        )
-        return {
-            "url": media_url,
-            "attribution": attribution,
-            "file_page": file_page,
-        }
+        print(f"Found rights-cleared Commons {media_kind}: {file_title} ({license_name}).", flush=True)
+        return {"url": media_url, "attribution": attribution, "file_page": file_page}
 
-    print(f"No suitable openly licensed Commons {media_kind} found.", flush=True)
+    print(f"No suitable openly licensed Commons {media_kind} found after {len(searches)} searches.", flush=True)
     return None
 
 
