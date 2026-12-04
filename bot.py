@@ -584,13 +584,18 @@ def download_quality_image(image_url):
 
 
 def generate_article_visual(article):
-    """Generate a photorealistic editorial photograph tailored to the article."""
+    """Generate a photorealistic editorial image with channel branding and a story headline."""
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
         print("Cloudflare image generation is not configured.", flush=True)
         return None
 
     title = clean_text(article.get("title", "AI news"))
     description = clean_text(article.get("description", ""))[:1800]
+
+    # Create a short, readable overlay headline from the real article title.
+    overlay_title = title
+    if len(overlay_title) > 68:
+        overlay_title = overlay_title[:65].rsplit(" ", 1)[0].rstrip(" ,:;.-") + "…"
 
     prompt = f"""
 Create a PHOTOREALISTIC EDITORIAL PHOTOGRAPH for this specific technology news story.
@@ -602,50 +607,34 @@ ARTICLE DETAILS:
 {description}
 
 WHAT TO PHOTOGRAPH:
-Read the headline and details carefully. Identify the real, concrete subject of this
-particular story: the named product, device, machine, research equipment, technology,
-real-world application, workplace, or people affected by it.
-
-Build one believable real-world photographic scene around that subject:
-- Product or device news: show the actual kind of product or device prominently, with
-  realistic materials, proportions, components, and a believable use environment.
-- Robotics or automation: show a realistic robot or automated machine performing the
-  specific task described, in a real environment.
-- AI company or model news: show a credible technology workspace, data centre, engineers,
-  or hardware that genuinely relates to the announcement. Avoid generic computer scenes.
-- Research news: show realistic researchers, laboratory equipment, scientific instruments,
-  or the actual physical subject of the research. Keep it photographic, not illustrated.
-- Real-world impact: show believable people using or interacting with the technology in
-  the setting described by the article.
-
-ACCURACY:
-Use only details supported by the headline and article description. Do not invent a
-specific product design, logo, person, quote, event, or capability. If the exact product
-appearance is unknown, create a plausible, unbranded but realistic representation.
-Do not depict identifiable real people or fake a real news photograph.
+Identify the concrete subject of this story and build one believable real-world
+photographic scene around it. Show the relevant product, device, machine, research,
+technology, workplace, or real-world application. Avoid generic computer scenes.
+Use only details supported by the supplied article. If the exact product appearance
+is unknown, create a plausible unbranded representation. Do not invent logos,
+identifiable people, quotes, events, or capabilities.
 
 PHOTOGRAPHIC QUALITY:
-A genuine-looking photograph shot by a professional editorial photographer.
-Natural human expressions and anatomy, realistic hands, physically plausible objects,
-authentic materials, natural lighting, subtle depth of field, sharp important details.
-Strong composition with a clear subject that fills a meaningful part of the frame.
-Landscape 16:9. One single photographic scene.
+Professional technology-magazine editorial photography, natural lighting, realistic
+materials and anatomy, sharp subject, strong composition, landscape 16:9.
+
+COMPOSITION FOR BRANDING:
+Keep the main subject clearly visible. Leave some darker, visually quiet negative
+space along the lower edge so a clean title strip can be added later.
+Do not place important objects or faces in that lower strip.
 
 DO NOT CREATE:
-A poster, title card, thumbnail graphic, infographic, collage, split screen, illustration,
-cartoon, 3D render, abstract art, gradient background, colourful geometric shapes,
-floating icons, glowing brain, generic robot, random laptop, or decorative technology art.
-Absolutely no text, letters, captions, headlines, logos, watermarks, or graphic overlays.
-
+A poster, infographic, collage, illustration, cartoon, 3D render, abstract art,
+generic robot, random laptop, floating icons, glowing brain, or decorative tech art.
+Do not include any text, letters, captions, logos, watermarks, or graphic overlays.
 The result must look like a real photograph commissioned by a serious technology magazine.
-It must show the actual subject of THIS article, not generic "AI".
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{IMAGE_MODEL}"
     headers = {"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}", "Content-Type": "application/json"}
     payload = {"prompt": prompt[:2048], "steps": 4}
 
     try:
-        print(f"Generating photorealistic editorial photograph for: {title}", flush=True)
+        print(f"Generating branded editorial photograph for: {title}", flush=True)
         response = session.post(url, headers=headers, json=payload, timeout=(15, 90))
         response.raise_for_status()
         data = response.json()
@@ -653,34 +642,67 @@ It must show the actual subject of THIS article, not generic "AI".
         if not encoded:
             print(f"Cloudflare image response contained no image: {str(data)[:500]}", flush=True)
             return None
+
         image_bytes = base64.b64decode(encoded)
         with Image.open(BytesIO(image_bytes)) as source:
             image = source.convert("RGB")
+            width, height = image.size
             draw = ImageDraw.Draw(image, "RGBA")
-            label = "AI-GENERATED"
-            font_size = max(18, image.width // 42)
+
+            # Add a subtle dark editorial title band for reliable, legible typography.
+            band_height = max(120, int(height * 0.25))
+            band_top = height - band_height
+            draw.rectangle((0, band_top, width, height), fill=(7, 12, 22, 205))
+
+            margin_x = max(28, int(width * 0.045))
+            margin_y = max(18, int(height * 0.035))
+            brand = "FUCKING AI NEWS"
+            brand_font_size = max(18, int(width * 0.023))
+            title_font_size = max(26, int(width * 0.038))
+
             try:
-                font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
+                brand_font = ImageFont.truetype("DejaVuSans-Bold.ttf", brand_font_size)
+                title_font = ImageFont.truetype("DejaVuSans-Bold.ttf", title_font_size)
             except OSError:
-                font = ImageFont.load_default()
-            left, top, right, bottom = draw.textbbox((0, 0), label, font=font)
-            pad = max(10, image.width // 100)
-            x = image.width - (right - left) - pad * 2 - max(18, image.width // 40)
-            y = image.height - (bottom - top) - pad * 2 - max(18, image.width // 40)
-            draw.rounded_rectangle(
-                (x, y, x + (right-left) + pad*2, y + (bottom-top) + pad*2),
-                radius=max(6, pad), fill=(0, 0, 0, 165)
-            )
-            draw.text((x + pad, y + pad), label, font=font, fill=(255, 255, 255, 245))
+                brand_font = ImageFont.load_default()
+                title_font = ImageFont.load_default()
+
+            brand_y = band_top + margin_y
+            draw.text((margin_x, brand_y), brand, font=brand_font, fill=(255, 190, 65, 255))
+
+            # Wrap the headline to at most two lines, sized to fit the image.
+            words = overlay_title.split()
+            lines = []
+            current = ""
+            max_text_width = width - margin_x * 2
+            for word in words:
+                candidate = f"{current} {word}".strip()
+                bounds = draw.textbbox((0, 0), candidate, font=title_font)
+                if bounds[2] - bounds[0] <= max_text_width or not current:
+                    current = candidate
+                else:
+                    lines.append(current)
+                    current = word
+            if current:
+                lines.append(current)
+            if len(lines) > 2:
+                lines = [lines[0], lines[1].rsplit(" ", 1)[0] + "…"]
+
+            title_y = brand_y + brand_font_size + max(8, int(height * 0.012))
+            line_spacing = max(5, int(height * 0.008))
+            for line in lines[:2]:
+                draw.text((margin_x, title_y), line, font=title_font, fill=(255, 255, 255, 255))
+                bounds = draw.textbbox((0, 0), line, font=title_font)
+                title_y += (bounds[3] - bounds[1]) + line_spacing
+
             output = BytesIO()
-            image.save(output, format="JPEG", quality=95, optimize=True)
+            image.save(output, format="JPEG", quality=94, optimize=True)
             output.seek(0)
-            print("Photorealistic editorial image generated.", flush=True)
+            print("Branded editorial image generated (channel name + story headline).", flush=True)
             return output
     except (requests.RequestException, ValueError, OSError) as error:
         print(f"Photorealistic image generation failed: {error}", flush=True)
         return None
-
 
 
 def make_video_from_image(image):
