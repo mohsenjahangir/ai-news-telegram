@@ -862,40 +862,76 @@ def get_article_image(article):
 
 # TELEGRAM PUBLISHING
 # =========================================================
-def build_hashtags(title, description=""):
-    """Build up to three hashtags from the actual subject of this story."""
-    text = f"{title} {description}".lower()
+def build_hashtags(title, description="", summary=""):
+    """Generate up to three story-specific hashtags; avoid a generic tag on every post."""
+    title_text = clean_text(title).lower()
+    full_text = f"{title_text} {clean_text(description).lower()} {clean_text(summary).lower()}"
+    matched = []
+
+    # Specific company/product tags are evaluated separately from topic tags.
+    entities = [
+        (("openai", "chatgpt", "gpt-4", "gpt-5", "sora"), "#OpenAI"),
+        (("anthropic", "claude"), "#Anthropic"),
+        (("google deepmind", "deepmind", "gemini"), "#GoogleAI"),
+        (("nvidia",), "#NVIDIA"),
+        (("microsoft", "copilot"), "#MicrosoftAI"),
+        (("meta ai", "llama model", "llama 3", "llama 4"), "#MetaAI"),
+        (("xai", "grok"), "#Grok"),
+        (("mistral",), "#MistralAI"),
+        (("perplexity",), "#PerplexityAI"),
+        (("amazon", "aws bedrock"), "#AmazonAI"),
+        (("apple intelligence",), "#AppleIntelligence"),
+    ]
+
     topics = [
         (("humanoid", "robotics", "robot", "warehouse automation"), "#Robotics"),
-        (("semiconductor", "gpu", "chip", "nvidia", "amd", "processor"), "#AIChips"),
-        (("openai", "chatgpt", "gpt-4", "gpt-5", "sora"), "#OpenAI"),
-        (("gemini", "deepmind", "google ai", "google's ai"), "#GoogleAI"),
-        (("anthropic", "claude"), "#Anthropic"),
-        (("llm", "large language model", "foundation model", "language model"), "#LLMs"),
+        (("semiconductor", "gpu", "chip", "processor", "accelerator"), "#AIChips"),
+        (("large language model", "language model", "llm", "foundation model"), "#LLMs"),
         (("ai agent", "ai agents", "agentic", "autonomous agent"), "#AIAgents"),
         (("text-to-image", "image generation", "image generator", "midjourney", "stable diffusion"), "#AIImage"),
         (("video generation", "ai video", "text-to-video", "runway", "kling"), "#AIVideo"),
         (("voice cloning", "speech synthesis", "text-to-speech", "ai voice", "audio generation"), "#AIAudio"),
-        (("cybersecurity", "security", "privacy", "data breach", "vulnerability"), "#AISecurity"),
+        (("cybersecurity", "data breach", "vulnerability", "privacy"), "#AISecurity"),
         (("research", "study", "scientist", "paper", "benchmark"), "#AIResearch"),
         (("startup", "funding", "investment", "venture capital"), "#AIStartups"),
         (("jobs", "workforce", "employment", "layoff", "hiring"), "#FutureOfWork"),
         (("healthcare", "medical", "medicine", "diagnosis", "drug discovery"), "#AIHealthcare"),
         (("education", "classroom", "student", "teacher", "learning"), "#EdTech"),
-        (("regulation", "regulatory", "legislation", "lawmakers", "copyright"), "#AIRegulation"),
-        (("software", "developer", "coding", "programming", "code assistant"), "#AIForDevelopers"),
+        (("regulation", "regulatory", "legislation", "lawmakers", "copyright", "lawsuit"), "#AIRegulation"),
+        (("developer", "coding", "programming", "code assistant", "software engineering"), "#AIForDevelopers"),
         (("cloud", "datacenter", "data center", "infrastructure"), "#AIInfrastructure"),
         (("energy", "electricity", "power grid", "renewable"), "#EnergyTech"),
         (("sales", "marketing", "customer service", "enterprise"), "#EnterpriseAI"),
+        (("autonomous vehicle", "self-driving", "driverless"), "#AutonomousVehicles"),
+        (("translation", "multilingual", "language learning"), "#LanguageAI"),
+        (("deepfake", "synthetic media", "digital identity"), "#Deepfakes"),
     ]
 
-    matched = []
-    for keywords, tag in topics:
-        if any(keyword in text for keyword in keywords):
-            matched.append(tag)
+    # Title matches rank first; then use description and generated story context.
+    for keywords, tag in entities:
+        if any(keyword in title_text for keyword in keywords):
+            matched.append((3, tag))
+        elif any(keyword in full_text for keyword in keywords):
+            matched.append((2, tag))
 
-    # Keep one broad discovery tag and no more than two story-specific tags.
-    return " ".join(["#AI", *matched[:2]])
+    for keywords, tag in topics:
+        if any(keyword in title_text for keyword in keywords):
+            matched.append((3, tag))
+        elif any(keyword in full_text for keyword in keywords):
+            matched.append((2, tag))
+
+    # Keep the strongest three distinct tags. If the story is unusually vague,
+    # use a subject-derived fallback rather than repeating a universal #AI tag.
+    result = []
+    for _, tag in sorted(matched, key=lambda item: item[0], reverse=True):
+        if tag not in result:
+            result.append(tag)
+        if len(result) == 3:
+            break
+
+    if not result:
+        result = ["#ArtificialIntelligence"]
+    return " ".join(result)
 
 
 def publish(article, force_video=False, recent_posts=None):
@@ -958,7 +994,7 @@ def publish(article, force_video=False, recent_posts=None):
 
     safe_summary = html.escape(summary[:available])
 
-    hashtags = html.escape(build_hashtags(title, article.get("description", "")))
+    hashtags = html.escape(build_hashtags(title, article.get("description", ""), summary))
     caption = prefix + safe_summary + "\n\n" + hashtags + footer
 
     try:
