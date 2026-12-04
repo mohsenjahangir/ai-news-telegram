@@ -506,7 +506,7 @@ def download_article_video(video_url):
         response = session.get(video_url, timeout=(10, 40), stream=True, allow_redirects=True)
         response.raise_for_status()
         content_type = response.headers.get("content-type", "").lower()
-        if not (content_type.startswith("video/") or re.search(r"\.mp4(?:[?#]|$)", video_url, re.I)):
+        if not (content_type.startswith("video/") or re.search(r"\.(mp4|m4v|mov|webm|ogv)(?:[?#]|$)", video_url, re.I)):
             print(f"Skipping non-video media: {content_type}", flush=True)
             return None
         chunks = []
@@ -515,8 +515,8 @@ def download_article_video(video_url):
             if not chunk:
                 continue
             total += len(chunk)
-            if total > 20 * 1024 * 1024:
-                print("Skipping publisher video larger than 20 MB.", flush=True)
+            if total > 50 * 1024 * 1024:
+                print("Skipping source video larger than 50 MB before optimization.", flush=True)
                 return None
             chunks.append(chunk)
         if total < 100_000:
@@ -569,7 +569,7 @@ def download_quality_image(image_url):
             source.verify()
         with Image.open(BytesIO(image_bytes)) as source:
             width, height = source.size
-            if width < 640 or height < 360 or width / max(height, 1) < 1.15:
+            if width < 1280 or height < 720 or width / max(height, 1) < 1.15:
                 print(f"Rejecting unsuitable image dimensions: {width}x{height}.", flush=True)
                 return None
             image = ImageOps.exif_transpose(source).convert("RGB")
@@ -751,8 +751,9 @@ def optimize_video(video):
 
 
 def commons_search_media(article, media_kind):
-    """Search Wikimedia Commons broadly, then verify MIME type and reuse license."""
+    """Find the most relevant high-quality Public Domain/CC0 Commons asset."""
     title = clean_text(article.get("title", ""))
+    description = clean_text(article.get("description", ""))
     stop_words = {
         "about", "after", "before", "could", "their", "there", "these",
         "those", "will", "would", "with", "from", "into", "over", "under",
@@ -760,21 +761,22 @@ def commons_search_media(article, media_kind):
         "while", "using", "uses", "new", "latest", "more", "than", "have",
         "has", "how", "why", "the", "and", "for", "are", "was", "were",
         "its", "his", "her", "they", "them", "you", "your", "can", "now",
+        "announces", "launches", "company", "today", "will"
     }
-    words = [
+    title_terms = [
         word for word in re.findall(r"[a-zA-Z0-9]{3,}", title.lower())
         if word not in stop_words
-    ][:6]
-    if not words:
+    ][:8]
+    if not title_terms:
         return None
 
     filetype = "filetype:video" if media_kind == "video" else "filetype:bitmap"
-    # Exact multi-keyword searches are often too restrictive. Try progressively
-    # broader queries and deduplicate results before validating each asset.
+    # Run every query. A broad first query must not prevent more specific results
+    # from being considered after irrelevant files are returned.
     searches = [
-        f"{filetype} " + " ".join(words[:4]),
-        f"{filetype} " + " ".join(words[:2]),
-        f"{filetype} " + words[0],
+        f"{filetype} " + " ".join(title_terms[:4]),
+        f"{filetype} " + " ".join(title_terms[:2]),
+        f"{filetype} " + title_terms[0],
     ]
     headers = {"User-Agent": "FuckingAINewsBot/1.0 (rights-cleared media lookup)"}
     pages_by_title = {}
@@ -782,7 +784,7 @@ def commons_search_media(article, media_kind):
     for search_term in searches:
         params = {
             "action": "query", "format": "json", "generator": "search",
-            "gsrnamespace": 6, "gsrsearch": search_term, "gsrlimit": 30,
+            "gsrnamespace": 6, "gsrsearch": search_term, "gsrlimit": 50,
             "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata",
         }
         try:
@@ -793,13 +795,12 @@ def commons_search_media(article, media_kind):
             response.raise_for_status()
             pages = (response.json().get("query") or {}).get("pages") or {}
             pages_by_title.update(pages)
-            if pages_by_title:
-                break
         except (requests.RequestException, ValueError) as error:
             print(f"Wikimedia Commons {media_kind} search failed: {error}", flush=True)
 
-    # Public Domain and CC0 only: no attribution block is needed in Telegram captions.
+    # Keep only Public Domain and CC0 assets, so no attribution is required.
     allowed_prefixes = ("cc0", "public domain")
+    candidates = []
     for page in pages_by_title.values():
         imageinfo = (page.get("imageinfo") or [{}])[0]
         mime = (imageinfo.get("mime") or "").lower()
@@ -813,34 +814,58 @@ def commons_search_media(article, media_kind):
         normalized_license = license_name.lower().strip()
         if not any(normalized_license.startswith(prefix) for prefix in allowed_prefixes):
             continue
-        if "nc" in normalized_license or "nd" in normalized_license:
+
+        width = int(imageinfo.get("width") or 0)
+        height = int(imageinfo.get("height") or 0)
+        if media_kind == "image" and (width < 1280 or height < 720):
+            continue
+        if media_kind == "video" and (width < 640 or height < 360):
             continue
 
+        file_title = page.get("title", "")
+        file_terms = set(re.findall(r"[a-zA-Z0-9]{3,}", file_title.lower()))
+        overlap = sum(1 for term in title_terms if term in file_terms)
+        if overlap == 0:
+            continue
         media_url = imageinfo.get("url")
         if not media_url:
             continue
 
-        creator = clean_text((metadata.get("Artist") or {}).get("value", ""))
-        if len(creator) > 180:
-            creator = creator[:177] + "..."
-        file_title = page.get("title", "")
-        file_page = "https://commons.wikimedia.org/wiki/" + requests.utils.quote(file_title.replace(" ", "_"))
-        print(f"Found attribution-free Commons {media_kind}: {file_title} ({license_name}).", flush=True)
-        return {"url": media_url, "attribution": None, "file_page": file_page}
+        # Prefer exact subject matches and larger, landscape media.
+        score = overlap * 100 + min(width * height // 1_000_000, 50)
+        candidates.append((score, {
+            "url": media_url,
+            "attribution": None,
+            "file_page": "https://commons.wikimedia.org/wiki/" + requests.utils.quote(file_title.replace(" ", "_")),
+            "file_title": file_title,
+            "width": width,
+            "height": height,
+            "license": license_name,
+        }))
 
-    print(f"No suitable openly licensed Commons {media_kind} found after {len(searches)} searches.", flush=True)
-    return None
+    if not candidates:
+        print(f"No relevant high-quality Public Domain/CC0 Commons {media_kind} found.", flush=True)
+        return None
+
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    selected = candidates[0][1]
+    print(
+        f"Selected relevant Commons {media_kind}: {selected['file_title']} "
+        f"({selected['width']}x{selected['height']}, {selected['license']}).",
+        flush=True,
+    )
+    return selected
 
 
 def get_article_video(article):
-    """Use only a Wikimedia Commons video with an explicitly reusable license."""
+    """Use a subject-matched Wikimedia Commons video with Public Domain/CC0 rights."""
     media = commons_search_media(article, "video")
     if not media:
         return None, None
     video = download_article_video(media["url"])
     if video is None:
         return None, None
-    return video, media["attribution"]
+    return video, None
 
 
 def get_article_image(article):
@@ -947,7 +972,7 @@ def publish(article, force_video=False, recent_posts=None):
         print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
         return False
 
-    print("Media priority: rights-cleared video > rights-cleared real photo > generated image.", flush=True)
+    print("Media priority: relevant PD/CC0 video > relevant 1280x720+ PD/CC0 photo > generated image.", flush=True)
     video, media_attribution = get_article_video(article)
 
     image = None
