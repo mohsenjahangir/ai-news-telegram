@@ -798,7 +798,8 @@ def commons_search_media(article, media_kind):
         except (requests.RequestException, ValueError) as error:
             print(f"Wikimedia Commons {media_kind} search failed: {error}", flush=True)
 
-    allowed_prefixes = ("cc0", "public domain", "cc by", "cc by-sa")
+    # Public Domain and CC0 only: no attribution block is needed in Telegram captions.
+    allowed_prefixes = ("cc0", "public domain")
     for page in pages_by_title.values():
         imageinfo = (page.get("imageinfo") or [{}])[0]
         mime = (imageinfo.get("mime") or "").lower()
@@ -824,9 +825,8 @@ def commons_search_media(article, media_kind):
             creator = creator[:177] + "..."
         file_title = page.get("title", "")
         file_page = "https://commons.wikimedia.org/wiki/" + requests.utils.quote(file_title.replace(" ", "_"))
-        attribution = f"Media: {creator + ' — ' if creator else ''}{license_name} — {file_page}"
-        print(f"Found rights-cleared Commons {media_kind}: {file_title} ({license_name}).", flush=True)
-        return {"url": media_url, "attribution": attribution, "file_page": file_page}
+        print(f"Found attribution-free Commons {media_kind}: {file_title} ({license_name}).", flush=True)
+        return {"url": media_url, "attribution": None, "file_page": file_page}
 
     print(f"No suitable openly licensed Commons {media_kind} found after {len(searches)} searches.", flush=True)
     return None
