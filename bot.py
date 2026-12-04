@@ -847,7 +847,7 @@ def get_article_image(article):
 
     generated = generate_article_visual(article)
     if generated is not None:
-        return generated, "Illustrative image generated for this post; not a documentary photograph."
+        return generated, None
     print("No rights-cleared photo or generated image is available.", flush=True)
     return None, None
 
