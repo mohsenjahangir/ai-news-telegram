@@ -734,25 +734,122 @@ def optimize_video(video):
         return None
 
 
-def get_article_video(article):
-    candidates = article_page_videos(article["link"])
-    candidates.extend(article.get("video_candidates", []))
-    candidates = list(dict.fromkeys(urljoin(article["link"], url) for url in candidates if url))
-    for video_url in candidates[:4]:
-        print(f"Checking publisher video: {video_url}", flush=True)
-        video = download_article_video(video_url)
-        if video is not None:
-            return video
+def commons_search_media(article, media_kind):
+    """
+    Find story-related Wikimedia Commons media and accept only clearly reusable
+    Public Domain, CC0, CC BY, or CC BY-SA assets. Publisher-hosted media is
+    never downloaded or re-uploaded.
+    """
+    title = clean_text(article.get("title", ""))
+    stop_words = {
+        "about", "after", "before", "could", "their", "there", "these",
+        "those", "will", "would", "with", "from", "into", "over", "under",
+        "says", "said", "that", "this", "what", "when", "where", "which",
+        "while", "using", "uses", "new", "latest", "more", "than", "have",
+        "has", "how", "why", "the", "and", "for", "are", "was", "were",
+        "its", "his", "her", "they", "them", "you", "your", "can", "now",
+    }
+    words = [
+        word for word in re.findall(r"[a-zA-Z0-9]{3,}", title.lower())
+        if word not in stop_words
+    ][:8]
+    if not words:
+        return None
+
+    filetype = "filetype:video" if media_kind == "video" else "filetype:bitmap"
+    params = {
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrnamespace": 6,
+        "gsrsearch": f"{filetype} " + " ".join(words),
+        "gsrlimit": 12,
+        "prop": "imageinfo",
+        "iiprop": "url|mime|size|extmetadata",
+    }
+    headers = {
+        "User-Agent": "FuckingAINewsBot/1.0 (rights-cleared media lookup)"
+    }
+
+    try:
+        response = session.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params=params,
+            headers=headers,
+            timeout=(8, 20),
+        )
+        response.raise_for_status()
+        pages = (response.json().get("query") or {}).get("pages") or {}
+    except (requests.RequestException, ValueError) as error:
+        print(f"Wikimedia Commons {media_kind} search failed: {error}", flush=True)
+        return None
+
+    allowed_prefixes = ("cc0", "public domain", "cc by", "cc by-sa")
+    for page in pages.values():
+        imageinfo = (page.get("imageinfo") or [{}])[0]
+        mime = (imageinfo.get("mime") or "").lower()
+        if media_kind == "video" and not mime.startswith("video/"):
+            continue
+        if media_kind == "image" and not mime.startswith("image/"):
+            continue
+
+        metadata = imageinfo.get("extmetadata") or {}
+        license_name = clean_text((metadata.get("LicenseShortName") or {}).get("value", ""))
+        normalized_license = license_name.lower().strip()
+        if not any(normalized_license.startswith(prefix) for prefix in allowed_prefixes):
+            continue
+        # Reject ambiguous/unsupported variants even if their label starts similarly.
+        if "nc" in normalized_license or "nd" in normalized_license:
+            continue
+
+        media_url = imageinfo.get("url")
+        if not media_url:
+            continue
+
+        creator = clean_text((metadata.get("Artist") or {}).get("value", ""))
+        if len(creator) > 180:
+            creator = creator[:177] + "..."
+        file_title = page.get("title", "")
+        file_page = "https://commons.wikimedia.org/wiki/" + requests.utils.quote(file_title.replace(" ", "_"))
+        attribution = f"Media: {creator + ' — ' if creator else ''}{license_name} — {file_page}"
+        print(
+            f"Found rights-cleared Commons {media_kind}: {file_title} ({license_name}).",
+            flush=True,
+        )
+        return {
+            "url": media_url,
+            "attribution": attribution,
+            "file_page": file_page,
+        }
+
+    print(f"No suitable openly licensed Commons {media_kind} found.", flush=True)
     return None
+
+
+def get_article_video(article):
+    """Use only a Wikimedia Commons video with an explicitly reusable license."""
+    media = commons_search_media(article, "video")
+    if not media:
+        return None, None
+    video = download_article_video(media["url"])
+    if video is None:
+        return None, None
+    return video, media["attribution"]
 
 
 def get_article_image(article):
-    """Generate an original AI visual for the story; do not substitute publisher thumbnails."""
+    """Prefer a real, openly licensed Commons photo; use generated art only as fallback."""
+    media = commons_search_media(article, "image")
+    if media:
+        image = download_quality_image(media["url"])
+        if image is not None:
+            return image, media["attribution"]
+
     generated = generate_article_visual(article)
     if generated is not None:
-        return generated
-    print("AI image generation failed; no publisher thumbnail will be substituted.", flush=True)
-    return None
+        return generated, "Illustrative image generated for this post; not a documentary photograph."
+    print("No rights-cleared photo or generated image is available.", flush=True)
+    return None, None
 
 
 # =========================================================
@@ -791,17 +888,15 @@ def publish(article, force_video=False, recent_posts=None):
         print("Skipping post because no acceptable AI-written summary was generated.", flush=True)
         return False
 
-    print("Checking whether the article has an actual publisher video...", flush=True)
-    # Use a real related video whenever the publisher provides one.
-    # If there is no suitable video, publish a generated story image instead.
-    video = get_article_video(article)
+    print("Media priority: rights-cleared video > rights-cleared real photo > generated image.", flush=True)
+    video, media_attribution = get_article_video(article)
 
     image = None
     if video is None:
-        print("No suitable video found; generating a story-specific picture.", flush=True)
-        image = get_article_image(article)
+        print("No rights-cleared video found; checking for a real openly licensed photo.", flush=True)
+        image, media_attribution = get_article_image(article)
         if image is None:
-            print("No suitable video or generated picture is available; skipping this post.", flush=True)
+            print("No reusable photo or generated image is available; skipping this post.", flush=True)
             return False
 
     if video is not None:
@@ -809,15 +904,25 @@ def publish(article, force_video=False, recent_posts=None):
         if optimized_video is not None:
             video = optimized_video
         else:
-            print("Video unavailable after optimization; falling back to an image post.", flush=True)
+            print("Video unavailable after optimization; falling back to the photo priority chain.", flush=True)
             video = None
+            image, media_attribution = get_article_image(article)
+            if image is None:
+                print("No fallback image is available; skipping this post.", flush=True)
+                return False
 
     safe_title = html.escape(title[:180])
     safe_link = html.escape(link, quote=True)
 
+    attribution_line = ""
+    if media_attribution:
+        safe_attribution = html.escape(media_attribution[:350], quote=True)
+        attribution_line = f"\n\n<code>{safe_attribution}</code>"
+
     footer = (
         f"\n\n🔥 <b>{CHANNEL_NAME}</b>\n"
-        f'<a href="{safe_link}">Read the full story</a>\n'
+        f'<a href="{safe_link}">Read the full story</a>'
+        f'{attribution_line}\n'
         f'<a href="https://t.me/FuckingAINews">Join the channel</a>'
     )
 
