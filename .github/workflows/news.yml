@@ -2,13 +2,20 @@ name: Publish AI News
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 0,12,16,20 * * *"
 
 permissions:
   contents: write
 
+concurrency:
+  group: ai-news-publisher
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
