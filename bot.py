@@ -192,9 +192,9 @@ def save_source_history(history):
         json.dump(history[-MAX_SOURCE_HISTORY:], file, ensure_ascii=False, indent=2)
 
 
-def choose_article(articles, posted, source_history):
+def choose_article(articles, posted, attempted, source_history):
     """Balance high editorial scores with publisher variety."""
-    candidates = [item for item in articles if item["link"] not in posted]
+    candidates = [item for item in articles if item["link"] not in posted and item["link"] not in attempted]
     if not candidates:
         return None
 
@@ -1191,13 +1191,14 @@ def main():
     articles = fetch_news()
 
     published_count = 0
+    attempted = set()
     # The scheduled workflow runs at 06, 09, 12, 15, 18 and 21 UTC.
     force_daily_video = datetime.now(timezone.utc).hour == 12
     if force_daily_video:
         print("Today's daily-video slot is active.", flush=True)
 
     while published_count < MAX_POSTS:
-        article = choose_article(articles, posted, source_history)
+        article = choose_article(articles, posted, attempted, source_history)
         if article is None:
             break
 
@@ -1207,11 +1208,12 @@ def main():
         )
 
         success = publish(article, force_video=force_daily_video, recent_posts=comedy_history)
-        # Try the next candidate if this one cannot be summarized or published.
-        posted.add(article["link"])
-        save_posted(posted)
+        # Failed stories are skipped only for this run, not permanently.
+        attempted.add(article["link"])
 
         if success:
+            posted.add(article["link"])
+            save_posted(posted)
             source_history.append(article.get("source", "unknown"))
             save_source_history(source_history)
             published_count += 1
