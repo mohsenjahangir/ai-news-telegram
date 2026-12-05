@@ -50,12 +50,19 @@ session.headers.update({
 # RSS SOURCES
 # =========================================================
 
+# Independent reporting plus specialist research/security coverage.
 FEEDS = [
+    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "https://www.theguardian.com/technology/artificialintelligenceai/rss",
+    "https://feeds.arstechnica.com/arstechnica/technology-lab",
+    "https://www.wired.com/feed/tag/ai/latest/rss",
+    "https://www.bleepingcomputer.com/feed/",
+    "https://news.mit.edu/rss/topic/artificial-intelligence2",
+    "https://www.nature.com/subjects/machine-learning.rss",
     "https://openai.com/news/rss.xml",
     "https://blog.google/technology/ai/rss/",
-    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "https://news.mit.edu/rss/topic/artificial-intelligence2",
 ]
 
 
@@ -77,73 +84,79 @@ def clean_text(text):
 def score_article(article):
     title = clean_text(article["title"]).lower()
     description = clean_text(article["description"]).lower()
-
+    combined = f"{title} {description}"
     score = 0
 
-    high_priority = [
-        "breakthrough",
-        "launches",
-        "announces",
-        "released",
-        "new model",
-        "frontier model",
-        "major update",
-        "artificial general intelligence",
-        "agi",
-        "gpt-5",
-        "gemini",
-        "claude",
-        "openai",
-        "anthropic",
-        "nvidia",
-        "deepmind",
-        "ai chip",
-        "robotics",
-        "autonomous",
+    # Prioritize consequential incidents and developments over routine launches.
+    shock_signals = [
+        "data breach", "security breach", "hacked", "cyberattack",
+        "critical vulnerability", "zero-day", "exposed", "leaked",
+        "deepfake", "voice clone", "identity theft", "fraud", "scam",
+        "blackmail", "surveillance", "mass layoffs", "job cuts",
+        "lawsuit", "sued", "investigation", "regulator", "banned",
+        "shutdown", "collapse", "resigns", "fired", "safety failure",
+        "dangerous", "catastrophic", "misinformation", "election interference",
+        "copyright infringement", "military", "national security", "weaponized",
+    ]
+    breakthrough_signals = [
+        "breakthrough", "world first", "record-breaking", "beats human",
+        "surpasses human", "major discovery", "scientific discovery",
+        "frontier model", "artificial general intelligence", "agi",
+        "autonomous robot", "humanoid robot",
+    ]
+    ordinary_launch_signals = [
+        "launches", "announces", "introduces", "unveils", "new feature",
+        "rolls out", "available today", "partnership", "integration",
+    ]
+    low_value_signals = [
+        "opinion", "podcast", "interview", "weekly roundup", "newsletter",
+        "how to", "hands-on", "review",
     ]
 
-    medium_priority = [
-        "artificial intelligence",
-        "machine learning",
-        "generative ai",
-        "large language model",
-        "funding",
-        "investment",
-        "acquisition",
-        "partnership",
-        "research",
-        "startup",
-        "chatbot",
-        "agent",
-        "automation",
-    ]
-
-    low_priority = [
-        "opinion",
-        "podcast",
-        "interview",
-        "weekly roundup",
-        "newsletter",
-    ]
-
-    for keyword in high_priority:
+    for keyword in shock_signals:
         if keyword in title:
-            score += 5
+            score += 12
         elif keyword in description:
-            score += 2
-
-    for keyword in medium_priority:
+            score += 4
+    for keyword in breakthrough_signals:
         if keyword in title:
+            score += 9
+        elif keyword in description:
             score += 3
-        elif keyword in description:
-            score += 1
-
-    for keyword in low_priority:
+    for keyword in ordinary_launch_signals:
         if keyword in title:
-            score -= 3
+            score += 1
+        elif keyword in description:
+            score += 0.25
+    for keyword in low_value_signals:
+        if keyword in title:
+            score -= 5
 
+    ai_relevance = [
+        "artificial intelligence", " ai ", "machine learning", "generative ai",
+        "language model", "llm", "chatgpt", "openai", "anthropic", "claude",
+        "gemini", "deepmind", "nvidia", "robot", "automation", "deepfake",
+    ]
+    if any(term in f" {combined} " for term in ai_relevance):
+        score += 5
+    else:
+        score -= 8
+
+    published = article.get("published_parsed")
+    if published:
+        try:
+            age_hours = max(0, (datetime.now(timezone.utc) - datetime(*published[:6], tzinfo=timezone.utc)).total_seconds() / 3600)
+            if age_hours <= 12:
+                score += 6
+            elif age_hours <= 24:
+                score += 4
+            elif age_hours <= 48:
+                score += 2
+            elif age_hours > 120:
+                score -= 8
+        except (TypeError, ValueError, OverflowError):
+            pass
     return score
-
 
 # =========================================================
 # POSTED NEWS HISTORY
