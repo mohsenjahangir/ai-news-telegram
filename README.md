@@ -66,12 +66,14 @@ FFmpeg is required for the video optimization path. Cloudflare credentials are o
 - Media selection prefers relevant public-domain / CC0 sources; generated artwork is a fallback.
 - Hashtags are selected from story-specific entities and topics, not a fixed repeated list.
 - Previously posted URLs and recent comedy-writing history are persisted to reduce duplicate stories and repetitive jokes.
+- Video encoding uses fragmented MP4 output so FFmpeg can write to a non-seekable stdout pipe before Telegram upload.
 
 ## Repository map
 
 ```text
 .
 ├── .github/workflows/
+│   ├── ci.yml               # Python compile and FFmpeg pipe-output checks
 │   ├── news.yml             # scheduled and manual publishing
 │   └── test-telegram.yml    # manual Telegram connectivity test
 ├── bot.py                  # collection, ranking, editorial, media and publishing
