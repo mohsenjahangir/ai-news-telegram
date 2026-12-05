@@ -32,6 +32,8 @@ IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 COMEDY_HISTORY_FILE = "comedy_history.json"
+SOURCE_HISTORY_FILE = "source_history.json"
+MAX_SOURCE_HISTORY = 12
 MAX_COMEDY_HISTORY = 15
 
 GEMINI_API_URL = (
@@ -176,6 +178,46 @@ def load_posted():
         return set()
 
 
+def load_source_history():
+    try:
+        with open(SOURCE_HISTORY_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_source_history(history):
+    with open(SOURCE_HISTORY_FILE, "w", encoding="utf-8") as file:
+        json.dump(history[-MAX_SOURCE_HISTORY:], file, ensure_ascii=False, indent=2)
+
+
+def choose_article(articles, posted, source_history):
+    """Balance high editorial scores with publisher variety."""
+    candidates = [item for item in articles if item["link"] not in posted]
+    if not candidates:
+        return None
+
+    recent_sources = source_history[-5:]
+
+    def rank(item):
+        source = item.get("source", "")
+        penalty = recent_sources.count(source) * 7
+        return (
+            item.get("score", 0) - penalty,
+            item.get("published_parsed") or (0,),
+        )
+
+    candidates.sort(key=rank, reverse=True)
+    selected = candidates[0]
+    print(
+        f"Source rotation: {selected.get('source', 'unknown')} "
+        f"(score {selected.get('score', 0)})",
+        flush=True,
+    )
+    return selected
+
+
 def load_comedy_history():
     try:
         with open(COMEDY_HISTORY_FILE, "r", encoding="utf-8") as file:
@@ -235,6 +277,7 @@ def fetch_news():
                 article = {
                     "title": entry.get("title", "Untitled"),
                     "link": link,
+                    "source": re.sub(r"^www\.", "", urlparse(feed_url).netloc.lower()),
                     "description": description,
                     "published_parsed": entry.get("published_parsed"),
                     "image_candidates": rss_image_candidates(entry),
@@ -459,7 +502,7 @@ def create_summary(article, recent_posts=None):
 # ARTICLE IMAGES - HIGH-QUALITY ORIGINAL FIRST, AI VISUAL BACKUP
 # =========================================================
 
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 
 def rss_image_candidates(entry):
@@ -1144,6 +1187,7 @@ def main():
 
     posted = load_posted()
     comedy_history = load_comedy_history()
+    source_history = load_source_history()
     articles = fetch_news()
 
     published_count = 0
@@ -1152,29 +1196,26 @@ def main():
     if force_daily_video:
         print("Today's daily-video slot is active.", flush=True)
 
-    for article in articles:
-        if published_count >= MAX_POSTS:
+    while published_count < MAX_POSTS:
+        article = choose_article(articles, posted, source_history)
+        if article is None:
             break
 
-        if article["link"] in posted:
-            continue
-
         print(
-            f"Selected article: {article['title']}",
+            f"Selected article: {article['title']} | Source: {article.get('source', 'unknown')}",
             flush=True,
         )
 
         success = publish(article, force_video=force_daily_video, recent_posts=comedy_history)
+        # Try the next candidate if this one cannot be summarized or published.
+        posted.add(article["link"])
+        save_posted(posted)
 
         if success:
-            posted.add(article["link"])
-            save_posted(posted)
+            source_history.append(article.get("source", "unknown"))
+            save_source_history(source_history)
             published_count += 1
-
-            print(
-                f"Successfully published: {article['title']}",
-                flush=True,
-            )
+            print(f"Successfully published: {article['title']}", flush=True)
 
     print("=" * 50, flush=True)
     print(
