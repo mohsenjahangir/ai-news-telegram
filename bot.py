@@ -736,7 +736,7 @@ def make_video_from_image(image):
 
 
 def optimize_video(video):
-    """Create a muted, compressed MP4 suitable for Telegram uploads."""
+    """Create a Telegram-ready MP4 using fragmented output for non-seekable pipes."""
     try:
         video.seek(0)
         command = [
@@ -748,7 +748,10 @@ def optimize_video(video):
             "-c:v", "libx264", "-preset", "veryfast",
             "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k",
             "-c:a", "aac", "-b:a", "64k",
-            "-movflags", "+faststart", "-f", "mp4", "pipe:1",
+            # +faststart needs a seekable output; Telegram upload uses BytesIO
+            # after FFmpeg writes to stdout, so use fragmented MP4 for pipe:1.
+            "-movflags", "+frag_keyframe+empty_moov+default_base_moof",
+            "-f", "mp4", "pipe:1",
         ]
         result = subprocess.run(
             command, input=video.getvalue(), stdout=subprocess.PIPE,
@@ -767,6 +770,10 @@ def optimize_video(video):
             flush=True,
         )
         return output
+    except subprocess.CalledProcessError as error:
+        detail = (error.stderr or b"").decode("utf-8", errors="replace").strip()
+        print(f"Video optimization failed: {detail or error}", flush=True)
+        return None
     except (OSError, subprocess.SubprocessError) as error:
         print(f"Video optimization failed: {error}", flush=True)
         return None
