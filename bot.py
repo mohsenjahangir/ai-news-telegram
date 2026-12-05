@@ -706,19 +706,28 @@ The result must look like a real photograph commissioned by a serious technology
 
 
 def make_video_from_image(image):
-    """Turn one story image into a short MP4 when the publisher has no video."""
+    """Turn one story image into a short MP4 with an original electronic audio bed."""
     try:
         image.seek(0)
+        audio = (
+            "aevalsrc=0.035*sin(2*PI*110*t)*(0.55+0.45*sin(2*PI*0.5*t))"
+            "+0.018*sin(2*PI*220*t)+0.009*sin(2*PI*330*t):s=44100:d=6"
+        )
         command = [
             "ffmpeg", "-hide_banner", "-loglevel", "error",
-            "-loop", "1", "-i", "pipe:0", "-t", "6",
+            "-loop", "1", "-i", "pipe:0",
+            "-f", "lavfi", "-i", audio,
+            "-t", "6",
             "-vf",
             "scale=1280:720:force_original_aspect_ratio=increase,"
             "crop=1280:720,"
             "zoompan=z='min(zoom+0.0008,1.08)':d=144:s=1280x720:fps=24,"
             "format=yuv420p",
-            "-an", "-c:v", "libx264", "-preset", "ultrafast",
-            "-movflags", "+faststart", "-f", "mp4", "pipe:1",
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-af", "volume=0.8,afade=t=in:st=0:d=0.5,afade=t=out:st=5:d=1",
+            "-c:v", "libx264", "-preset", "ultrafast",
+            "-c:a", "aac", "-b:a", "96k", "-ar", "44100",
+            "-shortest", "-movflags", "+faststart", "-f", "mp4", "pipe:1",
         ]
         result = subprocess.run(command, input=image.getvalue(),
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -727,10 +736,10 @@ def make_video_from_image(image):
             return None
         video = BytesIO(result.stdout)
         video.seek(0)
-        print("Created a 6-second motion video from the story image.", flush=True)
+        print("Created a 6-second motion video with an original electronic audio bed.", flush=True)
         return video
     except (OSError, subprocess.SubprocessError) as error:
-        print(f"Could not create daily video from image: {error}", flush=True)
+        print(f"Could not create daily video with audio: {error}", flush=True)
         return None
 
 
