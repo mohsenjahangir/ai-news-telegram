@@ -1130,7 +1130,7 @@ def publish(article, force_video=False, recent_posts=None):
         f"\n\n🔥 <b>{CHANNEL_NAME}</b>\n"
         f'<a href="{safe_link}">Read the full story</a>'
         f'{attribution_line}\n'
-        f'<a href="https://t.me/FuckingAINews">Join the channel</a>'
+        f'<a href="https://t.me/share/url?url=https%3A%2F%2Ft.me%2FFuckingAINews&text=Sharp%20AI%20news%20without%20the%20corporate%20bullshit.%20Join%20Fucking%20AI%20News.">↗ Share this channel with a friend</a>'
     )
 
     prefix = f"<b>🚨 {safe_title}</b>\n\n"
