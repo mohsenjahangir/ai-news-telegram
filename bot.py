@@ -4,6 +4,7 @@ import html
 import base64
 import re
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -801,37 +802,42 @@ def make_video_from_image(image):
 
 
 def optimize_video(video):
-    """Create a Telegram-ready MP4 using fragmented output for non-seekable pipes."""
+    """Create a seekable, Telegram-compatible MP4 with its index at the beginning."""
     try:
         video.seek(0)
-        command = [
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-            "-i", "pipe:0", "-t", "60",
-            "-vf",
-            "scale=1280:720:force_original_aspect_ratio=decrease,"
-            "pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
-            "-c:v", "libx264", "-preset", "veryfast",
-            "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k",
-            "-c:a", "aac", "-b:a", "64k",
-            # +faststart needs a seekable output; Telegram upload uses BytesIO
-            # after FFmpeg writes to stdout, so use fragmented MP4 for pipe:1.
-            "-movflags", "+frag_keyframe+empty_moov+default_base_moof",
-            "-f", "mp4", "pipe:1",
-        ]
-        result = subprocess.run(
-            command, input=video.getvalue(), stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, timeout=90, check=True
-        )
-        if not result.stdout:
+        # A regular MP4 written to a real file allows FFmpeg to relocate the
+        # moov atom with +faststart. A pipe cannot support that second pass.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = os.path.join(temp_dir, "telegram-ready.mp4")
+            command = [
+                "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                "-i", "pipe:0", "-t", "60",
+                "-vf",
+                "scale=1280:720:force_original_aspect_ratio=decrease,"
+                "pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
+                "-c:v", "libx264", "-preset", "veryfast",
+                "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k",
+                "-c:a", "aac", "-b:a", "64k",
+                "-movflags", "+faststart",
+                output_path,
+            ]
+            subprocess.run(
+                command, input=video.getvalue(), stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, timeout=90, check=True
+            )
+            with open(output_path, "rb") as file:
+                optimized_bytes = file.read()
+
+        if not optimized_bytes:
             return None
-        if len(result.stdout) > 20 * 1024 * 1024:
+        if len(optimized_bytes) > 20 * 1024 * 1024:
             print("Optimized video exceeds the 20 MB upload cap; skipping it.", flush=True)
             return None
-        output = BytesIO(result.stdout)
+        output = BytesIO(optimized_bytes)
         output.seek(0)
         print(
-            f"Optimized video: {len(result.stdout) / (1024 * 1024):.2f} MB; "
-            "audio retained at low bitrate; maximum duration 60 seconds.",
+            f"Optimized seekable MP4: {len(optimized_bytes) / (1024 * 1024):.2f} MB; "
+            "faststart enabled, audio retained at low bitrate, maximum duration 60 seconds.",
             flush=True,
         )
         return output
@@ -842,7 +848,6 @@ def optimize_video(video):
     except (OSError, subprocess.SubprocessError) as error:
         print(f"Video optimization failed: {error}", flush=True)
         return None
-
 
 def commons_search_media(article, media_kind):
     """Find the most relevant high-quality Public Domain/CC0 Commons asset."""
