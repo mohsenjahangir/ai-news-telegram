@@ -1022,11 +1022,19 @@ def publish(article, force_video=False, recent_posts=None):
 
     image = None
     if video is None:
-        print("No rights-cleared video found; checking for a real openly licensed photo.", flush=True)
+        print("No rights-cleared publisher video found; checking for a reusable photo.", flush=True)
         image, media_attribution = get_article_image(article)
         if image is None:
             print("No reusable photo or generated image is available; skipping this post.", flush=True)
             return False
+
+        # Do not let the lack of openly licensed source footage turn every
+        # post into a still image. Create an original short motion clip from
+        # the story image; this avoids copying unlicensed publisher videos.
+        print("Creating a short motion video from the story image.", flush=True)
+        video = make_video_from_image(image)
+        if video is None:
+            print("Motion-video creation failed; keeping the photo fallback.", flush=True)
 
     if video is not None:
         optimized_video = optimize_video(video)
