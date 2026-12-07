@@ -215,7 +215,7 @@ def save_json_list(path, values, limit):
 
 def normalize_story_title(value):
     value = unicodedata.normalize("NFKD", clean_text(value).lower())
-    value = re.sub(r"https?://\\S+", " ", value)
+    value = re.sub(r"https?://\S+", " ", value)
     value = re.sub(r"[^a-z0-9]+", " ", value)
     stop_words = {"the", "a", "an", "and", "or", "to", "of", "in", "on", "for", "with", "by", "as", "is", "are", "at", "from", "after", "over", "new", "says", "said"}
     return " ".join(word for word in value.split() if word not in stop_words)
