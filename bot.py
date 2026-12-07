@@ -9,6 +9,7 @@ import difflib
 import unicodedata
 from datetime import datetime, timezone
 from io import BytesIO
+from urllib.parse import urlparse
 
 import requests
 import feedparser
@@ -32,7 +33,7 @@ CHANNEL_USERNAME = "@FuckingAINews"
 GEMINI_MODEL = "gemini-3.8-flash"
 IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
-MAX_POSTS = 1
+MAX_POSTS = 3
 POSTED_FILE = "posted.json"
 COMEDY_HISTORY_FILE = "comedy_history.json"
 SOURCE_HISTORY_FILE = "source_history.json"
@@ -59,8 +60,10 @@ session.headers.update({
 # RSS SOURCES
 # =========================================================
 
-# Independent reporting plus specialist research/security coverage.
+# Broad independent reporting, specialist AI outlets, primary labs,
+# research institutions, developer ecosystem and AI security coverage.
 FEEDS = [
+    # Independent reporting
     "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "https://techcrunch.com/category/artificial-intelligence/feed/",
     "https://feeds.bbci.co.uk/news/technology/rss.xml",
@@ -68,10 +71,30 @@ FEEDS = [
     "https://feeds.arstechnica.com/arstechnica/technology-lab",
     "https://www.wired.com/feed/tag/ai/latest/rss",
     "https://www.bleepingcomputer.com/feed/",
-    "https://news.mit.edu/rss/topic/artificial-intelligence2",
-    "https://www.nature.com/subjects/machine-learning.rss",
+    "https://the-decoder.com/feed/",
+    "https://marktechpost.com/feed/",
+    "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+    "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+
+    # Official AI labs and technology companies
     "https://openai.com/news/rss.xml",
     "https://blog.google/technology/ai/rss/",
+    "https://deepmind.google/blog/rss.xml",
+    "https://research.google/blog/rss/",
+    "https://huggingface.co/blog/feed.xml",
+    "https://blogs.nvidia.com/feed/",
+    "https://aws.amazon.com/blogs/machine-learning/feed/",
+    "https://machinelearning.apple.com/rss.xml",
+    "https://www.microsoft.com/en-us/research/feed/",
+
+    # Research and technical analysis
+    "https://news.mit.edu/rss/topic/artificial-intelligence2",
+    "https://www.nature.com/subjects/machine-learning.rss",
+    "https://rss.arxiv.org/rss/cs.AI",
+    "https://rss.arxiv.org/rss/cs.LG",
+    "https://rss.arxiv.org/rss/cs.CL",
+    "https://rss.arxiv.org/rss/cs.CR",
+    "https://simonwillison.net/atom/everything/",
 ]
 
 
