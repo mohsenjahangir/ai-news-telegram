@@ -5,6 +5,8 @@ import base64
 import re
 import subprocess
 import tempfile
+import difflib
+import unicodedata
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -34,8 +36,12 @@ MAX_POSTS = 1
 POSTED_FILE = "posted.json"
 COMEDY_HISTORY_FILE = "comedy_history.json"
 SOURCE_HISTORY_FILE = "source_history.json"
+ARTICLE_HISTORY_FILE = "article_history.json"
+VIDEO_HISTORY_FILE = "video_history.json"
 MAX_SOURCE_HISTORY = 12
 MAX_COMEDY_HISTORY = 15
+MAX_ARTICLE_HISTORY = 200
+MAX_VIDEO_HISTORY = 100
 
 GEMINI_API_URL = (
     "https://generativelanguage.googleapis.com/v1beta/"
@@ -193,9 +199,54 @@ def save_source_history(history):
         json.dump(history[-MAX_SOURCE_HISTORY:], file, ensure_ascii=False, indent=2)
 
 
-def choose_article(articles, posted, attempted, source_history):
-    """Balance high editorial scores with publisher variety."""
-    candidates = [item for item in articles if item["link"] not in posted and item["link"] not in attempted]
+def load_json_list(path):
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_json_list(path, values, limit):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(values[-limit:], file, ensure_ascii=False, indent=2)
+
+
+def normalize_story_title(value):
+    value = unicodedata.normalize("NFKD", clean_text(value).lower())
+    value = re.sub(r"https?://\\S+", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    stop_words = {"the", "a", "an", "and", "or", "to", "of", "in", "on", "for", "with", "by", "as", "is", "are", "at", "from", "after", "over", "new", "says", "said"}
+    return " ".join(word for word in value.split() if word not in stop_words)
+
+
+def is_repeated_story(article, article_history):
+    current = normalize_story_title(article.get("title", ""))
+    if not current:
+        return False
+    current_tokens = set(current.split())
+    for previous in article_history[-MAX_ARTICLE_HISTORY:]:
+        previous_title = normalize_story_title(previous.get("title", "") if isinstance(previous, dict) else str(previous))
+        if not previous_title:
+            continue
+        previous_tokens = set(previous_title.split())
+        overlap = len(current_tokens & previous_tokens) / max(1, len(current_tokens | previous_tokens))
+        sequence = difflib.SequenceMatcher(None, current, previous_title).ratio()
+        if sequence >= 0.82 or overlap >= 0.72:
+            print(f"Skipping likely duplicate story: {article.get('title')} ~= {previous_title}", flush=True)
+            return True
+    return False
+
+
+def choose_article(articles, posted, attempted, source_history, article_history):
+    """Avoid URL duplicates and near-identical stories across publishers."""
+    candidates = [
+        item for item in articles
+        if item["link"] not in posted
+        and item["link"] not in attempted
+        and not is_repeated_story(item, article_history)
+    ]
     if not candidates:
         return None
 
@@ -956,14 +1007,21 @@ def commons_search_media(article, media_kind):
     return selected
 
 
-def get_article_video(article):
-    """Use a subject-matched Wikimedia Commons video with Public Domain/CC0 rights."""
+def get_article_video(article, video_history=None):
+    """Use a relevant, unused Public Domain/CC0 Commons video."""
+    video_history = video_history or []
     media = commons_search_media(article, "video")
     if not media:
+        return None, None
+    asset_key = media.get("file_title") or media.get("url")
+    if any((item.get("asset") if isinstance(item, dict) else item) == asset_key for item in video_history):
+        print(f"Skipping previously used video asset: {asset_key}", flush=True)
         return None, None
     video = download_article_video(media["url"])
     if video is None:
         return None, None
+    article["_selected_video_asset"] = asset_key
+    print(f"Selected a fresh video asset: {asset_key}", flush=True)
     return video, None
 
 
@@ -1074,7 +1132,7 @@ def build_hashtags(title, description="", summary=""):
     return " ".join(result[:3])
 
 
-def publish(article, force_video=False, recent_posts=None):
+def publish(article, force_video=False, recent_posts=None, video_history=None):
     title = clean_text(article["title"])
     link = article["link"]
 
@@ -1088,7 +1146,7 @@ def publish(article, force_video=False, recent_posts=None):
         return False
 
     print("Media priority: relevant PD/CC0 video > relevant 1280x720+ PD/CC0 photo > generated image.", flush=True)
-    video, media_attribution = get_article_video(article)
+    video, media_attribution = get_article_video(article, video_history)
 
     image = None
     if video is None:
@@ -1098,13 +1156,9 @@ def publish(article, force_video=False, recent_posts=None):
             print("No reusable photo or generated image is available; skipping this post.", flush=True)
             return False
 
-        # Do not let the lack of openly licensed source footage turn every
-        # post into a still image. Create an original short motion clip from
-        # the story image; this avoids copying unlicensed publisher videos.
-        print("Creating a short motion video from the story image.", flush=True)
-        video = make_video_from_image(image)
-        if video is None:
-            print("Motion-video creation failed; keeping the photo fallback.", flush=True)
+        # A still image with a generic zoom effect is not a real news video.
+        # Keep it as a photo rather than publishing repetitive filler clips.
+        print("No fresh rights-cleared video found; publishing this story as a photo.", flush=True)
 
     if video is not None:
         optimized_video = optimize_video(video)
@@ -1193,6 +1247,8 @@ def main():
     posted = load_posted()
     comedy_history = load_comedy_history()
     source_history = load_source_history()
+    article_history = load_json_list(ARTICLE_HISTORY_FILE)
+    video_history = load_json_list(VIDEO_HISTORY_FILE)
     articles = fetch_news()
 
     published_count = 0
@@ -1203,7 +1259,7 @@ def main():
         print("Today's daily-video slot is active.", flush=True)
 
     while published_count < MAX_POSTS:
-        article = choose_article(articles, posted, attempted, source_history)
+        article = choose_article(articles, posted, attempted, source_history, article_history)
         if article is None:
             break
 
@@ -1212,7 +1268,10 @@ def main():
             flush=True,
         )
 
-        success = publish(article, force_video=force_daily_video, recent_posts=comedy_history)
+        success = publish(
+            article, force_video=force_daily_video,
+            recent_posts=comedy_history, video_history=video_history,
+        )
         # Failed stories are skipped only for this run, not permanently.
         attempted.add(article["link"])
 
@@ -1221,6 +1280,21 @@ def main():
             save_posted(posted)
             source_history.append(article.get("source", "unknown"))
             save_source_history(source_history)
+            article_history.append({
+                "title": clean_text(article.get("title", "")),
+                "link": article.get("link", ""),
+                "source": article.get("source", "unknown"),
+                "published": datetime.now(timezone.utc).isoformat(),
+            })
+            save_json_list(ARTICLE_HISTORY_FILE, article_history, MAX_ARTICLE_HISTORY)
+            selected_video = article.get("_selected_video_asset")
+            if selected_video:
+                video_history.append({
+                    "asset": selected_video,
+                    "article": clean_text(article.get("title", "")),
+                    "used": datetime.now(timezone.utc).isoformat(),
+                })
+                save_json_list(VIDEO_HISTORY_FILE, video_history, MAX_VIDEO_HISTORY)
             published_count += 1
             print(f"Successfully published: {article['title']}", flush=True)
 
