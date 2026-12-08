@@ -1,7 +1,4 @@
 [
-  "theguardian.com",
-  "rss.arxiv.org",
-  "wired.com",
   "blogs.nvidia.com",
   "spectrum.ieee.org",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "theguardian.com",
   "techcrunch.com",
   "feeds.bbci.co.uk",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "feeds.arstechnica.com",
+  "technologyreview.com",
+  "theguardian.com"
 ]
