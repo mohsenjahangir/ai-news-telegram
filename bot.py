@@ -1030,22 +1030,59 @@ def commons_search_media(article, media_kind):
     return selected
 
 
+def video_asset_key(video_url):
+    """Stable identity for a video URL; ignore expiring tracking/signature query strings."""
+    parsed = urlparse(video_url)
+    return f"{parsed.netloc.lower()}{parsed.path.rstrip('/').lower()}"
+
+
 def get_article_video(article, video_history=None):
-    """Use a relevant, unused Public Domain/CC0 Commons video."""
+    """
+    Use only video files explicitly embedded in this exact publisher article.
+    Never keyword-search a stock/media library for loosely related footage.
+    """
     video_history = video_history or []
-    media = commons_search_media(article, "video")
-    if not media:
+    candidates = list(article.get("video_candidates") or [])
+    # Article-page metadata/video tags are direct publisher-page references,
+    # unlike broad external media searches.
+    candidates.extend(article_page_videos(article.get("link", "")))
+
+    unique_candidates = []
+    seen_keys = set()
+    for candidate in candidates:
+        candidate = urljoin(article.get("link", ""), html.unescape(candidate))
+        key = video_asset_key(candidate)
+        if not key or key in seen_keys:
+            continue
+        seen_keys.add(key)
+        unique_candidates.append((candidate, key))
+
+    used_assets = set()
+    for item in video_history:
+        asset = item.get("asset") if isinstance(item, dict) else item
+        if asset:
+            # Support both new normalized keys and legacy exact URL/file-name entries.
+            used_assets.add(str(asset))
+            if str(asset).startswith(("http://", "https://")):
+                used_assets.add(video_asset_key(str(asset)))
+
+    if not unique_candidates:
+        print("No video explicitly attached to this publisher article; using a photo instead.", flush=True)
         return None, None
-    asset_key = media.get("file_title") or media.get("url")
-    if any((item.get("asset") if isinstance(item, dict) else item) == asset_key for item in video_history):
-        print(f"Skipping previously used video asset: {asset_key}", flush=True)
-        return None, None
-    video = download_article_video(media["url"])
-    if video is None:
-        return None, None
-    article["_selected_video_asset"] = asset_key
-    print(f"Selected a fresh video asset: {asset_key}", flush=True)
-    return video, None
+
+    for video_url, asset_key in unique_candidates:
+        if asset_key in used_assets or video_url in used_assets:
+            print(f"Skipping previously used publisher video: {asset_key}", flush=True)
+            continue
+        video = download_article_video(video_url)
+        if video is None:
+            continue
+        article["_selected_video_asset"] = asset_key
+        print(f"Selected publisher video embedded in this article: {asset_key}", flush=True)
+        return video, None
+
+    print("All publisher-attached videos were previously used or unavailable; using a photo.", flush=True)
+    return None, None
 
 
 def get_article_image(article):
