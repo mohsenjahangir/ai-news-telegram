@@ -1,7 +1,4 @@
 [
-  "the-decoder.com",
-  "rss.arxiv.org",
-  "techcrunch.com",
   "spectrum.ieee.org",
   "simonwillison.net",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "wired.com",
   "blogs.nvidia.com",
   "spectrum.ieee.org",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "theverge.com",
+  "the-decoder.com",
+  "theguardian.com"
 ]
