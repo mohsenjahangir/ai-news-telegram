@@ -1,7 +1,4 @@
 [
-  "blogs.nvidia.com",
-  "spectrum.ieee.org",
-  "rss.arxiv.org",
   "theverge.com",
   "the-decoder.com",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "rss.arxiv.org",
   "feeds.arstechnica.com",
   "technologyreview.com",
-  "theguardian.com"
+  "theguardian.com",
+  "the-decoder.com",
+  "techcrunch.com",
+  "rss.arxiv.org"
 ]
