@@ -1,7 +1,4 @@
 [
-  "theverge.com",
-  "the-decoder.com",
-  "theguardian.com",
   "techcrunch.com",
   "feeds.bbci.co.uk",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "theguardian.com",
   "the-decoder.com",
   "techcrunch.com",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "rss.arxiv.org",
+  "spectrum.ieee.org",
+  "theguardian.com"
 ]
