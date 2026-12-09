@@ -1,7 +1,4 @@
 [
-  "techcrunch.com",
-  "feeds.bbci.co.uk",
-  "rss.arxiv.org",
   "feeds.arstechnica.com",
   "technologyreview.com",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "rss.arxiv.org",
   "rss.arxiv.org",
   "spectrum.ieee.org",
-  "theguardian.com"
+  "theguardian.com",
+  "feeds.bbci.co.uk",
+  "techcrunch.com",
+  "rss.arxiv.org"
 ]
