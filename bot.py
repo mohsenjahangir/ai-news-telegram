@@ -631,7 +631,7 @@ def article_page_videos(article_url):
         # Parse JSON-LD VideoObject metadata; publishers commonly hide the
         # actual MP4/player URL there instead of in a visible <video> element.
         for raw in re.findall(
-            r"<script\\b[^>]*type=[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
+            r"<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>",
             page, flags=re.IGNORECASE | re.DOTALL,
         ):
             try:
