@@ -1,7 +1,4 @@
 [
-  "rss.arxiv.org",
-  "theverge.com",
-  "theguardian.com",
   "wired.com",
   "nature.com",
   "techcrunch.com",
@@ -10,5 +7,8 @@
   "theguardian.com",
   "techcrunch.com",
   "wired.com",
-  "simonwillison.net"
+  "simonwillison.net",
+  "rss.arxiv.org",
+  "spectrum.ieee.org",
+  "theguardian.com"
 ]
