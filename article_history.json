@@ -268,5 +268,23 @@
     "link": "https://www.theguardian.com/us-news/2026/dec/09/elizabeth-warren-ai-executives-jail-time",
     "source": "theguardian.com",
     "published": "2026-12-09T23:26:43.226938+00:00"
+  },
+  {
+    "title": "Nvidia just issued a slew of new warnings about problems with its business",
+    "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+    "source": "techcrunch.com",
+    "published": "2026-12-10T02:11:07.570977+00:00"
+  },
+  {
+    "title": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
+    "link": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
+    "source": "wired.com",
+    "published": "2026-12-10T02:11:41.572521+00:00"
+  },
+  {
+    "title": "datasette-llama-server 0.1a0",
+    "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
+    "source": "simonwillison.net",
+    "published": "2026-12-10T02:12:47.578404+00:00"
   }
 ]

@@ -1,7 +1,4 @@
 [
-  "the-decoder.com",
-  "news.mit.edu",
-  "rss.arxiv.org",
   "rss.arxiv.org",
   "theverge.com",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "techcrunch.com",
   "rss.arxiv.org",
   "feeds.bbci.co.uk",
-  "theguardian.com"
+  "theguardian.com",
+  "techcrunch.com",
+  "wired.com",
+  "simonwillison.net"
 ]
