@@ -612,27 +612,97 @@ def rss_video_candidates(entry):
 
 
 def article_page_videos(article_url):
-    """Find publisher-embedded videos; never invent or search for unrelated clips."""
+    """Extract direct video URLs and embedded player URLs from the article itself."""
     try:
-        response = session.get(article_url, timeout=(8, 15), allow_redirects=True)
+        response = session.get(article_url, timeout=(8, 20), allow_redirects=True)
         response.raise_for_status()
-        page = response.text[:1_500_000]
+        page = response.text[:2_500_000]
         patterns = [
-            r"""<meta\b[^>]*(?:property|name)=["'](?:og:video|og:video:url|twitter:player:stream)["'][^>]*content=["']([^"']+)""",
+            r"""<meta\b[^>]*(?:property|name)=["'](?:og:video|og:video:url|og:video:secure_url|twitter:player:stream)["'][^>]*content=["']([^"']+)""",
             r"""<video\b[^>]*>.*?<source\b[^>]*src=["']([^"']+)""",
             r"""<source\b[^>]*src=["']([^"']+)["'][^>]*type=["']video/""",
+            r"""<iframe\b[^>]*src=["']([^"']+)""",
+            r"""["'](?:contentUrl|embedUrl|videoUrl|video_url)["']\s*:\s*["']([^"']+)""",
         ]
         candidates = []
         for pattern in patterns:
             candidates.extend(re.findall(pattern, page, flags=re.IGNORECASE | re.DOTALL))
-        return list(dict.fromkeys(urljoin(response.url, html.unescape(url)) for url in candidates))
+
+        # Parse JSON-LD VideoObject metadata; publishers commonly hide the
+        # actual MP4/player URL there instead of in a visible <video> element.
+        for raw in re.findall(
+            r'<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>',
+            page, flags=re.IGNORECASE | re.DOTALL,
+        ):
+            try:
+                payload = json.loads(html.unescape(raw))
+            except (ValueError, TypeError):
+                continue
+            stack = payload if isinstance(payload, list) else [payload]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    node_type = node.get("@type", [])
+                    if isinstance(node_type, str):
+                        node_type = [node_type]
+                    if "VideoObject" in node_type:
+                        for key in ("contentUrl", "embedUrl", "url"):
+                            value = node.get(key)
+                            if isinstance(value, str):
+                                candidates.append(value)
+                    stack.extend(value for value in node.values() if isinstance(value, (dict, list)))
+                elif isinstance(node, list):
+                    stack.extend(node)
+
+        resolved = []
+        for value in candidates:
+            value = html.unescape(value).replace("\\/", "/")
+            absolute = urljoin(response.url, value)
+            if urlparse(absolute).scheme in ("http", "https"):
+                resolved.append(absolute)
+        return list(dict.fromkeys(resolved))
     except requests.RequestException as error:
         print(f"Could not inspect article page for video: {error}", flush=True)
         return []
 
 
+def download_embedded_player_video(video_url):
+    """Download a video from a player embedded by the selected publisher article."""
+    host = (urlparse(video_url).hostname or "").lower()
+    supported_hosts = ("youtube.com", "youtu.be", "vimeo.com", "dailymotion.com", "tiktok.com")
+    if not any(host == item or host.endswith("." + item) for item in supported_hosts):
+        return None
+    try:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = os.path.join(temp_dir, "publisher-video.%(ext)s")
+            command = [
+                "yt-dlp", "--no-warnings", "--no-playlist",
+                "--match-filter", "duration > 0 & duration <= 600",
+                "--max-filesize", "50M",
+                "-f", "bv*[height<=720]+ba/b[height<=720]/b",
+                "--merge-output-format", "mp4",
+                "-o", output_path, video_url,
+            ]
+            subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90, check=True)
+            files = [os.path.join(temp_dir, name) for name in os.listdir(temp_dir) if os.path.isfile(os.path.join(temp_dir, name))]
+            if not files:
+                return None
+            with open(files[0], "rb") as source:
+                data = source.read()
+            if len(data) < 100_000 or len(data) > 50 * 1024 * 1024:
+                return None
+            print(f"Downloaded publisher-embedded player video ({len(data) / (1024 * 1024):.1f} MB).", flush=True)
+            return BytesIO(data)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"Embedded player video download failed: {error}", flush=True)
+        return None
+
+
 def download_article_video(video_url):
     """Download a real publisher video within a conservative upload-size limit."""
+    embedded = download_embedded_player_video(video_url)
+    if embedded is not None:
+        return embedded
     try:
         response = session.get(video_url, timeout=(10, 40), stream=True, allow_redirects=True)
         response.raise_for_status()
@@ -1067,7 +1137,7 @@ def get_article_video(article, video_history=None):
                 used_assets.add(video_asset_key(str(asset)))
 
     if not unique_candidates:
-        print("No video explicitly attached to this publisher article; using a photo instead.", flush=True)
+        print("No video URL or embedded player was exposed by this publisher article; using a photo instead.", flush=True)
         return None, None
 
     for video_url, asset_key in unique_candidates:
