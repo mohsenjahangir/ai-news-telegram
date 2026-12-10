@@ -340,5 +340,23 @@
     "link": "https://openai.com/index/honoring-human-rights-defenders",
     "source": "openai.com",
     "published": "2026-12-10T14:28:56.736521+00:00"
+  },
+  {
+    "title": "Google engineer resigns over ‘reckless pace of AI development’",
+    "link": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+    "source": "techcrunch.com",
+    "published": "2026-12-10T21:51:33.083926+00:00"
+  },
+  {
+    "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+    "link": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-10T21:52:09.951551+00:00"
+  },
+  {
+    "title": "Language Equality has a Price: A Systematic Investigation of Multi-turn LLM Performance for EU-24+",
+    "link": "https://arxiv.org/abs/2608.01395",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-10T21:52:47.814130+00:00"
   }
 ]

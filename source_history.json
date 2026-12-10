@@ -1,7 +1,4 @@
 [
-  "techcrunch.com",
-  "wired.com",
-  "simonwillison.net",
   "rss.arxiv.org",
   "spectrum.ieee.org",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "marktechpost.com",
   "rss.arxiv.org",
   "wired.com",
-  "openai.com"
+  "openai.com",
+  "techcrunch.com",
+  "bleepingcomputer.com",
+  "rss.arxiv.org"
 ]
