@@ -1,7 +1,4 @@
 [
-  "rss.arxiv.org",
-  "feeds.bbci.co.uk",
-  "theguardian.com",
   "techcrunch.com",
   "wired.com",
   "simonwillison.net",
@@ -10,5 +7,8 @@
   "theguardian.com",
   "rss.arxiv.org",
   "techcrunch.com",
-  "marktechpost.com"
+  "marktechpost.com",
+  "rss.arxiv.org",
+  "wired.com",
+  "openai.com"
 ]
