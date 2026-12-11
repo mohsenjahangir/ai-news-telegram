@@ -9,11 +9,11 @@ An automated editorial pipeline that turns AI-industry RSS coverage into concise
 
 ## What it does
 
-1. Collects stories from technology and research RSS feeds.
+1. Collects stories from major reporting outlets (including Reuters via Google News, AP via its verified Flipboard feed, CNBC, CNN, BBC, The Guardian, Wired, Ars Technica, TechCrunch and The Verge), specialist AI publications, official labs and research feeds.
 2. Scores and ranks stories by relevance and recency.
 3. Skips links already recorded in `posted.json`.
 4. Generates a short editorial summary with Gemini, with Cloudflare Workers AI as a fallback.
-5. Looks for relevant rights-cleared media and uses generated artwork only as a fallback.
+5. Searches the selected article for its own video, then checks rights-cleared Wikimedia Commons video; if no relevant video is available, it uses a tightly matched rights-cleared photo or generated artwork.
 6. Builds story-specific hashtags and a Telegram caption.
 7. Publishes one story per workflow run and persists publication and writing-history data.
 
@@ -61,6 +61,7 @@ FFmpeg is required for the video optimization path. Cloudflare credentials are o
 
 ## Editorial and media safeguards
 
+- Editorial ranking prioritizes consequential, high-impact AI stories (security incidents, deepfakes, fraud, lawsuits, regulatory action, safety failures and major breakthroughs) without presenting allegations as proven facts.
 - The summary prompt treats the selected headline and publisher description as its evidence boundary.
 - The bot skips a story if neither AI provider produces a usable summary.
 - Media selection prefers relevant public-domain / CC0 sources; generated artwork is a fallback.
@@ -84,7 +85,7 @@ FFmpeg is required for the video optimization path. Cloudflare credentials are o
 
 ## Operational notes
 
-- The workflow publishes a maximum of one story per run.
+- The workflow can publish multiple stories per run, subject to the configured cap in `bot.py`.
 - A successful workflow means the script completed; always inspect the logs for the number of stories actually published.
 - RSS feeds and third-party AI/media APIs can fail independently. The bot is designed to skip a story rather than fabricate details.
 - This is a portfolio automation project, not a commercial newswire or a guarantee of uninterrupted delivery.
