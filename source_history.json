@@ -1,7 +1,4 @@
 [
-  "bleepingcomputer.com",
-  "feeds.bbci.co.uk",
-  "rss.arxiv.org",
   "rss.arxiv.org",
   "techcrunch.com",
   "theverge.com",
@@ -10,5 +7,8 @@
   "news.google.com",
   "rss.arxiv.org",
   "spectrum.ieee.org",
-  "theguardian.com"
+  "theguardian.com",
+  "feeds.bbci.co.uk",
+  "cnbc.com",
+  "flipboard.com"
 ]
