@@ -1,7 +1,4 @@
 [
-  "cnbc.com",
-  "flipboard.com",
-  "news.google.com",
   "rss.arxiv.org",
   "spectrum.ieee.org",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "flipboard.com",
   "rss.arxiv.org",
   "news.google.com",
-  "theguardian.com"
+  "theguardian.com",
+  "feeds.bbci.co.uk",
+  "cnbc.com",
+  "bleepingcomputer.com"
 ]
