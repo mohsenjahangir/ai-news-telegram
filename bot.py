@@ -75,6 +75,10 @@ FEEDS = [
     "https://marktechpost.com/feed/",
     "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
     "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+    "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+    "https://flipboard.com/@associatedpress/technology-uvt65hdqz.rss",
+    "https://news.google.com/rss/search?q=when:7d+site:reuters.com/technology+(AI+OR+artificial+intelligence)&ceid=US:en&hl=en-US&gl=US",
+    "https://rss.cnn.com/rss/edition_technology.rss",
 
     # Official AI labs and technology companies
     "https://openai.com/news/rss.xml",
@@ -683,7 +687,10 @@ def download_embedded_player_video(video_url):
                 "--merge-output-format", "mp4",
                 "-o", output_path, video_url,
             ]
-            subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90, check=True)
+            subprocess.run(
+                command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=90, check=True,
+            )
             files = [os.path.join(temp_dir, name) for name in os.listdir(temp_dir) if os.path.isfile(os.path.join(temp_dir, name))]
             if not files:
                 return None
@@ -694,7 +701,14 @@ def download_embedded_player_video(video_url):
             print(f"Downloaded publisher-embedded player video ({len(data) / (1024 * 1024):.1f} MB).", flush=True)
             return BytesIO(data)
     except (OSError, subprocess.SubprocessError) as error:
-        print(f"Embedded player video download failed: {error}", flush=True)
+        detail = getattr(error, "stderr", b"") or b""
+        if isinstance(detail, bytes):
+            detail = detail.decode("utf-8", errors="replace")
+        print(
+            f"Embedded player video download failed: {error}; "
+            f"yt-dlp detail: {clean_text(detail)[-1200:]}",
+            flush=True,
+        )
         return None
 
 
@@ -1075,6 +1089,9 @@ def commons_search_media(article, media_kind):
             continue
 
         # Prefer exact subject matches and larger, landscape media.
+        # Reject loose keyword collisions that produce unrelated media.
+        if overlap < 2:
+            continue
         score = overlap * 100 + min(width * height // 1_000_000, 50)
         candidates.append((score, {
             "url": media_url,
@@ -1151,7 +1168,23 @@ def get_article_video(article, video_history=None):
         print(f"Selected publisher video embedded in this article: {asset_key}", flush=True)
         return video, None
 
-    print("All publisher-attached videos were previously used or unavailable; using a photo.", flush=True)
+    print("No downloadable publisher video; searching rights-cleared Wikimedia Commons video.", flush=True)
+    commons_video = commons_search_media(article, "video")
+    if commons_video:
+        video = download_article_video(commons_video["url"])
+        if video is not None:
+            asset_key = video_asset_key(commons_video["url"])
+            if asset_key not in used_assets:
+                article["_selected_video_asset"] = asset_key
+                print(
+                    f"Selected rights-cleared Commons video: {commons_video['file_title']} "
+                    f"({commons_video['license']}).",
+                    flush=True,
+                )
+                return video, None
+            print(f"Skipping previously used Commons video: {asset_key}", flush=True)
+
+    print("No fresh, downloadable, rights-cleared video found; using a photo.", flush=True)
     return None, None
 
 
@@ -1349,6 +1382,11 @@ def publish(article, force_video=False, recent_posts=None, video_history=None):
                 timeout=(10, 45),
             )
 
+        if not response.ok:
+            print(
+                f"Telegram API HTTP {response.status}: {clean_text(response.text)[:1500]}",
+                flush=True,
+            )
         response.raise_for_status()
         result = response.json()
         if not result.get("ok"):
