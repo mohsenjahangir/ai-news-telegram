@@ -1,7 +1,4 @@
 [
-  "techcrunch.com",
-  "bleepingcomputer.com",
-  "rss.arxiv.org",
   "rss.arxiv.org",
   "aws.amazon.com",
   "the-decoder.com",
@@ -10,5 +7,8 @@
   "rss.arxiv.org",
   "rss.arxiv.org",
   "techcrunch.com",
-  "theverge.com"
+  "theverge.com",
+  "cnbc.com",
+  "flipboard.com",
+  "news.google.com"
 ]
