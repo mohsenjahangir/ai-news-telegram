@@ -358,5 +358,23 @@
     "link": "https://arxiv.org/abs/2608.01395",
     "source": "rss.arxiv.org",
     "published": "2026-12-10T21:52:47.814130+00:00"
+  },
+  {
+    "title": "Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information and Interventions",
+    "link": "https://arxiv.org/abs/2612.15342",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-11T02:24:51.005316+00:00"
+  },
+  {
+    "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+    "link": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+    "source": "aws.amazon.com",
+    "published": "2026-12-11T02:25:24.374804+00:00"
+  },
+  {
+    "title": "Anthropic officially launches Claude Duet in more than 150 countries without a waitlist",
+    "link": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/",
+    "source": "the-decoder.com",
+    "published": "2026-12-11T02:27:09.681100+00:00"
   }
 ]
