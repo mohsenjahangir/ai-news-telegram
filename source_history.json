@@ -1,7 +1,4 @@
 [
-  "feeds.bbci.co.uk",
-  "cnbc.com",
-  "bleepingcomputer.com",
   "rss.arxiv.org",
   "simonwillison.net",
   "flipboard.com",
@@ -10,5 +7,8 @@
   "cnbc.com",
   "wired.com",
   "theguardian.com",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "bleepingcomputer.com",
+  "rss.arxiv.org",
+  "cnbc.com"
 ]
