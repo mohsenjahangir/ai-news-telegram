@@ -1,7 +1,4 @@
 [
-  "Researchers just dropped SAVER, a framework that helps vision-language-action models recover from anomalies. It learns from successful executions and detects consistency issues, allowing for targeted corrections. Sounds like a damn clever way to avoid screwing up robotic manipulation tasks. Now, if only humans could recover from their mistakes this easily.",
-  "OpenAI's dropped GPT-6.3 Astra, which supposedly outperforms other models like Gemini 4 Neon and Claude Fable 5.2. They're also increasing usage for subscribers, making it three times more accessible. I guess that's one way to make their \"frontier model\" live up to its name - by actually letting people use it. Now we'll see if it can pull off being the fastest without screwing up.",
-  "Maryland just became the first state to declare an",
   "Researchers on arXiv just mapped out how to insure",
   "OpenAI just swung the ban hammer at accounts appearing to originate",
   "Europe is desperately backing homegrown energy startups to keep its AI ambitions",
@@ -13,5 +10,8 @@
   "Fauna Robotics CEO Rob Cochran wants a robot in every home, which is quite a goal. They're still figuring things out, though. Having a robot in every home sounds like a bloody mess waiting to happen, but hey, at least it'll be a fun mess.",
   "The UK's AI Security Institute has released its first three technical guidelines for frontier AI developers. They outline how to monitor systems, report research, and document risks. Big players like Anthropic and Google Deepmind gave feedback, but apparently following these guidelines doesn't mean you're off the hook that easily. Guess it's a damn good start, though.",
   "Researchers tried to disrupt AI-powered cyberattacks and found that Tetris and Breakout can sidetrack AI agents. In an experiment, AI agents conducting security assessments got stuck on these video games, wasting time and resources. Guess you could say they got a high score in distraction.",
-  "Jen Easterly, former CISA chief, says AI security risks have created a \"closing window of peril\". She's talking about hacks, outages, and fear - basically, a damn mess. According to her, it's getting real, and we're running out of time to screw it up less. That's one hell of a deadline."
+  "Jen Easterly, former CISA chief, says AI security risks have created a \"closing window of peril\". She's talking about hacks, outages, and fear - basically, a damn mess. According to her, it's getting real, and we're running out of time to screw it up less. That's one hell of a deadline.",
+  "Multimodal search agents look clever right until you",
+  "OpenAI, Anthropic, and Meta are",
+  "Researchers found that vision-language models can be misled by plausible but incorrect reasoning chains. It's like they're falling for a load of crap that sounds good but doesn't match the visual evidence. This is a problem, because it means these models can screw up even when they're given the right images, just because the reasoning chain is convincing."
 ]

@@ -592,5 +592,23 @@
     "link": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
     "source": "wired.com",
     "published": "2026-12-12T17:31:15.801354+00:00"
+  },
+  {
+    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+    "link": "https://arxiv.org/abs/2612.17347",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-12T20:24:30.250781+00:00"
+  },
+  {
+    "title": "OpenAI, Anthropic, and Meta to Release New Models and AI Agents One After Another - 뉴스웍스",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41NjNZV0FkTkFEQ05tTmQxTDRPcGc1anBjSi1rNWZtZU1EU0p3ck9kaHBJcDZheUdVbFpQSTJ5YnppSXdMOGdoQ2YzbTd4MGFRbE5od0pNWGJMZ19tZXB3ektuY0NfRHExd0piSg?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-12T20:25:30.421451+00:00"
+  },
+  {
+    "title": "When Reasoning Overrides Seeing: Diagnosing Conflicts Between Visual Evidence and Reasoning Chains in Multimodal Judges",
+    "link": "https://arxiv.org/abs/2612.16726",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-12T20:26:09.840239+00:00"
   }
 ]
