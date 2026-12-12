@@ -1,7 +1,4 @@
 [
-  "wired.com",
-  "theguardian.com",
-  "rss.arxiv.org",
   "bleepingcomputer.com",
   "rss.arxiv.org",
   "cnbc.com",
@@ -10,5 +7,8 @@
   "wired.com",
   "rss.arxiv.org",
   "news.google.com",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "theverge.com",
+  "theguardian.com",
+  "the-decoder.com"
 ]
