@@ -63,6 +63,13 @@ session.headers.update({
 # Broad independent reporting, specialist AI outlets, primary labs,
 # research institutions, developer ecosystem and AI security coverage.
 FEEDS = [
+    # Dedicated model-release and feature tracking across major AI labs
+    "https://news.google.com/rss/search?q=when:7d+(OpenAI+OR+ChatGPT)+ (new+model+OR+new+feature+OR+voice+OR+image+OR+video+OR+reasoning+OR+coding)&ceid=US:en&hl=en-US&gl=US",
+    "https://news.google.com/rss/search?q=when:7d+(Anthropic+OR+Claude)+ (new+model+OR+new+feature+OR+Claude+Code+OR+computer+use+OR+voice)&ceid=US:en&hl=en-US&gl=US",
+    "https://news.google.com/rss/search?q=when:7d+(Google+Gemini+OR+DeepMind)+ (new+model+OR+new+feature+OR+video+generation+OR+reasoning+OR+agents)&ceid=US:en&hl=en-US&gl=US",
+    "https://news.google.com/rss/search?q=when:7d+(Meta+AI+OR+Llama)+ (new+model+OR+new+feature+OR+release)&ceid=US:en&hl=en-US&gl=US",
+    "https://news.google.com/rss/search?q=when:7d+(xAI+OR+Grok+OR+Mistral+AI)+ (new+model+OR+new+feature+OR+release)&ceid=US:en&hl=en-US&gl=US",
+
     # Independent reporting
     "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "https://techcrunch.com/category/artificial-intelligence/feed/",
@@ -123,6 +130,25 @@ def score_article(article):
     combined = f"{title} {description}"
     score = 0
 
+    # The channel's primary beat: newly released model capabilities and product features.
+    # These outrank generic AI coverage and routine corporate announcements.
+    model_feature_signals = [
+        "new model", "new ai model", "model release", "model update",
+        "new feature", "feature update", "rolls out", "rolling out",
+        "reasoning", "thinking mode", "agent mode", "ai agent",
+        "computer use", "coding agent", "code generation", "claude code",
+        "voice mode", "real-time voice", "voice chat", "image generation",
+        "video generation", "text-to-video", "text-to-image",
+        "multimodal", "context window", "long context", "memory feature",
+        "web search", "deep research", "browser use", "screen sharing",
+        "function calling", "tool calling", "api update", "open weights",
+        "open-source model", "benchmark", "faster inference",
+    ]
+    model_feature_brands = [
+        "gpt-", "chatgpt", "claude", "gemini", "grok", "llama",
+        "mistral", "deepseek", "qwen", "command r", "phi-",
+    ]
+
     # Prioritize consequential incidents and developments over routine launches.
     shock_signals = [
         "data breach", "security breach", "hacked", "cyberattack",
@@ -148,6 +174,14 @@ def score_article(article):
         "opinion", "podcast", "interview", "weekly roundup", "newsletter",
         "how to", "hands-on", "review",
     ]
+
+    for keyword in model_feature_signals:
+        if keyword in title:
+            score += 11
+        elif keyword in description:
+            score += 4
+    if any(brand in combined for brand in model_feature_brands):
+        score += 4
 
     for keyword in shock_signals:
         if keyword in title:
@@ -421,12 +455,14 @@ SOURCE MATERIAL — THIS IS THE ONLY EVIDENCE YOU MAY USE:
 HEADLINE: {title}
 PUBLISHER DESCRIPTION: {description[:4000]}
 
-EDITORIAL PRIORITIES:
-1. Report the actual announcement or development accurately before making fun of it.
-2. Preserve names, numbers, dates, product names, availability status, and important qualifications exactly.
-3. Attribute claims to the company or researchers when the source presents them as claims. Do not turn marketing claims into established facts.
-4. If the description is vague, stay general. Never fill gaps with guesses, outside knowledge, invented quotes, motives, features, or consequences.
-5. Make the post understandable to a reader who has not seen the article.
+EDITORIAL PRIORITIES — IN THIS ORDER:
+1. PRIORITY: genuinely new AI model releases, upgrades, and concrete features from OpenAI, Anthropic, Google DeepMind, xAI, Meta, Microsoft, NVIDIA, Mistral, DeepSeek, Alibaba/Qwen and other serious labs. Focus on what the model can newly do: reasoning, coding, agents, computer use, voice, image/video generation, multimodality, context, speed, APIs and pricing/availability.
+2. Explain the practical feature change: what is new, who gets it, where it works, and whether it is a preview, beta, rollout or generally available — but only when the source says so.
+3. Use major controversies, failures, lawsuits, safety incidents and breakthroughs as the next priority when they are genuinely consequential. Do not let generic controversy crowd out important model-feature news.
+4. Preserve names, numbers, dates, product names, availability status, and important qualifications exactly.
+5. Attribute claims to the company or researchers when the source presents them as claims. Never turn marketing claims into established facts.
+6. If the description is vague, stay general. Never fill gaps with guesses, outside knowledge, invented quotes, motives, features, or consequences.
+7. Make the post understandable to a reader who has not seen the article.
 
 VOICE AND STRUCTURE:
 - Write 55–80 words in 3–5 short, natural sentences.
@@ -1153,10 +1189,8 @@ def get_article_video(article, video_history=None):
             if str(asset).startswith(("http://", "https://")):
                 used_assets.add(video_asset_key(str(asset)))
 
-    if not unique_candidates:
-        print("No video URL or embedded player was exposed by this publisher article; using a photo instead.", flush=True)
-        return None, None
-
+    # Try every publisher-embedded candidate first. Even when the page exposes
+    # no video URL at all, continue to the rights-cleared related-video fallback.
     for video_url, asset_key in unique_candidates:
         if asset_key in used_assets or video_url in used_assets:
             print(f"Skipping previously used publisher video: {asset_key}", flush=True)
@@ -1168,7 +1202,10 @@ def get_article_video(article, video_history=None):
         print(f"Selected publisher video embedded in this article: {asset_key}", flush=True)
         return video, None
 
-    print("No downloadable publisher video; searching rights-cleared Wikimedia Commons video.", flush=True)
+    if not unique_candidates:
+        print("No publisher video URL was exposed; searching for a related rights-cleared video.", flush=True)
+    else:
+        print("No downloadable fresh publisher video; searching for a related rights-cleared video.", flush=True)
     commons_video = commons_search_media(article, "video")
     if commons_video:
         video = download_article_video(commons_video["url"])
