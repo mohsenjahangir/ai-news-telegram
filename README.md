@@ -9,11 +9,11 @@ An automated editorial pipeline that turns AI-industry RSS coverage into concise
 
 ## What it does
 
-1. Collects stories from major reporting outlets (including Reuters via Google News, AP via its verified Flipboard feed, CNBC, CNN, BBC, The Guardian, Wired, Ars Technica, TechCrunch and The Verge), specialist AI publications, official labs and research feeds.
-2. Scores and ranks stories by relevance and recency.
+1. Collects stories from major reporting outlets (including Reuters via Google News, AP, CNBC, CNN, BBC, The Guardian, Wired, Ars Technica, TechCrunch and The Verge), specialist AI publications, official labs and targeted model-release searches for OpenAI, Anthropic, Google DeepMind, Meta, xAI and Mistral.
+2. Scores and ranks stories by relevance and recency, with the primary editorial priority on new AI model releases, upgrades and concrete features (reasoning, coding, agents, computer use, voice, image/video generation, multimodality, context and APIs). Major controversies and safety incidents remain important secondary coverage.
 3. Skips links already recorded in `posted.json`.
 4. Generates a short editorial summary with Gemini, with Cloudflare Workers AI as a fallback.
-5. Searches the selected article for its own video, then checks rights-cleared Wikimedia Commons video; if no relevant video is available, it uses a tightly matched rights-cleared photo or generated artwork.
+5. Searches the selected article and RSS metadata for its own video first, then checks for a tightly title-matched, rights-cleared Wikimedia Commons video even when the publisher exposes no video URL. If no genuinely relevant clip is available, it uses a rights-cleared photo or generated artwork rather than attaching unrelated footage.
 6. Builds story-specific hashtags and a Telegram caption.
 7. Publishes one story per workflow run and persists publication and writing-history data.
 
@@ -61,10 +61,10 @@ FFmpeg is required for the video optimization path. Cloudflare credentials are o
 
 ## Editorial and media safeguards
 
-- Editorial ranking prioritizes consequential, high-impact AI stories (security incidents, deepfakes, fraud, lawsuits, regulatory action, safety failures and major breakthroughs) without presenting allegations as proven facts.
+- Editorial ranking prioritizes new AI model capabilities and product features first; major security incidents, deepfakes, fraud, lawsuits, regulatory action, safety failures and breakthroughs are the next tier. Allegations are never presented as proven facts.
 - The summary prompt treats the selected headline and publisher description as its evidence boundary.
 - The bot skips a story if neither AI provider produces a usable summary.
-- Media selection prefers relevant public-domain / CC0 sources; generated artwork is a fallback.
+- Media selection order: relevant publisher video, relevant rights-cleared video, relevant rights-cleared photo, then generated artwork. The bot must not force an unrelated clip just to make a post look like a video.
 - Hashtags are selected from story-specific entities and topics, not a fixed repeated list.
 - Previously posted URLs and recent comedy-writing history are persisted to reduce duplicate stories and repetitive jokes.
 - Video encoding uses fragmented MP4 output so FFmpeg can write to a non-seekable stdout pipe before Telegram upload.
