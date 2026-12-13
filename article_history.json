@@ -682,5 +682,23 @@
     "link": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
     "source": "spectrum.ieee.org",
     "published": "2026-12-13T11:28:06.635030+00:00"
+  },
+  {
+    "title": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models",
+    "link": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
+    "source": "marktechpost.com",
+    "published": "2026-12-13T14:26:18.236067+00:00"
+  },
+  {
+    "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
+    "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+    "source": "machinelearning.apple.com",
+    "published": "2026-12-13T14:27:44.035368+00:00"
+  },
+  {
+    "title": "GPT-6.3 Astra: OpenAI's new model adds 24-hour mode - DNE Africa",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9kbklqNlNOX0RsREFsSWhmN0wwLXpWWklqWEZZd214ZW9FZmozSXV3SWFYcnVCaE5YQnBxakZ0TTlyWnM4elJnTzR6eW5WT2dtZklkVHBVd1RMU0ZJRHA0Vjc3Vk9vX1ZDZjBsLTE3OA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-13T14:29:07.439331+00:00"
   }
 ]
