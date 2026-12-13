@@ -736,5 +736,23 @@
     "link": "https://huggingface.co/blog/ibm-research/scarfbench",
     "source": "huggingface.co",
     "published": "2026-12-13T20:29:05.814540+00:00"
+  },
+  {
+    "title": "Claude users’ biggest request is AI safety",
+    "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+    "source": "techcrunch.com",
+    "published": "2026-12-13T20:46:54.041449+00:00"
+  },
+  {
+    "title": "Mistral Large 4 (Le Chonk): Open Weights, License, Price and Benchmarks - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE96LTczOTQ4ZExvRC0zR2hUNlpFbXBiMVJGWlRrUl9mWnQ0ZW5CUjlhR1lhZmkzX0xYa2ZUeUZhcnp3cDNsY1ZlOWJGZnM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-13T20:48:07.591130+00:00"
+  },
+  {
+    "title": "Nvidia's Nanolize uses AI agents to rebuild bloated codebases from scratch",
+    "link": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/",
+    "source": "the-decoder.com",
+    "published": "2026-12-13T20:49:22.491238+00:00"
   }
 ]

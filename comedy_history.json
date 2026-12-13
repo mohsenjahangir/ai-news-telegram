@@ -1,7 +1,4 @@
 [
-  "The UK's Competition and Markets Authority has officially launched an",
-  "Researchers just dropped ASTRA-bench, a benchmark that tests AI's ability to manage personal data and tools. It's like a realistic obstacle course for AI models. Let's see if they can pull it off without screwing up. ASTRA-bench is putting state-of-the-art models through 2,413 scenarios - that's one hell of a homework assignment.",
-  "Google's rolling out its AI Ultra plan in eligible coding agents, letting you try Gemini 4 directly. This means you can mess around with Amp Code, fx from Vercel, and other tools. What a bloody mess if it doesn't work as promised, but hey, at least you can give it a shot.",
   "Stanford researchers think decades of human management research can guide AI agent teams. They tested an agent system that solved 78 percent of tough math problems, but it cost nearly three times as much as a team of four agents working alone. That's one hell of an expensive teamwork bonus.",
   "Code leaks from OpenAI and Anthropic are putting their new models' long-horizon reasoning in the spotlight. This means they're supposed to think ahead, not just mess around with instant gratification. Let's see if they can pull it off without screwing up - that's one hell of a test.",
   "AWS is trying to keep AI agents from screwing up with a new tool called Greenlight, which turns plain-English rules into mathematically verifiable policies. It's like having a mathematician buddy who helps you figure out the specs for your agent, but without the judgmental looks when you mess up. Now, agents might actually follow the rules, and that's one hell of a feat.",
@@ -13,5 +10,8 @@
   "Historian Mark Humphries handed OpenAI’s GPT-6.",
   "Microsoft issued a fresh warning about mounting AI",
   "AI's getting a boost from optical computing, which uses light to do math, and it's about damn time - those power-hungry data centers are a bloody mess. Optics can apparently do the same calculations as GPUs but with way less power, which is a big deal since AI inference is a huge energy suck. Now startups are popping up everywhere, trying to make optics work for AI, and let's hope they don't screw it up.",
-  "Meet ScarfBench, a new benchmark designed specifically to test"
+  "Meet ScarfBench, a new benchmark designed specifically to test",
+  "Anthropic polled nearly half a million Claude and",
+  ")\", discussion of open weights, license",
+  "Nvidia Research just dropped Nanolize on GitHub,"
 ]
