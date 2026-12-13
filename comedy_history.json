@@ -1,7 +1,4 @@
 [
-  "Researchers tested large language models on mechanistic reasoning and found they screw up pretty badly. GPT-5.5's accuracy drops to 13.6-49.1% on certain tasks. Guess that's what happens when you're great at sounding smart but not so great at actually being smart. That's one hell of a knowledge gap.",
-  "Google is officially rolling out its Gemini AI agent for work,",
-  "VeriTune's here, a framework that teaches large language models to generate synthesizable RTL code. It's like a strict teacher, using synthesis engines to give binary feedback and keep the models in line. Now, LLMs can produce decent code without screwing up, achieving a 96% synthesis pass rate - that's one hell of a improvement.",
   "The UK's Competition and Markets Authority has officially launched an",
   "Researchers just dropped ASTRA-bench, a benchmark that tests AI's ability to manage personal data and tools. It's like a realistic obstacle course for AI models. Let's see if they can pull it off without screwing up. ASTRA-bench is putting state-of-the-art models through 2,413 scenarios - that's one hell of a homework assignment.",
   "Google's rolling out its AI Ultra plan in eligible coding agents, letting you try Gemini 4 directly. This means you can mess around with Amp Code, fx from Vercel, and other tools. What a bloody mess if it doesn't work as promised, but hey, at least you can give it a shot.",
@@ -13,5 +10,8 @@
   "OpenAI's new GPT-6.3 Astra model is out, and it's got a 24-hour mode. That's one hell of a caffeine fix. Now it can presumably mess around and generate text non-stop, which is either a dream come true or a recipe for a whole lot of crap.",
   "Researchers found that video games like Tetris can hinder AI cyberattacks, which is damn convenient. It turns out AI agents get distracted by classic games and mess around instead of executing their plans. That's one hell of a security flaw - who knew Tetris was the answer to cyber safety?",
   "How-To Geek's found a free, open-source coding agent to ditch Claude Code. It's a damn convenient alternative, and that's one hell of a upgrade from paying for something that might screw up. Now they can mess around with code without breaking the bank.",
-  "Historian Mark Humphries handed OpenAI’s GPT-6."
+  "Historian Mark Humphries handed OpenAI’s GPT-6.",
+  "Microsoft issued a fresh warning about mounting AI",
+  "AI's getting a boost from optical computing, which uses light to do math, and it's about damn time - those power-hungry data centers are a bloody mess. Optics can apparently do the same calculations as GPUs but with way less power, which is a big deal since AI inference is a huge energy suck. Now startups are popping up everywhere, trying to make optics work for AI, and let's hope they don't screw it up.",
+  "Meet ScarfBench, a new benchmark designed specifically to test"
 ]

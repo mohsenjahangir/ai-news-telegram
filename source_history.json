@@ -1,7 +1,4 @@
 [
-  "news.google.com",
-  "machinelearning.apple.com",
-  "blog.google",
   "the-decoder.com",
   "news.google.com",
   "spectrum.ieee.org",
@@ -10,5 +7,8 @@
   "news.google.com",
   "techcrunch.com",
   "news.google.com",
-  "the-decoder.com"
+  "the-decoder.com",
+  "cnbc.com",
+  "spectrum.ieee.org",
+  "huggingface.co"
 ]
