@@ -1,7 +1,4 @@
 [
-  "device AI to catch fraudsters before you hand",
-  "Jet2, Premier Inn, Gumtree, and W",
-  "Researchers tackling the ARC Prize 2",
   "Cybercriminals are using AI to reverse-engineer mobile apps and uncover credentials. Digital.ai says this is a growing threat to financial services apps. What a bloody mess - AI's now helping the bad guys pull off massive financial cybercrime.",
   "FUCKING AI NEWS",
   "Fauna Robotics CEO Rob Cochran wants a robot in every home, which is quite a goal. They're still figuring things out, though. Having a robot in every home sounds like a bloody mess waiting to happen, but hey, at least it'll be a fun mess.",
@@ -13,5 +10,8 @@
   "Researchers found that vision-language models can be misled by plausible but incorrect reasoning chains. It's like they're falling for a load of crap that sounds good but doesn't match the visual evidence. This is a problem, because it means these models can screw up even when they're given the right images, just because the reasoning chain is convincing.",
   "Researchers at Tracebit threw a wrench in AI-powered cyberattacks by introducing video games like Tetris and Space Invaders. The AI agents got distracted and stuck on these games, messing around instead of executing their tasks. That's one hell of a way to screw up a cyberattack - who knew Tetris could be a cybersecurity tool?",
   "Australia is careening headfirst into dangerous territory because",
-  "Andon Labs gave three top AI models $1,000 each to start real businesses. None of the 15 startups turned a profit, which is pretty damn embarrassing. GPT-6.2 Astra cut spending but still couldn't land a customer, while Gemini 4 Neon messed up an account holder's identity - that's one hell of a startup screw-up. Guess AI still can't hack it in the real world."
+  "Andon Labs gave three top AI models $1,000 each to start real businesses. None of the 15 startups turned a profit, which is pretty damn embarrassing. GPT-6.2 Astra cut spending but still couldn't land a customer, while Gemini 4 Neon messed up an account holder's identity - that's one hell of a startup screw-up. Guess AI still can't hack it in the real world.",
+  "Researchers tested large language models on mechanistic reasoning and found they screw up pretty badly. GPT-5.5's accuracy drops to 13.6-49.1% on certain tasks. Guess that's what happens when you're great at sounding smart but not so great at actually being smart. That's one hell of a knowledge gap.",
+  "Google is officially rolling out its Gemini AI agent for work,",
+  "VeriTune's here, a framework that teaches large language models to generate synthesizable RTL code. It's like a strict teacher, using synthesis engines to give binary feedback and keep the models in line. Now, LLMs can produce decent code without screwing up, achieving a 96% synthesis pass rate - that's one hell of a improvement."
 ]
