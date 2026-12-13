@@ -1,7 +1,4 @@
 [
-  "marktechpost.com",
-  "machinelearning.apple.com",
-  "news.google.com",
   "techcrunch.com",
   "news.google.com",
   "the-decoder.com",
@@ -10,5 +7,8 @@
   "huggingface.co",
   "techcrunch.com",
   "news.google.com",
-  "the-decoder.com"
+  "the-decoder.com",
+  "simonwillison.net",
+  "spectrum.ieee.org",
+  "huggingface.co"
 ]

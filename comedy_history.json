@@ -1,7 +1,4 @@
 [
-  "Stanford researchers think decades of human management research can guide AI agent teams. They tested an agent system that solved 78 percent of tough math problems, but it cost nearly three times as much as a team of four agents working alone. That's one hell of an expensive teamwork bonus.",
-  "Code leaks from OpenAI and Anthropic are putting their new models' long-horizon reasoning in the spotlight. This means they're supposed to think ahead, not just mess around with instant gratification. Let's see if they can pull it off without screwing up - that's one hell of a test.",
-  "AWS is trying to keep AI agents from screwing up with a new tool called Greenlight, which turns plain-English rules into mathematically verifiable policies. It's like having a mathematician buddy who helps you figure out the specs for your agent, but without the judgmental looks when you mess up. Now, agents might actually follow the rules, and that's one hell of a feat.",
   "LLMs get trained in two phases, because who doesn't love a good two-step. First, they predict the next token over trillions of tokens, which is basically just messing around with text. Then, they add some actual skills with post-training, like preference optimization and RL, to hopefully turn them into reasoning models. That's one hell of a homework assignment.",
   "AI agents are supposed to operate over long horizons, but they lack a scalable way to remember past interactions. It's like they're trying to navigate a relationship without actually recalling what happened on the last date. Researchers think they need persistent awareness, not just external memory, or they'll screw up long-term plans. That's one hell of a memory lapse.",
   "OpenAI's new GPT-6.3 Astra model is out, and it's got a 24-hour mode. That's one hell of a caffeine fix. Now it can presumably mess around and generate text non-stop, which is either a dream come true or a recipe for a whole lot of crap.",
@@ -13,5 +10,8 @@
   "Meet ScarfBench, a new benchmark designed specifically to test",
   "Anthropic polled nearly half a million Claude and",
   ")\", discussion of open weights, license",
-  "Nvidia Research just dropped Nanolize on GitHub,"
+  "Nvidia Research just dropped Nanolize on GitHub,",
+  "Just 48 hours after release, OpenAI’s new",
+  "(Since there are no major model",
+  "A new benchmark called AssetOpsBench wants"
 ]

@@ -754,5 +754,23 @@
     "link": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/",
     "source": "the-decoder.com",
     "published": "2026-12-13T20:49:22.491238+00:00"
+  },
+  {
+    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+    "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+    "source": "simonwillison.net",
+    "published": "2026-12-13T23:25:13.084583+00:00"
+  },
+  {
+    "title": "Why a Computer Scientist Thinks Superintelligence Won’t Happen",
+    "link": "https://spectrum.ieee.org/ai-superintelligence-debate",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-13T23:27:43.134343+00:00"
+  },
+  {
+    "title": "AssetOpsBench: Bridging the Gap Between AI Agent Benchmarks and Industrial Reality",
+    "link": "https://huggingface.co/blog/ibm-research/assetopsbench-playground-on-hugging-face",
+    "source": "huggingface.co",
+    "published": "2026-12-13T23:29:00.973905+00:00"
   }
 ]
