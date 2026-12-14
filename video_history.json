@@ -78,5 +78,10 @@
     "asset": "static.simonwillison.net/static/2026/slop-video.mp4",
     "article": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
     "used": "2026-12-13T23:25:13.085393+00:00"
+  },
+  {
+    "asset": "pdl-iphone-cnbc-com.akamaized.net/7000434307/3105e3b0-f7ef-11f1-9457-0de20d4481d8/1797274198-50242396207-hd_l.mp4",
+    "article": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+    "used": "2026-12-14T23:25:15.074180+00:00"
   }
 ]
