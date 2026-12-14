@@ -1,7 +1,4 @@
 [
-  "Microsoft issued a fresh warning about mounting AI",
-  "AI's getting a boost from optical computing, which uses light to do math, and it's about damn time - those power-hungry data centers are a bloody mess. Optics can apparently do the same calculations as GPUs but with way less power, which is a big deal since AI inference is a huge energy suck. Now startups are popping up everywhere, trying to make optics work for AI, and let's hope they don't screw it up.",
-  "Meet ScarfBench, a new benchmark designed specifically to test",
   "Anthropic polled nearly half a million Claude and",
   ")\", discussion of open weights, license",
   "Nvidia Research just dropped Nanolize on GitHub,",
@@ -13,5 +10,8 @@
   "Instinct's AI agent is now on Google Messages with RCS support, so you can chat with it without downloading another app. That's damn convenient. Now you can mess around with it all day, which is either a dream come true or a recipe for a bloody mess. Guess it's up to the AI to not screw it up.",
   "Voice & Constraints:** *",
   "\"How-To Geek's...\", \"Historian",
-  "A new benchmark called ReFigBench"
+  "A new benchmark called ReFigBench",
+  "OpenAI just rolled out GPT-6.3 Astra to ChatGPT Edu, which is a bloody big deal. This new model supposedly brings some serious brainpower to the table. Now you can mess around with it and see if it can actually keep its train of thought for a whole day - that's one hell of a feat if it can pull it off without screwing up.",
+  "SpectraNet's here, a benchmark for material identification with a whopping 241,194 spectra. It's put some big models to the test, including Claude and GPT-5.2, and let's just say they didn't exactly pull it off - only 2.26% of responses got the material right. Guess that's what happens when you're trying to identify stuff based on fancy light readings, and it turns out to be a load of crap most of the time.",
+  "Fello AI's got a list of 9 Claude Code alternatives for 2026, which is damn handy. What's even better is you might already be paying for one of them. That's one hell of a surprise - who doesn't love getting something for free they already paid for?"
 ]
