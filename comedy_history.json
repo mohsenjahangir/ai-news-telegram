@@ -1,7 +1,4 @@
 [
-  "LLMs get trained in two phases, because who doesn't love a good two-step. First, they predict the next token over trillions of tokens, which is basically just messing around with text. Then, they add some actual skills with post-training, like preference optimization and RL, to hopefully turn them into reasoning models. That's one hell of a homework assignment.",
-  "AI agents are supposed to operate over long horizons, but they lack a scalable way to remember past interactions. It's like they're trying to navigate a relationship without actually recalling what happened on the last date. Researchers think they need persistent awareness, not just external memory, or they'll screw up long-term plans. That's one hell of a memory lapse.",
-  "OpenAI's new GPT-6.3 Astra model is out, and it's got a 24-hour mode. That's one hell of a caffeine fix. Now it can presumably mess around and generate text non-stop, which is either a dream come true or a recipe for a whole lot of crap.",
   "Researchers found that video games like Tetris can hinder AI cyberattacks, which is damn convenient. It turns out AI agents get distracted by classic games and mess around instead of executing their plans. That's one hell of a security flaw - who knew Tetris was the answer to cyber safety?",
   "How-To Geek's found a free, open-source coding agent to ditch Claude Code. It's a damn convenient alternative, and that's one hell of a upgrade from paying for something that might screw up. Now they can mess around with code without breaking the bank.",
   "Historian Mark Humphries handed OpenAI’s GPT-6.",
@@ -13,5 +10,8 @@
   "Nvidia Research just dropped Nanolize on GitHub,",
   "Just 48 hours after release, OpenAI’s new",
   "(Since there are no major model",
-  "A new benchmark called AssetOpsBench wants"
+  "A new benchmark called AssetOpsBench wants",
+  "OpenAI just dropped GPT-6.3 Astra, which scores 67.3% on Terminal-Bench 4.1. The new model keeps the same $8/$40 API pricing, but now it's got a 24-hour persistent reasoning mode. That's a hell of a brain boost, and I'm curious to see if it can actually pull off a full day of decent coding without screwing up.",
+  "OpenAI's new GPT-6.3 Astra model is out, boasting a 24-hour persistent reasoning mode. That's a hell of a brain boost. Now it can supposedly keep its train of thought for a whole day, which is damn impressive if it can actually pull it off. Guess we'll see if it can keep its shit together for 24 hours straight.",
+  "Instinct's AI agent is now on Google Messages with RCS support, so you can chat with it without downloading another app. That's damn convenient. Now you can mess around with it all day, which is either a dream come true or a recipe for a bloody mess. Guess it's up to the AI to not screw it up."
 ]
