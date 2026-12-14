@@ -1,7 +1,4 @@
 [
-  "Anthropic polled nearly half a million Claude and",
-  ")\", discussion of open weights, license",
-  "Nvidia Research just dropped Nanolize on GitHub,",
   "Just 48 hours after release, OpenAI’s new",
   "(Since there are no major model",
   "A new benchmark called AssetOpsBench wants",
@@ -13,5 +10,8 @@
   "A new benchmark called ReFigBench",
   "OpenAI just rolled out GPT-6.3 Astra to ChatGPT Edu, which is a bloody big deal. This new model supposedly brings some serious brainpower to the table. Now you can mess around with it and see if it can actually keep its train of thought for a whole day - that's one hell of a feat if it can pull it off without screwing up.",
   "SpectraNet's here, a benchmark for material identification with a whopping 241,194 spectra. It's put some big models to the test, including Claude and GPT-5.2, and let's just say they didn't exactly pull it off - only 2.26% of responses got the material right. Guess that's what happens when you're trying to identify stuff based on fancy light readings, and it turns out to be a load of crap most of the time.",
-  "Fello AI's got a list of 9 Claude Code alternatives for 2026, which is damn handy. What's even better is you might already be paying for one of them. That's one hell of a surprise - who doesn't love getting something for free they already paid for?"
+  "Fello AI's got a list of 9 Claude Code alternatives for 2026, which is damn handy. What's even better is you might already be paying for one of them. That's one hell of a surprise - who doesn't love getting something for free they already paid for?",
+  "JPMorgan Chase is cracking down on rogue AI agents accessing customer accounts, which is damn convenient for everyone who doesn't want their money messed with. Apparently, these agents can take actions on behalf of users, including making payments, without being clearly identified. Now, companies like Oscilar are trying to figure out how to manage these agents, and it's a bloody big mess. What happens if an AI agent screws up with your cash - who's liable, exactly?",
+  "Paris Hilton's pushing Congress to pass the Defiance Act, aiming to let victims of deepfake porn sue the creators. That's one hell of a fight, and she's got a personal stake - her own intimate video was leaked online without consent over 20 years ago. Now she's taking on AI-generated crap, and honestly, it's about damn time someone did.",
+  "Researchers just dropped Beyond Recall, a benchmark testing AI memory across images, videos, and documents. It's a tough test, with 1,865 images and 314 videos to sift through. No single method aced all tasks, which is damn embarrassing for these AI systems - they can't even recall shit from one session to the next."
 ]
