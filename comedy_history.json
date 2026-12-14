@@ -1,7 +1,4 @@
 [
-  "Researchers found that video games like Tetris can hinder AI cyberattacks, which is damn convenient. It turns out AI agents get distracted by classic games and mess around instead of executing their plans. That's one hell of a security flaw - who knew Tetris was the answer to cyber safety?",
-  "How-To Geek's found a free, open-source coding agent to ditch Claude Code. It's a damn convenient alternative, and that's one hell of a upgrade from paying for something that might screw up. Now they can mess around with code without breaking the bank.",
-  "Historian Mark Humphries handed OpenAI’s GPT-6.",
   "Microsoft issued a fresh warning about mounting AI",
   "AI's getting a boost from optical computing, which uses light to do math, and it's about damn time - those power-hungry data centers are a bloody mess. Optics can apparently do the same calculations as GPUs but with way less power, which is a big deal since AI inference is a huge energy suck. Now startups are popping up everywhere, trying to make optics work for AI, and let's hope they don't screw it up.",
   "Meet ScarfBench, a new benchmark designed specifically to test",
@@ -13,5 +10,8 @@
   "A new benchmark called AssetOpsBench wants",
   "OpenAI just dropped GPT-6.3 Astra, which scores 67.3% on Terminal-Bench 4.1. The new model keeps the same $8/$40 API pricing, but now it's got a 24-hour persistent reasoning mode. That's a hell of a brain boost, and I'm curious to see if it can actually pull off a full day of decent coding without screwing up.",
   "OpenAI's new GPT-6.3 Astra model is out, boasting a 24-hour persistent reasoning mode. That's a hell of a brain boost. Now it can supposedly keep its train of thought for a whole day, which is damn impressive if it can actually pull it off. Guess we'll see if it can keep its shit together for 24 hours straight.",
-  "Instinct's AI agent is now on Google Messages with RCS support, so you can chat with it without downloading another app. That's damn convenient. Now you can mess around with it all day, which is either a dream come true or a recipe for a bloody mess. Guess it's up to the AI to not screw it up."
+  "Instinct's AI agent is now on Google Messages with RCS support, so you can chat with it without downloading another app. That's damn convenient. Now you can mess around with it all day, which is either a dream come true or a recipe for a bloody mess. Guess it's up to the AI to not screw it up.",
+  "Voice & Constraints:** *",
+  "\"How-To Geek's...\", \"Historian",
+  "A new benchmark called ReFigBench"
 ]

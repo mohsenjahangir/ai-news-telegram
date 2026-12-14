@@ -790,5 +790,23 @@
     "link": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
     "source": "techcrunch.com",
     "published": "2026-12-14T02:31:07.528272+00:00"
+  },
+  {
+    "title": "GenByCode: Can Coding Agents Do the Job of Image Generation Models?",
+    "link": "https://arxiv.org/abs/2612.18142",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-14T11:24:46.500178+00:00"
+  },
+  {
+    "title": "LAST: Leveraging Tools as Hints to Enhance Spatial Reasoning for Multimodal Large Language Models",
+    "link": "https://arxiv.org/abs/2604.09712",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-14T11:25:50.601119+00:00"
+  },
+  {
+    "title": "ReFigBench: Benchmarking Scientific Figure Reconstruction as Editable PowerPoint Artifacts",
+    "link": "https://arxiv.org/abs/2609.18844",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-14T11:26:45.722717+00:00"
   }
 ]
