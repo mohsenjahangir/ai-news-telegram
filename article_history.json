@@ -916,5 +916,23 @@
     "link": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
     "source": "the-decoder.com",
     "published": "2026-12-15T02:29:21.078583+00:00"
+  },
+  {
+    "title": "Can MLLMs Critique Like Humans? Evaluating Open-Ended Aesthetic Reasoning in Multimodal Large Language Models",
+    "link": "https://arxiv.org/abs/2606.29689",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-15T09:49:19.500546+00:00"
+  },
+  {
+    "title": "Dangerous AI incident could be weeks away, warns PM",
+    "link": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+    "source": "feeds.bbci.co.uk",
+    "published": "2026-12-15T09:51:30.780120+00:00"
+  },
+  {
+    "title": "Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy",
+    "link": "https://arxiv.org/abs/2612.19234",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-15T09:53:40.563867+00:00"
   }
 ]
