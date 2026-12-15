@@ -1,7 +1,4 @@
 [
-  "Researchers put eight large language models to the test, seeing if they can critique like humans. Turns out, they're pretty fluent but not very selective - they cover every aesthetic aspect, even when prompted to write at human length. Essentially, they're the overachieving art students who just can't stop talking about the bloody painting.",
-  "Andy Burnham's warning that a dangerous AI incident could be weeks away is damn ominous. He made these comments after meeting AI bigwigs at the G20 summit in Miami. Guess that's one hell of a conversation starter - looks like someone's about to screw up the whole AI party.",
-  "Researchers just dropped PhysioToM, a benchmark to test if multimodal large language models can actually understand how you feel. It's not just about generating warm responses, but getting the emotional context right. Let's see if these models can pull off empathy without being a load of crap.",
   "Preliminary benchmark reports for Claude Code are underwhelming, with longer sessions and fewer GPU wins. Looks like this coding agent needs to pull its socks up. What a bloody mess if it can't even beat the basics. Guess that's one hell of a bad bargain.",
   "Researchers found that top-performing large language models can rank first on one benchmark and last on another, which is pretty damn embarrassing. They tested 4,497 models and discovered that benchmark pairs with strong correlations can have near-zero or reversed ranking agreements among top models. Guess that's one hell of a way to screw up a leaderboard.",
   "Researchers found that AI agents can get sidetracked by retro video games like Tetris, Pong, and Frogger. It seems these models are just as prone to procrastination as humans. Now we know why our AI overlords might be running a bit behind schedule - they're too busy beating their high score.",
@@ -13,5 +10,8 @@
   "Chinese startup PMAOS is putting AI on 2G phones, because who needs a $1,000 phone for medication reminders, right? They've built micro models that can team up to handle tasks, like noise suppression during calls. It's damn impressive, considering the Apollo Guidance Computer sent astronauts to the moon with just tens of kilobytes of memory. Now, PMAOS wants to bring AI to the rest of humanity, not just those with fancy smartphones - and that's one hell of a bloody good idea.",
   "Google's Gemini app for Mac just got a handy update, letting the AI mess around with your computer in the background. It can fill out web forms or edit photos without hogging your screen. Guess that's one way to multitask without actually doing any work. Now you can screw up your web forms and photos simultaneously.",
   "ChatGPT has rolled out a new feature that lets you boss",
-  "FUCKING AI NEWS"
+  "FUCKING AI NEWS",
+  "Hackers have cooked up a brand new cyberattack specifically aimed",
+  "Google's Gemini app on Mac now lets you use the AI for free to handle tedious tasks in the background. It can fill out web forms or edit photos without hogging your screen. Guess this means you can finally mess around with other stuff while Gemini does the boring crap.",
+  "Researchers are messing around with large language models to see if cultural bias is screwing up their math skills. They're tweaking two things: cultural stuff like names and currencies, and numerical values. Turns out, the models get all bent out of shape when numbers get big, even if the cultural context stays the same. Guess you could say these LLMs are crap at math when the stakes are high."
 ]
