@@ -1,7 +1,4 @@
 [
-  "spectrum.ieee.org",
-  "theguardian.com",
-  "rss.arxiv.org",
   "openai.com",
   "rss.arxiv.org",
   "news.google.com",
@@ -10,5 +7,8 @@
   "spectrum.ieee.org",
   "cnbc.com",
   "rss.arxiv.org",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "news.google.com",
+  "techcrunch.com",
+  "the-decoder.com"
 ]
