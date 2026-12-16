@@ -1096,5 +1096,23 @@
     "link": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
     "source": "theguardian.com",
     "published": "2026-12-16T14:29:53.951739+00:00"
+  },
+  {
+    "title": "The Solution to AI Slop Code May Be Formal Verification",
+    "link": "https://spectrum.ieee.org/formal-verification-code",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-16T16:40:24.905837+00:00"
+  },
+  {
+    "title": "Fast Decisions Like Jev: Dissecting System One Modeling for Multimodal Medical Reasoning",
+    "link": "https://arxiv.org/abs/2612.23041",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T16:42:57.430863+00:00"
+  },
+  {
+    "title": "Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach",
+    "link": "https://arxiv.org/abs/2612.23640",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T16:45:32.773920+00:00"
   }
 ]
