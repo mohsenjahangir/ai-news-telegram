@@ -1132,5 +1132,23 @@
     "link": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
     "source": "theguardian.com",
     "published": "2026-12-16T17:28:40.427817+00:00"
+  },
+  {
+    "title": "Google Deepmind bringt Gemini Titanium: Neues Cybersecurity-Modell findet über 100 Zero-Days in 48 Stunden",
+    "link": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden/",
+    "source": "the-decoder.com",
+    "published": "2026-12-16T20:25:25.463283+00:00"
+  },
+  {
+    "title": "Reasoning Length, Calculation Errors and Condition Dilution on WindBench",
+    "link": "https://arxiv.org/abs/2612.24519",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T20:27:09.113109+00:00"
+  },
+  {
+    "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
+    "link": "https://arxiv.org/abs/2612.24662",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T20:28:53.246125+00:00"
   }
 ]
