@@ -1060,5 +1060,23 @@
     "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
     "source": "theverge.com",
     "published": "2026-12-16T05:35:33.073526+00:00"
+  },
+  {
+    "title": "Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems",
+    "link": "https://arxiv.org/abs/2612.24283",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T11:26:16.327744+00:00"
+  },
+  {
+    "title": "Tangram-DGU: Benchmarking Design Generation and Understanding in Multimodal Large Language Models",
+    "link": "https://arxiv.org/abs/2612.24433",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T11:28:45.854108+00:00"
+  },
+  {
+    "title": "Efficiency or Collapse? Reward Shaping for Token-Efficient Mathematical Reasoning in GRPO Under Sparse Verifiable Rewards",
+    "link": "https://arxiv.org/abs/2612.23441",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-16T11:31:15.236730+00:00"
   }
 ]
