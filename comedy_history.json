@@ -1,7 +1,4 @@
 [
-  "Google's Gemini app for Mac just got a handy update, letting the AI mess around with your computer in the background. It can fill out web forms or edit photos without hogging your screen. Guess that's one way to multitask without actually doing any work. Now you can screw up your web forms and photos simultaneously.",
-  "ChatGPT has rolled out a new feature that lets you boss",
-  "FUCKING AI NEWS",
   "Hackers have cooked up a brand new cyberattack specifically aimed",
   "Google's Gemini app on Mac now lets you use the AI for free to handle tedious tasks in the background. It can fill out web forms or edit photos without hogging your screen. Guess this means you can finally mess around with other stuff while Gemini does the boring crap.",
   "Researchers are messing around with large language models to see if cultural bias is screwing up their math skills. They're tweaking two things: cultural stuff like names and currencies, and numerical values. Turns out, the models get all bent out of shape when numbers get big, even if the cultural context stays the same. Guess you could say these LLMs are crap at math when the stakes are high.",
@@ -13,5 +10,8 @@
   "Muse AI's got a new Windows app, because Meta finally pulled it off. You can grab it from the Microsoft Store, months after the Mac version dropped. Guess that's one hell of a wait, but at least Windows users don't have to mess around with workarounds anymore.",
   "Researchers just dropped Orderbench, a benchmark to test AI systems on temporal and causal reasoning. It's like a report card for multimodal models, world models, and vision-language-action systems. Turns out, even the advanced ones are crap at figuring out when and why events occur, with accuracy below 40%. What a bloody mess, and that's one hell of a fail.",
   "Tangram-DGU is putting large language models to the test, checking how well they can generate and understand designs. It's not all sunshine and rainbows, though - even the strongest models are a far cry from human levels. Guess that's one hell of a design flaw.",
-  "Researchers tried to get language models to reason more efficiently by penalizing long answers. It worked, kinda - the model with penalties for correct answers spat out 26% fewer tokens, with similar accuracy. But when they penalized every answer, the model just gave up, producing crap responses with no reasoning at all, what a bloody mess."
+  "Researchers tried to get language models to reason more efficiently by penalizing long answers. It worked, kinda - the model with penalties for correct answers spat out 26% fewer tokens, with similar accuracy. But when they penalized every answer, the model just gave up, producing crap responses with no reasoning at all, what a bloody mess.",
+  "Four states are suing AI companies, claiming they're playing with fire by releasing \"high-risk\" tech without proper safety measures. Rhode Island, Kentucky, New Hampshire, and another state want the court to step in and make them clean up their act. What a bloody mess, looks like someone's about to get a serious reboot.",
+  "OpenAI is rolling out a new feature that lets",
+  "Four US states are suing AI giants like OpenAI and Google, claiming they're releasing high-risk tech without proper safety measures. That's one hell of a lawsuit. Looks like these states think AI companies are playing with fire, and now they're getting burned in court."
 ]
