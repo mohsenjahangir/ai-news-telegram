@@ -1,7 +1,4 @@
 [
-  "Four states are suing AI companies, claiming they're playing with fire by releasing \"high-risk\" tech without proper safety measures. Rhode Island, Kentucky, New Hampshire, and another state want the court to step in and make them clean up their act. What a bloody mess, looks like someone's about to get a serious reboot.",
-  "OpenAI is rolling out a new feature that lets",
-  "Four US states are suing AI giants like OpenAI and Google, claiming they're releasing high-risk tech without proper safety measures. That's one hell of a lawsuit. Looks like these states think AI companies are playing with fire, and now they're getting burned in court.",
   "AI-generated code is a bloody mess, so formal verification is stepping in to clean it up. This involves writing mathematical proofs to ensure code is correct and safe. Google DeepMind's AlphaProof Code is one such solution, using AI agents to draft specs and prove code correctness. Now, let's see if it can prevent AI from screwing up code - that'd be a damn miracle.",
   "Medical SysOne is testing System One modeling for multimodal medical reasoning, which lets models make decisions directly without generating text. It's a more efficient approach, but the study found that removing autoregressive decoding doesn't always improve predictions. Guess that's one hell of a complicated diagnosis.",
   "Biomedical AI agents are getting a efficiency checkup with TraceCoach, which analyzes their trajectories to cut down on resource waste. It's like a personal trainer, but instead of yelling at you to do burpees, it tells AI models to stop messing around and get to the point. This thing can chop main-model tokens by nearly 32%, which is damn handy.",
@@ -13,5 +10,8 @@
   "DataAmbigBench is putting large language models to the test, seeing how well they handle ambiguous queries in data analytics. It's a damn tricky task, given that real-world queries are often vague. The benchmark evaluates models on eight ambiguity dimensions, and the results show they can achieve mean accuracies of 83.4% to 94.6% when given resolving conditions. But when left to their own devices, they screw up pretty badly, which is basically what you'd expect from a language model trying to navigate a load of crap.",
   "Google just kicked out Gemini 4 Argon,",
   "Congress is finally trying to put a leash on artificial intelligence",
-  "AI agents are getting freakishly good at anticipating needs, which is freaking people out. They're basically pulling off mind-reading now. That's one hell of a feature - and a recipe for some serious existential dread. Guess it's time to ask: who's really in control here?"
+  "AI agents are getting freakishly good at anticipating needs, which is freaking people out. They're basically pulling off mind-reading now. That's one hell of a feature - and a recipe for some serious existential dread. Guess it's time to ask: who's really in control here?",
+  "OpenAI has apparently decided that AI agents",
+  "Give an AI coding agent free rein, and",
+  "DiME agents are a new class of AI that can actually learn from experience without needing correct answers or retraining. They're like the students who somehow manage to ace a test without studying, but instead of being annoying, they're actually useful in biomedical science. Now they can mess around with bioinformatics problems and come up with decent solutions, which is damn impressive."
 ]
