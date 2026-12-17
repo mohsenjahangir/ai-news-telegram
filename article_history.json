@@ -1,23 +1,5 @@
 [
   {
-    "title": "When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse",
-    "link": "https://arxiv.org/abs/2612.06444",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-07T23:24:50.394738+00:00"
-  },
-  {
-    "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
-    "link": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-    "source": "techcrunch.com",
-    "published": "2026-12-07T23:25:31.278053+00:00"
-  },
-  {
-    "title": "I Used AI to Fake a Scientific Paper. Here’s What Happened",
-    "link": "https://spectrum.ieee.org/ai-generated-scientific-papers",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-08T02:24:23.308737+00:00"
-  },
-  {
     "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
     "link": "https://simonwillison.net/2026/Dec/7/llm/",
     "source": "simonwillison.net",
@@ -1198,5 +1180,23 @@
     "link": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model/",
     "source": "marktechpost.com",
     "published": "2026-12-17T02:32:16.634652+00:00"
+  },
+  {
+    "title": "'Deepfake' among 100 new AI terms developed for BSL users",
+    "link": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
+    "source": "feeds.bbci.co.uk",
+    "published": "2026-12-17T04:20:49.370701+00:00"
+  },
+  {
+    "title": "Can Coding Agents Migrate to Post-Quantum Cryptography?",
+    "link": "https://arxiv.org/abs/2512.12989",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T04:22:30.929437+00:00"
+  },
+  {
+    "title": "A Benchmark for Long-Horizon Reasoning with Dispute Resolution",
+    "link": "https://arxiv.org/abs/2612.23283",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T04:24:27.871996+00:00"
   }
 ]
