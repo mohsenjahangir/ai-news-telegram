@@ -1,23 +1,5 @@
 [
   {
-    "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
-    "link": "https://simonwillison.net/2026/Dec/7/llm/",
-    "source": "simonwillison.net",
-    "published": "2026-12-08T02:24:51.699341+00:00"
-  },
-  {
-    "title": "ROK-FORTRESS: Measuring the Effect of Geopolitical Transcreation for National Security and Public Safety",
-    "link": "https://arxiv.org/abs/2605.14152",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T02:25:26.330540+00:00"
-  },
-  {
-    "title": "New York Times sues Elon Musk’s AI company for copyright infringement",
-    "link": "https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement",
-    "source": "theguardian.com",
-    "published": "2026-12-08T09:28:01.498334+00:00"
-  },
-  {
     "title": "Evaluating Large Language Model Agent Decisions on Cyberattacks versus Authorized Maintenance",
     "link": "https://arxiv.org/abs/2612.09685",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.23283",
     "source": "rss.arxiv.org",
     "published": "2026-12-17T04:24:27.871996+00:00"
+  },
+  {
+    "title": "Reports detail a $1.2 billion Taiwan pipeline funneling banned Nvidia Blackwell Ultra chips to China",
+    "link": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/",
+    "source": "the-decoder.com",
+    "published": "2026-12-17T11:26:08.583789+00:00"
+  },
+  {
+    "title": "Claude Code Gets Voice Command Support, Developers Can Now Just Speak - TelecomTalk",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1veWJyQjJTYjY1Y0RtZXA0NTcxUjctNm1sZUx3NTFKVkdSaWY3bXc2U20tMUhDbV9VOUxNQTZjMG1DV0p2dS1KNzJTdVNFWkZPRTNZVHQ4RkNoU0VMQVVLNkpoQXJZeTlWYm9ockJkX0pzVWJWUmJmQXViRmk?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-17T11:27:53.944490+00:00"
+  },
+  {
+    "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+    "link": "https://arxiv.org/abs/2612.26079",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T11:30:15.571465+00:00"
   }
 ]
