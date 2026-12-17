@@ -1,23 +1,5 @@
 [
   {
-    "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-    "link": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
-    "source": "techcrunch.com",
-    "published": "2026-12-08T22:58:40.264517+00:00"
-  },
-  {
-    "title": "Exposed does not mean hosed: understanding AI potential at work",
-    "link": "https://arxiv.org/abs/2612.11288",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T22:59:36.951563+00:00"
-  },
-  {
-    "title": "Health system learning enables generalist neuroimaging models",
-    "link": "https://arxiv.org/abs/2511.18640",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T23:24:27.030955+00:00"
-  },
-  {
     "title": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
     "link": "https://spectrum.ieee.org/anthropic-ipo-security",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.25837",
     "source": "rss.arxiv.org",
     "published": "2026-12-17T21:51:03.365863+00:00"
+  },
+  {
+    "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+    "link": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+    "source": "aws.amazon.com",
+    "published": "2026-12-17T23:26:32.544552+00:00"
+  },
+  {
+    "title": "OpenAI’s Skydive Is “the Biggest New Feature” in AI Since ChatGPT, per Mark Gurman. That’s a Big Risk for Apple - Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX0loZWtDQURPQnptdGp1N2NKQmhTUHVld0kxbmlZZjdzSmU1ZFJIMURURDVTZVgtckE3X3JOM3NkNFlFai0tMGxMTlR6MUNvQkVCOE1zUmRKVzE3dFNnRVVZNU52X2dDazY4Szh6SURXcTI4V0VjY3R0RkRCNTR2TWUzSVYyS3dCaEc4MER1UjZpeEg0SGxhdFhZR3p3QQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-17T23:29:04.509105+00:00"
+  },
+  {
+    "title": "Arm and Anthropic want one standard for AI agents in robotics and industry",
+    "link": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry/",
+    "source": "the-decoder.com",
+    "published": "2026-12-17T23:31:17.911324+00:00"
   }
 ]
