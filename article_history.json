@@ -1,23 +1,5 @@
 [
   {
-    "title": "Evaluating Large Language Model Agent Decisions on Cyberattacks versus Authorized Maintenance",
-    "link": "https://arxiv.org/abs/2612.09685",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T09:29:19.282084+00:00"
-  },
-  {
-    "title": "An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
-    "link": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
-    "source": "wired.com",
-    "published": "2026-12-08T09:30:13.941298+00:00"
-  },
-  {
-    "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
-    "link": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
-    "source": "blogs.nvidia.com",
-    "published": "2026-12-08T11:24:13.016767+00:00"
-  },
-  {
     "title": "AI Safety Has a Lot to Learn From Aviation",
     "link": "https://spectrum.ieee.org/ai-safety-aviation-lessons",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.26079",
     "source": "rss.arxiv.org",
     "published": "2026-12-17T11:30:15.571465+00:00"
+  },
+  {
+    "title": "OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time",
+    "link": "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time/",
+    "source": "the-decoder.com",
+    "published": "2026-12-17T12:17:06.065029+00:00"
+  },
+  {
+    "title": "Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists",
+    "link": "https://arxiv.org/abs/2607.11079",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T12:19:16.175048+00:00"
+  },
+  {
+    "title": "Web Automatic Investigator (WAI): an Agentic Framework for Regulatory Multimodal Analysis of Web Contents",
+    "link": "https://arxiv.org/abs/2612.25240",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T12:21:08.136972+00:00"
   }
 ]
