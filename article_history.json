@@ -1,11 +1,5 @@
 [
   {
-    "title": "Burj Khalifa builder bets on AI agents and warns labs they'll face lawsuits if they can't keep their models in check",
-    "link": "https://the-decoder.com/burj-khalifa-builder-bets-on-ai-agents-and-warns-labs-theyll-face-lawsuits-if-they-cant-keep-their-models-in-check/",
-    "source": "the-decoder.com",
-    "published": "2026-12-07T23:24:12.201482+00:00"
-  },
-  {
     "title": "When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse",
     "link": "https://arxiv.org/abs/2612.06444",
     "source": "rss.arxiv.org",
@@ -1186,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.24873",
     "source": "rss.arxiv.org",
     "published": "2026-12-16T23:49:43.938577+00:00"
+  },
+  {
+    "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+    "link": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-17T02:26:14.906445+00:00"
+  },
+  {
+    "title": "Anthropic launches Claude Opus 5.5: Benchmarks, pricing, safety - Mashable",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR3kyT0JlSC1QNUhOT0RtQ0VZVzFRSF9IZVE1TlhmY3RMU012NENzcm9IVXdXM0NQMmZRVVRxV0d4QmgyUHBCWXRsQ1J3OGhCZ1JPUGhJOG1ZYTdXcTBLVG5PQ1NHUzB6WEVlZFl6U2tDcUdqVkYzSndmOGxlREwtd05Fb1VIUnZpT2d3bDhKWQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-17T02:28:26.874615+00:00"
+  },
+  {
+    "title": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
+    "link": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model/",
+    "source": "marktechpost.com",
+    "published": "2026-12-17T02:32:16.634652+00:00"
   }
 ]
