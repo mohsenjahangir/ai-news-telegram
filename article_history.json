@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Safety Has a Lot to Learn From Aviation",
-    "link": "https://spectrum.ieee.org/ai-safety-aviation-lessons",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-08T11:25:08.867862+00:00"
-  },
-  {
-    "title": "When keeping pace is not enough: An accounting framework for artificial intelligence catastrophic risk",
-    "link": "https://arxiv.org/abs/2612.08421",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T11:25:35.273689+00:00"
-  },
-  {
-    "title": "New York Times sues SpaceX over Grok copyright infringement",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
-    "source": "theverge.com",
-    "published": "2026-12-08T14:24:13.217397+00:00"
-  },
-  {
     "title": "AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive",
     "link": "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.25240",
     "source": "rss.arxiv.org",
     "published": "2026-12-17T12:21:08.136972+00:00"
+  },
+  {
+    "title": "Could Hardwired Hardware Pause Frontier AI Development?",
+    "link": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-17T14:26:03.610475+00:00"
+  },
+  {
+    "title": "Google launches Gemini Live 1 and Live Duplex 1 for real-time voice AI - Business Upturn",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMHVhakxWdDlfRFdIaTNaQ193dDJ0VkVtTm9ZTnVrUkc0Wms1cUZXSnEwQVlBcDdyeTZJSTJ5S3FlQ3dNckhlbXNveFh6dUo2d1M5Y0k5VzdoNHRPWWNZNUxzbXNCWjhJOXFGOUk1eEdtZURQSkNPY084dWtTaUtsRkppclQzcXdLbUttb2NVdHd3NjJvRXVBZzJCbk02NjY4bXdBQ1h6c0p1S012bmNKLVV6cw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-17T14:27:57.573158+00:00"
+  },
+  {
+    "title": "HSBC prevents AI agents from accessing customer accounts",
+    "link": "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts",
+    "source": "theguardian.com",
+    "published": "2026-12-17T14:30:09.168809+00:00"
   }
 ]
