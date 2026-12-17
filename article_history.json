@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive",
-    "link": "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/",
-    "source": "the-decoder.com",
-    "published": "2026-12-08T14:24:47.182017+00:00"
-  },
-  {
-    "title": "AI’s cryptography breakthroughs present a danger – and an opportunity | Bruce Schneier",
-    "link": "https://www.theguardian.com/commentisfree/2026/dec/08/ai-cryptography-digital-security",
-    "source": "theguardian.com",
-    "published": "2026-12-08T14:25:08.943344+00:00"
-  },
-  {
-    "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
-    "link": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
-    "source": "techcrunch.com",
-    "published": "2026-12-08T17:27:33.585117+00:00"
-  },
-  {
     "title": "World on borrowed time with AI safety, Microsoft warns",
     "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts",
     "source": "theguardian.com",
     "published": "2026-12-17T14:30:09.168809+00:00"
+  },
+  {
+    "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+    "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+    "source": "blogs.nvidia.com",
+    "published": "2026-12-17T17:26:37.592243+00:00"
+  },
+  {
+    "title": "Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity",
+    "link": "https://arxiv.org/abs/2612.26220",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T17:29:19.425339+00:00"
+  },
+  {
+    "title": "RW-Post: Auditable Evidence-Grounded Multimodal Fact-Checking in the Wild",
+    "link": "https://arxiv.org/abs/2512.22933",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-17T17:31:43.277324+00:00"
   }
 ]
