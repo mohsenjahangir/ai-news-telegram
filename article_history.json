@@ -1,23 +1,5 @@
 [
   {
-    "title": "World on borrowed time with AI safety, Microsoft warns",
-    "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-08T17:28:26.558203+00:00"
-  },
-  {
-    "title": "Despa: Resolving Spatial Collapse in VLMs via Depth-Grounded Geometry",
-    "link": "https://arxiv.org/abs/2612.09691",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-08T17:29:19.298647+00:00"
-  },
-  {
-    "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
-    "link": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
-    "source": "feeds.arstechnica.com",
-    "published": "2026-12-08T20:24:29.053151+00:00"
-  },
-  {
     "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
     "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
     "source": "technologyreview.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2512.22933",
     "source": "rss.arxiv.org",
     "published": "2026-12-17T17:31:43.277324+00:00"
+  },
+  {
+    "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+    "source": "theverge.com",
+    "published": "2026-12-17T20:26:02.724782+00:00"
+  },
+  {
+    "title": "Anthropic rolls out beta voice conversations in Claude Code - Crypto Briefing",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9rM0ctei00UmdCMnpMWlFYWHZhbUxUTVFTQ3l5MmYxUkpUc2lrbE1OeHo1T1Fnd0t0NmNhRTlSeTduLWt2eUoxdk5IOEdKVWUtNTBpRHdUYXV3SzVQdm5yWGFrNF9qUmNCN1U3M3VVWTdjeGxVWjQ5SXNEV0c0Q1E?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-17T20:27:47.505697+00:00"
+  },
+  {
+    "title": "Mistral takes aim at China’s open AI dominance with two new models",
+    "link": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+    "source": "techcrunch.com",
+    "published": "2026-12-17T20:30:04.576199+00:00"
   }
 ]
