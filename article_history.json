@@ -1,23 +1,5 @@
 [
   {
-    "title": "New Data Center Demos an Energy-Saving Mode",
-    "link": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-10T02:28:15.419458+00:00"
-  },
-  {
-    "title": "AI attacks targeted at least 17 US states’ unemployment systems",
-    "link": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
-    "source": "theguardian.com",
-    "published": "2026-12-10T02:28:53.465561+00:00"
-  },
-  {
-    "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
-    "link": "https://arxiv.org/abs/2612.15466",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-10T11:24:48.178748+00:00"
-  },
-  {
     "title": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
     "link": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
     "source": "techcrunch.com",
@@ -1198,5 +1180,23 @@
     "link": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
     "source": "aws.amazon.com",
     "published": "2026-12-18T21:36:32.341975+00:00"
+  },
+  {
+    "title": "Personal AI agents stumble on social cues and honesty in Scale Labs' new PSI Bench tests",
+    "link": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/",
+    "source": "the-decoder.com",
+    "published": "2026-12-18T23:25:08.759417+00:00"
+  },
+  {
+    "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
+    "link": "https://arxiv.org/abs/2612.28168",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T23:26:14.452240+00:00"
+  },
+  {
+    "title": "Coordinating AI Agent Emergency Shutdowns",
+    "link": "https://arxiv.org/abs/2612.29291",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T23:27:21.697963+00:00"
   }
 ]
