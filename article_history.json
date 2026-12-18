@@ -1,23 +1,5 @@
 [
   {
-    "title": "Humanoid robots have achieved a surgical first — what comes next?",
-    "link": "https://www.nature.com/articles/d41586-026-03786-6",
-    "source": "nature.com",
-    "published": "2026-12-09T20:25:45.864892+00:00"
-  },
-  {
-    "title": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
-    "link": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
-    "source": "techcrunch.com",
-    "published": "2026-12-09T20:26:12.537328+00:00"
-  },
-  {
-    "title": "The algorithmic behavioral sink: Modeling the transition to irreversible demographic collapse",
-    "link": "https://arxiv.org/abs/2611.32084",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-09T23:24:10.291253+00:00"
-  },
-  {
     "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
     "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2605.12243",
     "source": "rss.arxiv.org",
     "published": "2026-12-18T14:31:16.208182+00:00"
+  },
+  {
+    "title": "Leaving Kilo Code? 5 AI Coding Agents Developers Are Switching To",
+    "link": "https://www.marktechpost.com/2026/12/18/leaving-kilo-code-5-ai-coding-agents-developers-are-switching-to/",
+    "source": "marktechpost.com",
+    "published": "2026-12-18T17:19:33.220057+00:00"
+  },
+  {
+    "title": "ChatGPT New Features in December: Every Update by Plan - Digital Boom",
+    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kWFpKcTdLUEVkOEZmWGVacW5mUW95anpKYlYxSnNNcEt6UWdkYk5tWlpQanRPM1hZN2R6QUQ5UjJfYnZCWmppUS1TYzRFSG1yYy1maW1wZ3ppblJEUTBVQlNyVkEwMGxORmowN1VhM1JrMEZFN0xHRA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-18T17:21:53.269276+00:00"
+  },
+  {
+    "title": "Perplexity wades into the AI coding wars with model-agnostic agents",
+    "link": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/",
+    "source": "the-decoder.com",
+    "published": "2026-12-18T17:24:18.976411+00:00"
   }
 ]
