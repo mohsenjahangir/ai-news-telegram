@@ -1,23 +1,5 @@
 [
   {
-    "title": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
-    "link": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
-    "source": "wired.com",
-    "published": "2026-12-10T02:11:41.572521+00:00"
-  },
-  {
-    "title": "datasette-llama-server 0.1a0",
-    "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
-    "source": "simonwillison.net",
-    "published": "2026-12-10T02:12:47.578404+00:00"
-  },
-  {
-    "title": "IGAS: Imagination-Guided Automated Attack Search for World Models",
-    "link": "https://arxiv.org/abs/2612.12801",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-10T02:24:52.443111+00:00"
-  },
-  {
     "title": "New Data Center Demos an Energy-Saving Mode",
     "link": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.27238",
     "source": "rss.arxiv.org",
     "published": "2026-12-18T20:31:11.016032+00:00"
+  },
+  {
+    "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+    "link": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+    "source": "theguardian.com",
+    "published": "2026-12-18T21:32:33.159002+00:00"
+  },
+  {
+    "title": "Raycast Agents for Mac: Claude Code meets Codex app - KarloBag.eu",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQanNrNTV4cm9sc0VGNlVTelF2dXhFczZibUhCZHgwdll1eUloaGZqQ1lCbEphSm5HdGpraWd0V0RjU0RUNVBsYjhadUdFaGFQWHRzdnVGTjM4ZGNBRFJNRHllZnlfNy1yNzNTQzhDaEx3S0puNHhYOXJuUEVSbkNlWHVtY1RBaE1kd3RhS2kwOENtT3FXNVVCSUYxbVBwQ3J2MHBWY0o1bHhEYW45VFdPTzNjbDVGU29BbC1xeHdR?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-18T21:34:34.843260+00:00"
+  },
+  {
+    "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+    "link": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+    "source": "aws.amazon.com",
+    "published": "2026-12-18T21:36:32.341975+00:00"
   }
 ]
