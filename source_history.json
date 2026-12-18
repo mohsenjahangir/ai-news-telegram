@@ -1,7 +1,4 @@
 [
-  "theverge.com",
-  "news.google.com",
-  "techcrunch.com",
   "flipboard.com",
   "rss.arxiv.org",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "the-decoder.com",
   "cnbc.com",
   "rss.arxiv.org",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "theverge.com",
+  "news.google.com",
+  "the-decoder.com"
 ]

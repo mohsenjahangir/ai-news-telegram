@@ -1,23 +1,5 @@
 [
   {
-    "title": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
-    "link": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
-    "source": "techcrunch.com",
-    "published": "2026-12-09T02:25:47.933259+00:00"
-  },
-  {
-    "title": "GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step",
-    "link": "https://arxiv.org/abs/2612.10247",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-09T02:26:18.310239+00:00"
-  },
-  {
-    "title": "Agentic AI Red Teaming Framework in the Military Domain",
-    "link": "https://arxiv.org/abs/2612.13035",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-09T09:05:41.052677+00:00"
-  },
-  {
     "title": "AI Agents Are Testing the Limits of Zero-Trust Security",
     "link": "https://spectrum.ieee.org/zero-trust-agentic-ai-architecture",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.25601",
     "source": "rss.arxiv.org",
     "published": "2026-12-18T02:29:20.431346+00:00"
+  },
+  {
+    "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+    "link": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+    "source": "theverge.com",
+    "published": "2026-12-18T03:41:36.788015+00:00"
+  },
+  {
+    "title": "OpenAI's GPT-6.3 Astra fuelling AI doomsday fears: ChatGPT's new AI model can diagnose car problems, build - The Economic Times",
+    "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPWjVuTUs1VjlYY21wU09xOGZWYm5wamdxLW0wVlhhNVFKazA5QXFKZTB3SDJBRTQ3ZFlKUmNmY2hfZTZ5OC1yMENKU3FkeTVqcC03SWJnN05mUlRvM3hUY2tTZTlueGwzQUZLYmxDWnhfX3c3Z3NaVkIyOTVsQUlDa0QwMEo2dFZVTWZCbFdnRG0tcFYzUEQwcDFvNnFUNzJOcU8taWNmR1hRX2s2YWQzRGpkclc3SDllNkRCQmhGMWxTOVZQV05VNWhmRE9oS0ZvejdpOHppOGVtT3ZLV2t3QkhXZl9WcXBMS0w3ZlRucjZtTm9hd2F1bVF5U0Y1WUw4NHFtWHptNXh1d2I1dTJlRjlTZmpoekY3WDBnVU9PZ3VEOUE0dnAxRXhjYzFyQmxQZExnc1pfeGZEeEpuY1lFUmNGUHUwckF1UjRpVzZMdDFWY1BIbzNmLXowTkhZM2VXNDZpZFVoMTNRc3Zl0gHyAkFVX3lxTFBISVA1SXVBOGlDUDFCMFN6cHpXMS0yS21VQ3pYNDRKNm85dmVGNklpQW03TGdhY0Z2aG1PYlV4bTljM0x1X2U2S2E4bW1uZFIwaXZTalQ2XzlaRVc1Q3VfelcxazBJWC1WdUJjUm10Vk53cGZCXzg0anNsWUFrYWJMZHd2bk9EMHo1NlpBTnBCNEs1MXdTYVFxdEVYLUNxVzExWnZOUF9UWmNDUDRIQzBRZkRFQlVqeWpXUTNNdzBfMFZfUG4xOFJzQUd6YWNmZWNISkxfY1dzR0FZMS1wUTgzT1B3TWRnSHhtb1pnVGVPZ1FMSEJsM0ZSdUVrelVfd0ZSQnd0Y0hCdWE3RWFJaExEY0tKQUxCWHc2NTRQSWFLLXRuLS1pMzByT0pyT1JVQUZvTmk4WXJtRHVTaVRaSkxNdWZVMmVqdWxRTjZTRFpaTzZtb096RVhDR2xFZ3YydzlSRU0tZS1obDR2U1R5YXZhUHc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-18T03:44:18.078521+00:00"
+  },
+  {
+    "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
+    "link": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
+    "source": "the-decoder.com",
+    "published": "2026-12-18T03:46:32.916775+00:00"
   }
 ]
