@@ -1,23 +1,5 @@
 [
   {
-    "title": "Designing deep-learning models that require less memory and power when deployed",
-    "link": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
-    "source": "news.mit.edu",
-    "published": "2026-12-09T11:28:30.777347+00:00"
-  },
-  {
-    "title": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation",
-    "link": "https://arxiv.org/abs/2612.13651",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-09T11:29:10.202386+00:00"
-  },
-  {
-    "title": "LLMs Exposed: Innovation, Reproducibility, and Transparency in Technical Reports",
-    "link": "https://arxiv.org/abs/2611.20003",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-09T14:25:32.512077+00:00"
-  },
-  {
     "title": "New York governor says she made ‘over 500’ reforms with the help of AI",
     "link": "https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms",
     "source": "theverge.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.29424",
     "source": "rss.arxiv.org",
     "published": "2026-12-18T11:28:34.648713+00:00"
+  },
+  {
+    "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+    "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-18T11:55:42.544559+00:00"
+  },
+  {
+    "title": "Claude Gets New Features: You Can Now Write Emails and More Without Typing a Word - Gizbot",
+    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMXpFNWo1a2kzYlBmekV3Nl9VNFpQT3FyT1FraHd0aklDQ3JpbnNrWG9jNnpDMzdBcjAxNGdfdzBMcFlfeHZqd1ltYXh2TmxjTDE1VmNFMHJMdENlT29xSW1kekxCRDZ3X2YtSjljRzFMYmlRQ2ZIdy1vdmhLS3ZwRlNJa0J6NzdIUGlYS0diX2ZUa1luVFJGV1R2Q0x4ZkFJRU1fWWNiS1FSVkVtNGVVajhBVXgxS09ZYTRmei13RVV0THhfNjJRY1haS1RzZ3JLbURtZl9n?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-18T11:58:04.650339+00:00"
+  },
+  {
+    "title": "Meta's new voice model keeps talking while a text model does the heavy lifting",
+    "link": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
+    "source": "the-decoder.com",
+    "published": "2026-12-18T12:00:40.062925+00:00"
   }
 ]
