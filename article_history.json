@@ -1,23 +1,5 @@
 [
   {
-    "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
-    "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-09T23:24:40.341345+00:00"
-  },
-  {
-    "title": "Elizabeth Warren suggests jail time for AI executives who ‘put people at risk’",
-    "link": "https://www.theguardian.com/us-news/2026/dec/09/elizabeth-warren-ai-executives-jail-time",
-    "source": "theguardian.com",
-    "published": "2026-12-09T23:26:43.226938+00:00"
-  },
-  {
-    "title": "Nvidia just issued a slew of new warnings about problems with its business",
-    "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-    "source": "techcrunch.com",
-    "published": "2026-12-10T02:11:07.570977+00:00"
-  },
-  {
     "title": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
     "link": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
     "source": "wired.com",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/",
     "source": "the-decoder.com",
     "published": "2026-12-18T17:24:18.976411+00:00"
+  },
+  {
+    "title": "Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
+    "link": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/",
+    "source": "the-decoder.com",
+    "published": "2026-12-18T20:26:21.964602+00:00"
+  },
+  {
+    "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
+    "link": "https://arxiv.org/abs/2612.29210",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T20:28:45.247381+00:00"
+  },
+  {
+    "title": "Benchmarking Large Language Models on Parallel Algorithmic Reasoning",
+    "link": "https://arxiv.org/abs/2612.27238",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T20:31:11.016032+00:00"
   }
 ]
