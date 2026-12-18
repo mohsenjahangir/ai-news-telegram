@@ -1,7 +1,4 @@
 [
-  "flipboard.com",
-  "rss.arxiv.org",
-  "rss.arxiv.org",
   "aws.amazon.com",
   "news.google.com",
   "the-decoder.com",
@@ -10,5 +7,8 @@
   "rss.arxiv.org",
   "theverge.com",
   "news.google.com",
-  "the-decoder.com"
+  "the-decoder.com",
+  "rss.arxiv.org",
+  "rss.arxiv.org",
+  "rss.arxiv.org"
 ]

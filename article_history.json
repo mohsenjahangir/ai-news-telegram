@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Agents Are Testing the Limits of Zero-Trust Security",
-    "link": "https://spectrum.ieee.org/zero-trust-agentic-ai-architecture",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-09T09:08:16.020840+00:00"
-  },
-  {
-    "title": "‘Build a preteen’: how innocent photos of children are being turned into explicit sexual abuse material",
-    "link": "https://www.theguardian.com/technology/ng-interactive/2026/dec/09/ai-generated-child-abuse-material-apps-australia-ntwnfb",
-    "source": "theguardian.com",
-    "published": "2026-12-09T09:09:02.544171+00:00"
-  },
-  {
-    "title": "Unclear ownership and superficial security checks leave companies weeks behind AI-driven attackers, SACR finds",
-    "link": "https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/",
-    "source": "the-decoder.com",
-    "published": "2026-12-09T11:26:51.861424+00:00"
-  },
-  {
     "title": "Designing deep-learning models that require less memory and power when deployed",
     "link": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
     "source": "news.mit.edu",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
     "source": "the-decoder.com",
     "published": "2026-12-18T03:46:32.916775+00:00"
+  },
+  {
+    "title": "Coherent but Misleading: Benchmarking Harmful Intent Reasoning in Reframed Multimodal News",
+    "link": "https://arxiv.org/abs/2612.28186",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T11:25:09.620011+00:00"
+  },
+  {
+    "title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
+    "link": "https://arxiv.org/abs/2612.28293",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T11:26:52.171418+00:00"
+  },
+  {
+    "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+    "link": "https://arxiv.org/abs/2612.29424",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T11:28:34.648713+00:00"
   }
 ]
