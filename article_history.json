@@ -1,23 +1,5 @@
 [
   {
-    "title": "New York governor says she made ‘over 500’ reforms with the help of AI",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms",
-    "source": "theverge.com",
-    "published": "2026-12-09T14:26:21.854566+00:00"
-  },
-  {
-    "title": "Open-source Chinese AI matches most advanced US models for cyber-attacks, says AI Security Institute",
-    "link": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
-    "source": "theguardian.com",
-    "published": "2026-12-09T14:27:15.029324+00:00"
-  },
-  {
-    "title": "The Guy Behind Siri Wants to Make Online Shopping Less Scammy",
-    "link": "https://www.wired.com/story/the-internet-sucks-but-better-things-are-possible-maybe/",
-    "source": "wired.com",
-    "published": "2026-12-09T20:24:45.757283+00:00"
-  },
-  {
     "title": "Humanoid robots have achieved a surgical first — what comes next?",
     "link": "https://www.nature.com/articles/d41586-026-03786-6",
     "source": "nature.com",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
     "source": "the-decoder.com",
     "published": "2026-12-18T12:00:40.062925+00:00"
+  },
+  {
+    "title": "Can image generation help visual reasoning? An empirical study",
+    "link": "https://arxiv.org/abs/2611.34935",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T14:26:24.859620+00:00"
+  },
+  {
+    "title": "Agent Concurrency Beyond Paging: Lifecycle-Level Memory Management for Fleets of Claude Code Sessions",
+    "link": "https://arxiv.org/abs/2612.27996",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T14:28:52.720365+00:00"
+  },
+  {
+    "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
+    "link": "https://arxiv.org/abs/2605.12243",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-18T14:31:16.208182+00:00"
   }
 ]
