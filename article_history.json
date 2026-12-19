@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
-    "link": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
-    "source": "techcrunch.com",
-    "published": "2026-12-11T13:22:03.114073+00:00"
-  },
-  {
-    "title": "Elizabeth Warren is sharpening her knives for AI industry",
-    "link": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
-    "source": "theverge.com",
-    "published": "2026-12-11T13:23:37.480887+00:00"
-  },
-  {
-    "title": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
-    "link": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html",
-    "source": "cnbc.com",
-    "published": "2026-12-11T14:10:31.409148+00:00"
-  },
-  {
     "title": "Meta faces a UK investigation into restrictions for third-party AI agents on WhatsApp",
     "link": "https://apnews.com/article/britain-meta-ai-agents-chatbots-b3d5b051e1e6bf8b2bc9a96da98e96a0?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
     "source": "flipboard.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVmtELTNnN3R3VnVOb3JKdHA4NnE2MEhmVnBRYnkwNXdySV9NRzlwcUptb19KUFRLVUtIaGQ4SVQtRHBmT2VvaHlpR0dHaWxmUUxZYVNPd01vVURocDkza0U5czhBOHJXYWF4d1V0VWt5OVFMdDhHTXdwSjgtY3BvZXhSeE5PUHg5UGV1NkJnVS0?oc=5",
     "source": "news.google.com",
     "published": "2026-12-19T16:29:56.084707+00:00"
+  },
+  {
+    "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+    "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-19T17:24:54.310009+00:00"
+  },
+  {
+    "title": "Multi-agent AI systems fall prey to bureaucracy and herd mentality, study shows",
+    "link": "https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/",
+    "source": "the-decoder.com",
+    "published": "2026-12-19T17:26:30.503612+00:00"
+  },
+  {
+    "title": "What will AI do in 2027? Model collapse, cybersecurity hacks and physics revolution",
+    "link": "https://www.nature.com/articles/d41586-026-04069-w",
+    "source": "nature.com",
+    "published": "2026-12-19T17:28:03.401488+00:00"
   }
 ]
