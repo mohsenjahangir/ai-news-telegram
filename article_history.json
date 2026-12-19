@@ -1,23 +1,5 @@
 [
   {
-    "title": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
-    "link": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
-    "source": "techcrunch.com",
-    "published": "2026-12-10T11:25:46.795177+00:00"
-  },
-  {
-    "title": "Meta Moves Velox, Its C++ Execution Engine, to Neutral Governance",
-    "link": "https://www.marktechpost.com/2026/12/10/meta-velox-linux-foundation-velox-foundation/",
-    "source": "marktechpost.com",
-    "published": "2026-12-10T11:26:49.188636+00:00"
-  },
-  {
-    "title": "Cheap Date? Measuring The Cost of Agentic AI Romance Scams",
-    "link": "https://arxiv.org/abs/2612.06014",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-10T14:24:31.262675+00:00"
-  },
-  {
     "title": "AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
     "link": "https://www.wired.com/story/flora-ai-ivy-agent/",
     "source": "wired.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.29291",
     "source": "rss.arxiv.org",
     "published": "2026-12-18T23:27:21.697963+00:00"
+  },
+  {
+    "title": "Second Google engineer resigns publicly amid AI concerns",
+    "link": "https://apnews.com/article/google-engineer-resigns-neel-nanda-jeff-klingner-fd1a6e106b8c44c65e6a79ed0a0fbab1?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
+    "source": "flipboard.com",
+    "published": "2026-12-19T02:25:42.679831+00:00"
+  },
+  {
+    "title": "ChatGPT Dots Get Three New Features on iPhone, Mac, and Apple Watch - MacRumors",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdEMtaTY3aFNlYTRqX29RNHZGZFVkRUxTdlotLTZvM0FPc0Jjc1pvMWtEbkNMZWRaYkszQVN0b085ZzhIVU1jNThMLWM3Q2x2TlJabjN4VzlFWjR2SlczaEw5LUR6d1duUUg3LU5UcTZOLWVkclhHemVlaUpzdGlKWWd6SWVlRGxyMGc2N2FqOA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T02:27:24.199449+00:00"
+  },
+  {
+    "title": "ChatGPT’s new voice model can see, listen, and talk to you at the same time - Android Authority",
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc1BnVW5RSXpfUGk3TkcxTGU3S0RBVzJXSnRicjZ0THRXaUxvXzZFVTZVN1VpcFdDRTJRVzBxY25JUzYtVnFuQzllR2FSdUE1cUtyaTFoTFNUQ2ZfRW1PYWpKd255Tnk2SkZQWl95RXpOMFpvUm9JOXZlbjVSMG9JWG1TaEFOcnc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T02:28:49.250528+00:00"
   }
 ]
