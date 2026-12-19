@@ -1,23 +1,5 @@
 [
   {
-    "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
-    "link": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
-    "source": "aws.amazon.com",
-    "published": "2026-12-11T02:25:24.374804+00:00"
-  },
-  {
-    "title": "Anthropic officially launches Claude Duet in more than 150 countries without a waitlist",
-    "link": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/",
-    "source": "the-decoder.com",
-    "published": "2026-12-11T02:27:09.681100+00:00"
-  },
-  {
-    "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-    "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-11T11:28:01.305705+00:00"
-  },
-  {
     "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
     "link": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/gpt-6-3-astra-turns-500-into-a-quindecillion-dollars-by-exploiting-a-loophole-in-a-business-simulation/",
     "source": "the-decoder.com",
     "published": "2026-12-19T11:28:08.673211+00:00"
+  },
+  {
+    "title": "California Compels Big Tech to Label Media to Reveal Deepfakes",
+    "link": "https://spectrum.ieee.org/california-deepfake-law",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-19T14:25:56.849748+00:00"
+  },
+  {
+    "title": "From better models to faster inference with Etched",
+    "link": "https://openai.com/index/faster-inference-with-etched",
+    "source": "openai.com",
+    "published": "2026-12-19T14:27:30.126552+00:00"
+  },
+  {
+    "title": "I’m resigning from Google DeepMind. We must slow AI development – now | Neel Nanda",
+    "link": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
+    "source": "theguardian.com",
+    "published": "2026-12-19T14:28:56.438863+00:00"
   }
 ]
