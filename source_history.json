@@ -1,7 +1,4 @@
 [
-  "theguardian.com",
-  "news.google.com",
-  "aws.amazon.com",
   "the-decoder.com",
   "rss.arxiv.org",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "news.google.com",
   "the-decoder.com",
   "rss.arxiv.org",
-  "rss.arxiv.org"
+  "rss.arxiv.org",
+  "news.google.com",
+  "news.google.com",
+  "the-decoder.com"
 ]
