@@ -1,7 +1,4 @@
 [
-  "flipboard.com",
-  "news.google.com",
-  "news.google.com",
   "the-decoder.com",
   "rss.arxiv.org",
   "rss.arxiv.org",
@@ -10,5 +7,8 @@
   "the-decoder.com",
   "spectrum.ieee.org",
   "openai.com",
-  "theguardian.com"
+  "theguardian.com",
+  "bleepingcomputer.com",
+  "news.google.com",
+  "news.google.com"
 ]

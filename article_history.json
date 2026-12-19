@@ -1,23 +1,5 @@
 [
   {
-    "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-    "link": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-11T11:29:16.663238+00:00"
-  },
-  {
-    "title": "Fraud Detection in a Pharmaceutical Company Using a Multi-Source Machine-Learning Framework",
-    "link": "https://arxiv.org/abs/2612.15535",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-11T11:30:32.569305+00:00"
-  },
-  {
-    "title": "Beyond Debate Collapse: Evidential Aggregation in Multi-Agent Debate under Epistemic Uncertainty",
-    "link": "https://arxiv.org/abs/2612.15896",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-11T13:18:12.796319+00:00"
-  },
-  {
     "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
     "link": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
     "source": "techcrunch.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
     "source": "theguardian.com",
     "published": "2026-12-19T14:28:56.438863+00:00"
+  },
+  {
+    "title": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
+    "link": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-19T16:27:06.022012+00:00"
+  },
+  {
+    "title": "Gemini New Features: The Gemini Agent, New Live and Helium - Digital Boom",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5yTEdSZ1cwd09jZnZDbi1QenNJaUtCeVFSMXZmU2l4LTY1SkNuNzJxeWt1cE1DTTZFenJuUkktSHludGFDV2NkTlNlSE5WaWRKZUxlRENUOWd2T0kwSjB4SjFBektkamdNbHYtSHJVbFhadlJBbU53?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T16:28:31.711996+00:00"
+  },
+  {
+    "title": "Mistral develops Bytes, new proactive AI agents for Vibe - TestingCatalog AI News",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVmtELTNnN3R3VnVOb3JKdHA4NnE2MEhmVnBRYnkwNXdySV9NRzlwcUptb19KUFRLVUtIaGQ4SVQtRHBmT2VvaHlpR0dHaWxmUUxZYVNPd01vVURocDkza0U5czhBOHJXYWF4d1V0VWt5OVFMdDhHTXdwSjgtY3BvZXhSeE5PUHg5UGV1NkJnVS0?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T16:29:56.084707+00:00"
   }
 ]
