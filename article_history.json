@@ -1,23 +1,5 @@
 [
   {
-    "title": "Meta faces a UK investigation into restrictions for third-party AI agents on WhatsApp",
-    "link": "https://apnews.com/article/britain-meta-ai-agents-chatbots-b3d5b051e1e6bf8b2bc9a96da98e96a0?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-11T14:11:53.438335+00:00"
-  },
-  {
-    "title": "Shanghai regulator summons Bilibili over telecom fraud risks - Reuters",
-    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNU0Yxb3NjMTlTQ3VGeXhXcmNpY25UMmR5QnhrQmxTOUotUmp0WllHa0lqbjlxN3Rqazc5R29MeEthaGd2elVtbDVoazVURXg4aHRfLW95SkNTM1lGTlRmN2tEb2MzOHNRN0RMbEJfWUhQSzhHYTBLYlFiZTExMHhUNFBNaUJaWVVkbjZWQmhKNW95b0Y5SzB2NUlTLXpkWGEwQjcyTXc5b3hMRG8?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-11T14:13:10.449907+00:00"
-  },
-  {
-    "title": "Benchmark Contamination, Surface-Pattern Reliance, and Behavioral Memorization Across Six Frontier Models",
-    "link": "https://arxiv.org/abs/2603.16197",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-11T14:24:59.936962+00:00"
-  },
-  {
     "title": "Humans Have Rights. Machines Do Not",
     "link": "https://spectrum.ieee.org/human-vs-machine-rights",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.nature.com/articles/d41586-026-04069-w",
     "source": "nature.com",
     "published": "2026-12-19T17:28:03.401488+00:00"
+  },
+  {
+    "title": "OpenAI's AI agents took on more research decisions while humans lost track",
+    "link": "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/",
+    "source": "the-decoder.com",
+    "published": "2026-12-19T20:25:35.397180+00:00"
+  },
+  {
+    "title": "Perplexity for Mac can now import your Codex and Claude Code setup - 9to5Mac",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNVlfMlZLRTFGbmZfd2NYS1JTZzlNZzBIM2gwVDJXcFZCWll1Z092WW9xN2RFUDM1ckE5MjJkalR3NHQxelRIaDlYUmJlbGxzaE1EYzlhSGE5c3pVaFNPLWtZeWVreXFfTUFYWW9KQjgyN25BMzhTUE9wVUp3bDFHQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T20:26:54.650630+00:00"
+  },
+  {
+    "title": "New Claude Voice Mode Features Help You Draft Emails from Speech - Geeky Gadgets",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5KWDdCX2x1U2NPUUFGWGphamVJSUE1ZFI5Rm5HT2Q2Q242R3FRWDVPTkxIX2NaR0N1UVFWaUdaNnFMNVpjcHZ4TnNxaDZrX3JoYnYxWHVHSDdXUUg2MkxGSXpDR0txUmJFTF90QXJB?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T20:28:07.252681+00:00"
   }
 ]
