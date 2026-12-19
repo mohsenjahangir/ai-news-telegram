@@ -1,23 +1,5 @@
 [
   {
-    "title": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
-    "link": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
-    "source": "cnbc.com",
-    "published": "2026-12-11T17:26:16.357558+00:00"
-  },
-  {
-    "title": "ChatGPT helped Canada school shooter avoid detection as she plotted mass killing, lawsuit says",
-    "link": "https://apnews.com/article/chatgpt-canada-school-shooting-tumbler-ridge-cf1be71cd22b294112ed83f7c11c57c7?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-11T17:27:32.289179+00:00"
-  },
-  {
-    "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
-    "link": "https://arxiv.org/abs/2612.17114",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-11T20:24:43.080701+00:00"
-  },
-  {
     "title": "India markets regulator partners with WhatsApp on investment scam alerts - Reuters",
     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRzBXQ1VheEZjT1JWY21pRUV0a3hlR09hMWZTZUpxckVKSkJjYm91WmFQS2haTWJ0RjF3aUw1RjJlcTRWa3lLZjl1d0FLcS1RdjZlajR1d0ZLVVQ3ZHdtelBfbFpFblotRDVyRnl5SFZQelowd3NWUGRxV1ZYOGdKVHNEQUlRN1lWM0RwbHZLbWdNSk1rV1ZrRWpnWHJ0TTFzLXBJR2dwQmw?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
     "source": "blog.google",
     "published": "2026-12-19T20:51:53.862533+00:00"
+  },
+  {
+    "title": "Former researchers accuse OpenAI and Anthropic of bending safety standards to keep up in the AI race",
+    "link": "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race/",
+    "source": "the-decoder.com",
+    "published": "2026-12-19T23:25:05.716331+00:00"
+  },
+  {
+    "title": "Developers Release \"MIT + No Claude\" License That Bars Anthropic From Using Their Code After Company Restricts Pretraining Research In New Models - OfficeChai",
+    "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQbmR5THlyZlMtUy1CVWVBZ3ZabDkyZnU2djJuZkVibEFURzdlOGFMa0ViWDc5bzl1bFFqOU1kYzFlOEE3TjdKdUhfa3VSM3A5U1hyOHpFaEx3aS1zTWZzYlZmNUtaYjY3MXZPNXhDdkVYcnRXNk1nUURMaEgzOTFtTHRRWmE4Tk1JS3VmOTNKZlV4Z0xaWXJoTUlvRUJlbFBQU2tjZHlkdmNHbUVTNGNWQmZlZWk4OWd2UVEtbF9FYjBWa2ExblM1bDdWRFNZUjdRbFpoRGlfS1NmcUR6dmdEb0dNVERiT19fUnZwbHlJNUFCUE4zT1hRd0JyZ0M?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T23:26:35.863667+00:00"
+  },
+  {
+    "title": "Grok Bot Brings Its AI Agents to Apple CarPlay, Letting Drivers Hand Off Work by Voice - The Eastern Herald",
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUFkwaGJ2RTNIWHRKUDBuUjdXUzlyV2NzOTdka3dlSk05QUxWLVFRQktueXQwOWpRODFRTVJfQTBZRzFEMDNlb21zRUIzRENtWkw4d3NEZ2hkdHNiWjZYRVNtS2FPRmZXa0NSS0lvNFJuTEJ2MnZocnZLd2o4UUtDeGJ6TEUzd1ZXNmhGcmtLM0Z0djRwWjVOT1NESjc4ZnJLVjhTZlhIRWU2Z3ItZ25uc29USzlZdzl1bmxwU1FZUlM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-19T23:27:31.391906+00:00"
   }
 ]
