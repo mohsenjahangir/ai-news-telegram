@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
-    "link": "https://www.wired.com/story/flora-ai-ivy-agent/",
-    "source": "wired.com",
-    "published": "2026-12-10T14:28:11.265063+00:00"
-  },
-  {
-    "title": "Honoring human rights defenders",
-    "link": "https://openai.com/index/honoring-human-rights-defenders",
-    "source": "openai.com",
-    "published": "2026-12-10T14:28:56.736521+00:00"
-  },
-  {
-    "title": "Google engineer resigns over ‘reckless pace of AI development’",
-    "link": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
-    "source": "techcrunch.com",
-    "published": "2026-12-10T21:51:33.083926+00:00"
-  },
-  {
     "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
     "link": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
     "source": "bleepingcomputer.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc1BnVW5RSXpfUGk3TkcxTGU3S0RBVzJXSnRicjZ0THRXaUxvXzZFVTZVN1VpcFdDRTJRVzBxY25JUzYtVnFuQzllR2FSdUE1cUtyaTFoTFNUQ2ZfRW1PYWpKd255Tnk2SkZQWl95RXpOMFpvUm9JOXZlbjVSMG9JWG1TaEFOcnc?oc=5",
     "source": "news.google.com",
     "published": "2026-12-19T02:28:49.250528+00:00"
+  },
+  {
+    "title": "Google will ban AI agents from accessing its ad platforms starting in January 2027",
+    "link": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+    "source": "the-decoder.com",
+    "published": "2026-12-19T03:35:36.667847+00:00"
+  },
+  {
+    "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
+    "link": "https://arxiv.org/abs/2611.39420",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-19T03:37:40.828000+00:00"
+  },
+  {
+    "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+    "link": "https://arxiv.org/abs/2612.16477",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-19T03:39:09.872558+00:00"
   }
 ]
