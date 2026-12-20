@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI, Anthropic, and Meta to Release New Models and AI Agents One After Another - 뉴스웍스",
-    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41NjNZV0FkTkFEQ05tTmQxTDRPcGc1anBjSi1rNWZtZU1EU0p3ck9kaHBJcDZheUdVbFpQSTJ5YnppSXdMOGdoQ2YzbTd4MGFRbE5od0pNWGJMZ19tZXB3ektuY0NfRHExd0piSg?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-12T20:25:30.421451+00:00"
-  },
-  {
-    "title": "When Reasoning Overrides Seeing: Diagnosing Conflicts Between Visual Evidence and Reasoning Chains in Multimodal Judges",
-    "link": "https://arxiv.org/abs/2612.16726",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-12T20:26:09.840239+00:00"
-  },
-  {
-    "title": "Researchers derailed AI cyberattacks with video games",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-    "source": "theverge.com",
-    "published": "2026-12-12T23:24:53.463000+00:00"
-  },
-  {
     "title": "The AI ‘race’ is pushing Australia into dangerous territory. We must slow down before it’s too late | Peter Lewis",
     "link": "https://www.theguardian.com/commentisfree/2026/dec/13/australia-ai-race-dangerous-slow-down",
     "source": "theguardian.com",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/",
     "source": "the-decoder.com",
     "published": "2026-12-20T20:28:06.868201+00:00"
+  },
+  {
+    "title": "Slide two hands across the face: how experts create AI-related signs for BSL",
+    "link": "https://www.theguardian.com/society/2026/dec/20/slide-two-hands-across-the-face-how-experts-create-ai-related-signs-for-bsl",
+    "source": "theguardian.com",
+    "published": "2026-12-20T21:01:51.704460+00:00"
+  },
+  {
+    "title": "Bun 1.5 compiler behind Claude Code's 40% memory cut opens to everyone - news.lavx.hu",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaFppYnFuR3h2WTAyWlRJRkJOdkFoeWVBSVdnTEhSeHlYLUhjaXI3OFRodUJ5eDN2aUVpNzIyU2Y3aGR1dHhYRklMeEtCSk1KVm5WNmx2QlhvVjFDSE5LOEtlX0xBYThRR09sODVCbVluUEVQMjVNUUhYWm5YQUJFRGRaOXlXcm1aWk90Q29HUWpra2NKMUZGTktSYS1fRjA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T21:03:42.539016+00:00"
+  },
+  {
+    "title": "Google launches Gemini Titanium cybersecurity model and two new Gemini Live voice models - SiliconANGLE",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMXYtRDZnYUdWbnVCTVJmYXZzYkFja3V1b3l2UjdKMmlCZnJSZ1lLeEdJTk9GOElCMXFPRU95QnVvWFlLcjJUczRTM0t5QVRITllqTFY4cHFvMTlEb1lVNjhlTEc5c0VQS2lMemJxOEdFeURGQVB6ZlBSYlotUVk1RVNtajFuR0w3dkQyS2xIWTloVGxxVGZvWmNDUHpEbTd4eUhBc3RDR3lkRWpBVkxBMzc5VTA5eHlXbDVGdWpvRWpaTnM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T21:05:01.774135+00:00"
   }
 ]
