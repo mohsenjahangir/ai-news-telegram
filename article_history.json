@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Goes Mainstream: The Scaling Era and the Rise of Generative AI",
-    "link": "https://arxiv.org/abs/2612.15820",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-12T14:28:45.988931+00:00"
-  },
-  {
-    "title": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
-    "link": "https://www.cnbc.com/2026/12/12/amazons-fauna-is-building-robots-for-everyone-its-still-early.html",
-    "source": "cnbc.com",
-    "published": "2026-12-12T14:31:18.413579+00:00"
-  },
-  {
-    "title": "Britain's AI safety watchdog laid out its first playbook for frontier models",
-    "link": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/",
-    "source": "the-decoder.com",
-    "published": "2026-12-12T17:25:05.145332+00:00"
-  },
-  {
     "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
     "link": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
     "source": "bleepingcomputer.com",
@@ -1198,5 +1180,23 @@
     "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
     "source": "techcrunch.com",
     "published": "2026-12-20T16:47:30.902634+00:00"
+  },
+  {
+    "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
+    "link": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
+    "source": "theguardian.com",
+    "published": "2026-12-20T17:24:58.880245+00:00"
+  },
+  {
+    "title": "ChatGPT's voice mode can see now too - Ammon News",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9nZWU0dGx0X0xjX19fdFJXREFKVWd2ck44SWxkdkVVMm44ZGVsbVVacnJMaDhYUlQydFNjWGVFaTRPc2d0RnJhcHRrR0hZZw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T17:26:13.987292+00:00"
+  },
+  {
+    "title": "Anthropic’s new Claude Code proxy keeps credentials separate, but some data still leaves - Superpower Daily",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWVdGNnhyNUtiRjF4VkNhcjZ1bkhsUGtBeDdaQng1MmdsbWFsdVlWZzlCbTFTR3RVN002MUdZY1VuRWpyV1U1ZnpMRjAwNUJjMWpUdnpPbHhTNnhwYk1Pdl9WUlhhcU5CbVpCOXh0dzl4YVVhQW1QS0sxYkltYWpPT0NEWDVlME04eHNVaWQxbTRial9NVEF4em9SemV5RVVYWXZUQnpqQWVSazVuampSYXJWTExvUjQ2VVg4UUVB?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T17:26:59.854658+00:00"
   }
 ]
