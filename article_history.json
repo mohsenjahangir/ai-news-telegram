@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-    "link": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-12T17:27:48.276041+00:00"
-  },
-  {
-    "title": "AI Security Risks Have Created a ‘Closing Window of Peril’",
-    "link": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
-    "source": "wired.com",
-    "published": "2026-12-12T17:31:15.801354+00:00"
-  },
-  {
-    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-    "link": "https://arxiv.org/abs/2612.17347",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-12T20:24:30.250781+00:00"
-  },
-  {
     "title": "OpenAI, Anthropic, and Meta to Release New Models and AI Agents One After Another - 뉴스웍스",
     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41NjNZV0FkTkFEQ05tTmQxTDRPcGc1anBjSi1rNWZtZU1EU0p3ck9kaHBJcDZheUdVbFpQSTJ5YnppSXdMOGdoQ2YzbTd4MGFRbE5od0pNWGJMZ19tZXB3ektuY0NfRHExd0piSg?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWVdGNnhyNUtiRjF4VkNhcjZ1bkhsUGtBeDdaQng1MmdsbWFsdVlWZzlCbTFTR3RVN002MUdZY1VuRWpyV1U1ZnpMRjAwNUJjMWpUdnpPbHhTNnhwYk1Pdl9WUlhhcU5CbVpCOXh0dzl4YVVhQW1QS0sxYkltYWpPT0NEWDVlME04eHNVaWQxbTRial9NVEF4em9SemV5RVVYWXZUQnpqQWVSazVuampSYXJWTExvUjQ2VVg4UUVB?oc=5",
     "source": "news.google.com",
     "published": "2026-12-20T17:26:59.854658+00:00"
+  },
+  {
+    "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
+    "link": "https://apnews.com/article/nvidia-lutnick-huang-export-controls-ai-chips-154d0d0aa1d72b540fdd49ca5e1e7cac?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
+    "source": "flipboard.com",
+    "published": "2026-12-20T20:25:23.345610+00:00"
+  },
+  {
+    "title": "Anthropic to block Claude from being used to pretrain new AI models",
+    "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+    "source": "cnbc.com",
+    "published": "2026-12-20T20:26:41.900416+00:00"
+  },
+  {
+    "title": "OpenAI shows the AI self-optimization potential Anthropic warned about",
+    "link": "https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/",
+    "source": "the-decoder.com",
+    "published": "2026-12-20T20:28:06.868201+00:00"
   }
 ]
