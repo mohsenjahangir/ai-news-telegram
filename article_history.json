@@ -1,23 +1,5 @@
 [
   {
-    "title": "India markets regulator partners with WhatsApp on investment scam alerts - Reuters",
-    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRzBXQ1VheEZjT1JWY21pRUV0a3hlR09hMWZTZUpxckVKSkJjYm91WmFQS2haTWJ0RjF3aUw1RjJlcTRWa3lLZjl1d0FLcS1RdjZlajR1d0ZLVVQ3ZHdtelBfbFpFblotRDVyRnl5SFZQelowd3NWUGRxV1ZYOGdKVHNEQUlRN1lWM0RwbHZLbWdNSk1rV1ZrRWpnWHJ0TTFzLXBJR2dwQmw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-11T20:26:13.882542+00:00"
-  },
-  {
-    "title": "Supermarkets, banks, government departments: Australia reels from a week of relentless cyber-attacks",
-    "link": "https://www.theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks",
-    "source": "theguardian.com",
-    "published": "2026-12-11T20:26:56.554922+00:00"
-  },
-  {
-    "title": "Jensen Huang was unsure if he had security clearance. How is that possible?",
-    "link": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-11T23:24:57.395821+00:00"
-  },
-  {
     "title": "Scared of getting fired by AI? In Europe, it could soon be banned",
     "link": "https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html",
     "source": "cnbc.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUFkwaGJ2RTNIWHRKUDBuUjdXUzlyV2NzOTdka3dlSk05QUxWLVFRQktueXQwOWpRODFRTVJfQTBZRzFEMDNlb21zRUIzRENtWkw4d3NEZ2hkdHNiWjZYRVNtS2FPRmZXa0NSS0lvNFJuTEJ2MnZocnZLd2o4UUtDeGJ6TEUzd1ZXNmhGcmtLM0Z0djRwWjVOT1NESjc4ZnJLVjhTZlhIRWU2Z3ItZ25uc29USzlZdzl1bmxwU1FZUlM?oc=5",
     "source": "news.google.com",
     "published": "2026-12-19T23:27:31.391906+00:00"
+  },
+  {
+    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+    "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+    "source": "simonwillison.net",
+    "published": "2026-12-20T02:25:08.490616+00:00"
+  },
+  {
+    "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+    "source": "theverge.com",
+    "published": "2026-12-20T02:26:26.977368+00:00"
+  },
+  {
+    "title": "Gemini Robotics-ER 1.6: Powering real-world robotics tasks through enhanced embodied reasoning",
+    "link": "https://deepmind.google/blog/gemini-robotics-er-1-6/",
+    "source": "deepmind.google",
+    "published": "2026-12-20T02:27:48.739837+00:00"
   }
 ]

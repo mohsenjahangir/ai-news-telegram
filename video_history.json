@@ -118,5 +118,10 @@
     "asset": "the-decoder.de/wp-content/uploads/2026/12/meta-muse-realtime-voice-airline-support-call-1.mp4",
     "article": "Meta's new voice model keeps talking while a text model does the heavy lifting",
     "used": "2026-12-18T12:00:40.064274+00:00"
+  },
+  {
+    "asset": "storage.googleapis.com/gdm-deepmind-com-prod-public/media/n0rlbrcstlc6tddk/gemini-robotics_1.6__success-detection_multiview-example.webm",
+    "article": "Gemini Robotics-ER 1.6: Powering real-world robotics tasks through enhanced embodied reasoning",
+    "used": "2026-12-20T02:27:48.741114+00:00"
   }
 ]
