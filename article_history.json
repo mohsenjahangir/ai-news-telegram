@@ -1,23 +1,5 @@
 [
   {
-    "title": "Scared of getting fired by AI? In Europe, it could soon be banned",
-    "link": "https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html",
-    "source": "cnbc.com",
-    "published": "2026-12-11T23:26:09.525623+00:00"
-  },
-  {
-    "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-    "link": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-11T23:27:22.370660+00:00"
-  },
-  {
-    "title": "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery",
-    "link": "https://arxiv.org/abs/2612.16278",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-12T02:25:07.575988+00:00"
-  },
-  {
     "title": "GPT-6.3 Astra",
     "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
     "source": "simonwillison.net",
@@ -1198,5 +1180,23 @@
     "link": "https://deepmind.google/blog/gemini-robotics-er-1-6/",
     "source": "deepmind.google",
     "published": "2026-12-20T02:27:48.739837+00:00"
+  },
+  {
+    "title": "Will AI Coding Eat Video Game Engines?",
+    "link": "https://spectrum.ieee.org/epic-games-unreal-engine-ai",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-20T03:17:25.897413+00:00"
+  },
+  {
+    "title": "Claude Code 2.1.353 – MCP Skills Go GA, Dozens of Fixes - Meteora Web",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWlLVEhEMnZ4MDI2bjZHQnpkbnliekJMcTRRUGoxWHlMZWtSbkpPcllZZ3M0TmphemV1d2VRemNmMFZCV0FidHB0ejFoS19UbWtNajVvWUdiVWdwZ2dDNEE4MHlzOEo1WEtPbEQtaGVrdVVkbzNCSDVPOVJfX2Utd1lvclloYndyanlSMzc3dms2TDRyMVdkazFMal9aT1lxMVVtd3h6X3BKQXFu?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T03:18:13.691332+00:00"
+  },
+  {
+    "title": "Anthropic Adds Task Commands, Dictation, and Live Translate to Claude Voice Mode - NewsBreak: Local News & Alerts",
+    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbzBUaHlqNU1LWFI0ZmFjN1NLQ2l0ckFRV0ZDeHRodVYwR3RvWUlmbEswd3h2R1MzVEdpbTRGQk1ib1dQREZCNmFUM2k5NEUxRDlRSFZndm93YzFkN29RWmRKU1ZfMUF4aUlYTUYwekJIQlJMU2JNWDZrT2Z5NGRrTlcxU3RuSk5BcnhCQ0N6cXpIRnhhTzlSMWVBUEoyeEo5b2NWWllsZTJRN3N4ZjYwU2Y3R0xFTjZXb1k4aHExRUlVUTBaSndfbEljSUtRWENOWDFn?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-20T03:19:29.355496+00:00"
   }
 ]
