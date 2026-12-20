@@ -1,23 +1,5 @@
 [
   {
-    "title": "The AI ‘race’ is pushing Australia into dangerous territory. We must slow down before it’s too late | Peter Lewis",
-    "link": "https://www.theguardian.com/commentisfree/2026/dec/13/australia-ai-race-dangerous-slow-down",
-    "source": "theguardian.com",
-    "published": "2026-12-12T23:25:55.387927+00:00"
-  },
-  {
-    "title": "Real-world business test shows leading AI agents still cannot turn a profit",
-    "link": "https://the-decoder.com/three-leading-ai-models-each-got-1000-to-start-a-business-and-all-15-companies-lost-money/",
-    "source": "the-decoder.com",
-    "published": "2026-12-12T23:26:40.007274+00:00"
-  },
-  {
-    "title": "Benchmarking Mechanistic Reasoning in Qualitative Physics",
-    "link": "https://arxiv.org/abs/2609.34636",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-13T02:24:47.699733+00:00"
-  },
-  {
     "title": "Google is rolling out its Gemini AI agent for work - The Verge",
     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWcmlNVnJxcHM1SXFqQklOc1JBSll3OXUxTGFJeDU0N2M2V1FNN0d4MHNsN0RxNzF1U255MkFSLUR2dW10NFphb21ZdEMxeDhUMVRjZ3ZmQkNyVXRjazZiLWxSUFFnZEI4eS15UVN5NllQWTlZWXdNQkdOYw?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMXYtRDZnYUdWbnVCTVJmYXZzYkFja3V1b3l2UjdKMmlCZnJSZ1lLeEdJTk9GOElCMXFPRU95QnVvWFlLcjJUczRTM0t5QVRITllqTFY4cHFvMTlEb1lVNjhlTEc5c0VQS2lMemJxOEdFeURGQVB6ZlBSYlotUVk1RVNtajFuR0w3dkQyS2xIWTloVGxxVGZvWmNDUHpEbTd4eUhBc3RDR3lkRWpBVkxBMzc5VTA5eHlXbDVGdWpvRWpaTnM?oc=5",
     "source": "news.google.com",
     "published": "2026-12-20T21:05:01.774135+00:00"
+  },
+  {
+    "title": "Meet Shepherd, the Meta-Agent Keeping Rogue AI in Check",
+    "link": "https://spectrum.ieee.org/ai-agent-manager",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-20T23:25:09.559784+00:00"
+  },
+  {
+    "title": "Measuring how AI agents handle everyday wet-lab science",
+    "link": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
+    "source": "openai.com",
+    "published": "2026-12-20T23:26:41.584647+00:00"
+  },
+  {
+    "title": "Meta turns your Muse AI chats into personalized Instagram and Facebook ads",
+    "link": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/",
+    "source": "the-decoder.com",
+    "published": "2026-12-20T23:27:48.312762+00:00"
   }
 ]
