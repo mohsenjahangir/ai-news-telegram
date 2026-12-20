@@ -1,23 +1,5 @@
 [
   {
-    "title": "Premier Inn, Gumtree and Jet2 among latest companies hit by cyber-attacks",
-    "link": "https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks",
-    "source": "theguardian.com",
-    "published": "2026-12-12T11:26:37.497201+00:00"
-  },
-  {
-    "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
-    "link": "https://arxiv.org/abs/2612.07885",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-12T11:27:34.939595+00:00"
-  },
-  {
-    "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
-    "link": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-12T14:26:24.065371+00:00"
-  },
-  {
     "title": "AI Goes Mainstream: The Scaling Era and the Rise of Generative AI",
     "link": "https://arxiv.org/abs/2612.15820",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FNFdSRzAyQzRyTWJqZDFIQ3gzT004eXA4Z0gzdUhHdHVTdWwxNnJNSURxZVh4X1ZaQTNRSXdfMkZIU1JzcDlfQ1Z3ZFNkWlhBdjVwd3VWNzVQc2ctbjdDVm5rRFBwN2luUWJMeUI5dnFfd1ZsNkt2QWRLQl9pNzQ?oc=5",
     "source": "news.google.com",
     "published": "2026-12-20T14:27:13.590732+00:00"
+  },
+  {
+    "title": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense",
+    "link": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/",
+    "source": "the-decoder.com",
+    "published": "2026-12-20T16:42:09.140932+00:00"
+  },
+  {
+    "title": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
+    "link": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
+    "source": "marktechpost.com",
+    "published": "2026-12-20T16:45:27.737016+00:00"
+  },
+  {
+    "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+    "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+    "source": "techcrunch.com",
+    "published": "2026-12-20T16:47:30.902634+00:00"
   }
 ]
