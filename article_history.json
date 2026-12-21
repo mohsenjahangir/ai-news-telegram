@@ -1,23 +1,5 @@
 [
   {
-    "title": "Google is rolling out its Gemini AI agent for work - The Verge",
-    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBWcmlNVnJxcHM1SXFqQklOc1JBSll3OXUxTGFJeDU0N2M2V1FNN0d4MHNsN0RxNzF1U255MkFSLUR2dW10NFphb21ZdEMxeDhUMVRjZ3ZmQkNyVXRjazZiLWxSUFFnZEI4eS15UVN5NllQWTlZWXdNQkdOYw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T02:25:38.106898+00:00"
-  },
-  {
-    "title": "VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation",
-    "link": "https://arxiv.org/abs/2612.15841",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-13T02:26:23.576424+00:00"
-  },
-  {
-    "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp - GOV.UK",
-    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOS1KRmhJOG1KZk1TaFh2OFlHNlJJbmoxYUVNb2ZnWkJXNEZpZjdHQ1JtUGYxb3VILW9pRmZwQllScjliQXpta3VocU9jOVRfSnZrcGRfLTVtV3JDWjV0RFJEd2ZTWHo4RU1qekcyR2JhR2VSdXNCY2xEZF92Qk9HU2lGWC02dDAweU9ETl9uaUZXdjhSTnlpa3FBRDBGcmo1RkFJYm9lTlVoUHhKTkR0cFUyREMxQS1qRXpZZGdFNA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T03:46:09.029217+00:00"
-  },
-  {
     "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
     "link": "https://machinelearning.apple.com/research/astra-bench",
     "source": "machinelearning.apple.com",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/",
     "source": "the-decoder.com",
     "published": "2026-12-20T23:27:48.312762+00:00"
+  },
+  {
+    "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+    "source": "theverge.com",
+    "published": "2026-12-21T02:25:36.110351+00:00"
+  },
+  {
+    "title": "Bun 1.5 AOT Compiler: Claude Code Reports 40% Less Memory - Emergent",
+    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1Ya2NGWUpIcFgwVGFwcnZZQTFYMzB2ZXotNWNyanZvbzZ6N0ZaNDlHUTJ0dW90N3FlTGdhUlBTSXZUMnUwNzJTbmdKMW94MmZYejRYSUdjWHFxSXhUN1dpVk0wWTQ4TzUzV3QteDUwVFIzV3ExU21XTTVxWWF6UQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-21T02:27:25.539478+00:00"
+  },
+  {
+    "title": "Bun 1.5: AOT Compiler Cuts Claude Code Memory 40% - explainx.ai",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMHlUVzZEQ3hCNkt1MWVXMEdKbWVzUUU2TnZzSklaN0VGMzFkaGdiNEs3elVJVk8yZHMyQlBUNmttS3pvbUlJWkNwOGdTVHV6OXJVX2o4OWFSRTNFOGpPR0tPUGppaktQQnIwQWdDMERhS2RaWW5HOGRfbmVkdlpLTWJyajlNVllOeFVnWC05WVdjRFFJUFQxdG9rakdtS3VES20wSl95RQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-21T02:28:44.970887+00:00"
   }
 ]
