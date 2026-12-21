@@ -1,23 +1,5 @@
 [
   {
-    "title": "Mistral Large 4 (Le Chonk): Open Weights, License, Price and Benchmarks - Fello AI",
-    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE96LTczOTQ4ZExvRC0zR2hUNlpFbXBiMVJGWlRrUl9mWnQ0ZW5CUjlhR1lhZmkzX0xYa2ZUeUZhcnp3cDNsY1ZlOWJGZnM?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T20:48:07.591130+00:00"
-  },
-  {
-    "title": "Nvidia's Nanolize uses AI agents to rebuild bloated codebases from scratch",
-    "link": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/",
-    "source": "the-decoder.com",
-    "published": "2026-12-13T20:49:22.491238+00:00"
-  },
-  {
-    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-    "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-    "source": "simonwillison.net",
-    "published": "2026-12-13T23:25:13.084583+00:00"
-  },
-  {
     "title": "Why a Computer Scientist Thinks Superintelligence Won’t Happen",
     "link": "https://spectrum.ieee.org/ai-superintelligence-debate",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
     "source": "theverge.com",
     "published": "2026-12-21T17:28:53.004475+00:00"
+  },
+  {
+    "title": "Anthropic launches two new AI models, Claude Opus 5.6 and Claude Sonnet 5.6",
+    "link": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
+    "source": "cnbc.com",
+    "published": "2026-12-21T20:26:19.770542+00:00"
+  },
+  {
+    "title": "Off the Record: Demystifying Multimodal Side-Channel Inference by Frontier Models",
+    "link": "https://arxiv.org/abs/2612.29847",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-21T20:28:48.216166+00:00"
+  },
+  {
+    "title": "OpenAI unveils powerful new model GPT-Ada for math, chip and game design — but only available to selected enterprises in new Voyager program - VentureBeat",
+    "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNek9iTlNTMHlQb0hBUFhYbGhhbUxQNjlVUTV1aXRtSjlyOUc0WC13bm5hNVBEN1YzYXU1a1pfSmVYMGZmMGZodklxcmJCeG9Ob01OdTZZVFNSVzR2am5zM2wwUFlDSVBnOV9XUUlHU1pvUUdsYlpoNEtYNnBLRWpNeXg1SkNRZ2VLb2RqTEloczY5SE9POWlQVUZ2bFJuUXdWTHBfdEVhSEp4ektiTi1KcHJXcXdISWFZTl9xWWxuQkxZQWRZREVBb1VHRFN6aFVtb2w5d2hwQVNHSHhwOGhDQ1lqT1htLUlybU93R2ZlbmtONjdfRGdfRzB5OTFqRUtEV3c?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-21T20:30:53.686303+00:00"
   }
 ]

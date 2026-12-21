@@ -1,7 +1,4 @@
 [
-  "rss.arxiv.org",
-  "rss.arxiv.org",
-  "news.google.com",
   "cnbc.com",
   "bleepingcomputer.com",
   "marktechpost.com",
@@ -10,5 +7,8 @@
   "news.google.com",
   "techcrunch.com",
   "spectrum.ieee.org",
-  "theverge.com"
+  "theverge.com",
+  "cnbc.com",
+  "rss.arxiv.org",
+  "news.google.com"
 ]
