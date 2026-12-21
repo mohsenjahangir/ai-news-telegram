@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Is Giving Optical Computing Another Shot",
-    "link": "https://spectrum.ieee.org/optical-computing-ai",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-13T20:26:42.371205+00:00"
-  },
-  {
-    "title": "ScarfBench: Benchmarking AI Agents for Enterprise Java Framework Migration",
-    "link": "https://huggingface.co/blog/ibm-research/scarfbench",
-    "source": "huggingface.co",
-    "published": "2026-12-13T20:29:05.814540+00:00"
-  },
-  {
-    "title": "Claude users’ biggest request is AI safety",
-    "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
-    "source": "techcrunch.com",
-    "published": "2026-12-13T20:46:54.041449+00:00"
-  },
-  {
     "title": "Mistral Large 4 (Le Chonk): Open Weights, License, Price and Benchmarks - Fello AI",
     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE96LTczOTQ4ZExvRC0zR2hUNlpFbXBiMVJGWlRrUl9mWnQ0ZW5CUjlhR1lhZmkzX0xYa2ZUeUZhcnp3cDNsY1ZlOWJGZnM?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLXQwdEpGSW9XRFNEM25TVTcwOGgxNEpoWEs5b1V3RmZSRnRITWxqbHRMUl84Nk9fTGg2VmNST3Jxd1B5YXlUOFFmVng2cDNCQWpFWk1LRnVoZWdXS0JqdHJXc29qcFJPU3FSYjE0YVRWOUs1dHdVR1ZXbW52LW9MVnJEMklpQXhHdFNJSTNucGxtU1ZrUlRWSU1KNmtacGdSS2NQVm1QazJBblpqREE?oc=5",
     "source": "news.google.com",
     "published": "2026-12-21T14:30:03.300130+00:00"
+  },
+  {
+    "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
+    "link": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+    "source": "techcrunch.com",
+    "published": "2026-12-21T17:25:40.159776+00:00"
+  },
+  {
+    "title": "The Top 6 Tech Policy Stories of 2026",
+    "link": "https://spectrum.ieee.org/top-tech-policy-news-2026",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-21T17:27:31.652656+00:00"
+  },
+  {
+    "title": "Instinct is the first AI agent given access to Amazon listings",
+    "link": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+    "source": "theverge.com",
+    "published": "2026-12-21T17:28:53.004475+00:00"
   }
 ]
