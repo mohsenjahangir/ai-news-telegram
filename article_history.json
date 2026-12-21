@@ -1,23 +1,5 @@
 [
   {
-    "title": "This is the free, open-source coding agent I use instead of Claude Code - How-To Geek",
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcU5kYmJXSHdYV1pKQl91VUZud25oY3NCMGEyQmV4UHd2Qjc1dFdycVFiTnp4M0tabE42djhtQThOMTFCbklqUVRYbHBBZm92SEhlNm81UWdaS1Z5ZnVBRWd0bTFkay1jd1U1eDZNc3ZpN0tzN2tUYnd4QkEwY0tiMVE5WHJIa2ZXUk8wdzVmbVNjblExTXM0cHlrVGU?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T17:27:17.489552+00:00"
-  },
-  {
-    "title": "GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes",
-    "link": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
-    "source": "the-decoder.com",
-    "published": "2026-12-13T17:28:40.597685+00:00"
-  },
-  {
-    "title": "What is neuralese? Why Microsoft is worried about how AI agents communicate",
-    "link": "https://www.cnbc.com/2026/12/13/neuralese-microsoft-ai-safety-warning.html",
-    "source": "cnbc.com",
-    "published": "2026-12-13T20:25:04.242453+00:00"
-  },
-  {
     "title": "AI Is Giving Optical Computing Another Shot",
     "link": "https://spectrum.ieee.org/optical-computing-ai",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
     "source": "marktechpost.com",
     "published": "2026-12-21T14:06:31.593270+00:00"
+  },
+  {
+    "title": "WingBench: Benchmarking How AI Agents Search for Better Designs",
+    "link": "https://arxiv.org/abs/2611.28418",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-21T14:26:14.066367+00:00"
+  },
+  {
+    "title": "Harnessing Frontier Models for Closed-Loop Driving",
+    "link": "https://arxiv.org/abs/2612.30158",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-21T14:28:10.349011+00:00"
+  },
+  {
+    "title": "Mistral 5 arrives as Nano and Flash, the open-weight NemoChonks built with NVIDIA: specs, API pricing, license terms, benchmarks and early local tests - OpenTools",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLXQwdEpGSW9XRFNEM25TVTcwOGgxNEpoWEs5b1V3RmZSRnRITWxqbHRMUl84Nk9fTGg2VmNST3Jxd1B5YXlUOFFmVng2cDNCQWpFWk1LRnVoZWdXS0JqdHJXc29qcFJPU3FSYjE0YVRWOUs1dHdVR1ZXbW52LW9MVnJEMklpQXhHdFNJSTNucGxtU1ZrUlRWSU1KNmtacGdSS2NQVm1QazJBblpqREE?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-21T14:30:03.300130+00:00"
   }
 ]
