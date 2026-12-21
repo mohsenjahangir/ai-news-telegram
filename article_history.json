@@ -1,23 +1,5 @@
 [
   {
-    "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
-    "link": "https://machinelearning.apple.com/research/astra-bench",
-    "source": "machinelearning.apple.com",
-    "published": "2026-12-13T03:46:54.296898+00:00"
-  },
-  {
-    "title": "Try your Google AI Ultra plan in eligible coding agents",
-    "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-    "source": "blog.google",
-    "published": "2026-12-13T03:48:06.924495+00:00"
-  },
-  {
-    "title": "How decades of human management research could guide the design of AI agent teams",
-    "link": "https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/",
-    "source": "the-decoder.com",
-    "published": "2026-12-13T11:25:14.900089+00:00"
-  },
-  {
     "title": "OpenAI, Anthropic New Model Code Leaks Put Long-Horizon Reasoning in the Spotlight - BigGo Finance",
     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0ybUFNUWpwMkY1N0J3VGk1V0t0ZXh3cC0wcmhfZ29mQzJ3TkhWY0dkSVFKa0pCVXY1R2VxMUR4azJLZE9uMVlyOFdVUm5rWlMzaFhrcDBZeGhQVkFmSEYyVXl0dzVmRzF4WFZhOGc5UTRrVGdTVXc?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMHlUVzZEQ3hCNkt1MWVXMEdKbWVzUUU2TnZzSklaN0VGMzFkaGdiNEs3elVJVk8yZHMyQlBUNmttS3pvbUlJWkNwOGdTVHV6OXJVX2o4OWFSRTNFOGpPR0tPUGppaktQQnIwQWdDMERhS2RaWW5HOGRfbmVkdlpLTWJyajlNVllOeFVnWC05WVdjRFFJUFQxdG9rakdtS3VES20wSl95RQ?oc=5",
     "source": "news.google.com",
     "published": "2026-12-21T02:28:44.970887+00:00"
+  },
+  {
+    "title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
+    "link": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-21T03:38:31.934401+00:00"
+  },
+  {
+    "title": "Advancing computer use with Ironclad",
+    "link": "https://openai.com/index/advancing-computer-use-with-ironclad",
+    "source": "openai.com",
+    "published": "2026-12-21T03:39:19.701684+00:00"
+  },
+  {
+    "title": "Maybe your AI setup doesn't need a whole team of agents after all",
+    "link": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/",
+    "source": "the-decoder.com",
+    "published": "2026-12-21T03:40:35.057346+00:00"
   }
 ]
