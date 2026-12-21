@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
-    "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
-    "source": "machinelearning.apple.com",
-    "published": "2026-12-13T14:27:44.035368+00:00"
-  },
-  {
-    "title": "GPT-6.3 Astra: OpenAI's new model adds 24-hour mode - DNE Africa",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9kbklqNlNOX0RsREFsSWhmN0wwLXpWWklqWEZZd214ZW9FZmozSXV3SWFYcnVCaE5YQnBxakZ0TTlyWnM4elJnTzR6eW5WT2dtZklkVHBVd1RMU0ZJRHA0Vjc3Vk9vX1ZDZjBsLTE3OA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T14:29:07.439331+00:00"
-  },
-  {
-    "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
-    "link": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
-    "source": "techcrunch.com",
-    "published": "2026-12-13T17:25:33.895662+00:00"
-  },
-  {
     "title": "This is the free, open-source coding agent I use instead of Claude Code - How-To Geek",
     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcU5kYmJXSHdYV1pKQl91VUZud25oY3NCMGEyQmV4UHd2Qjc1dFdycVFiTnp4M0tabE42djhtQThOMTFCbklqUVRYbHBBZm92SEhlNm81UWdaS1Z5ZnVBRWd0bTFkay1jd1U1eDZNc3ZpN0tzN2tUYnd4QkEwY0tiMVE5WHJIa2ZXUk8wdzVmbVNjblExTXM0cHlrVGU?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQczhSY3hya1A5c1o5V2ZNR3RKWDhIbmF1UTZHWkMwVEVpMG9SQVcydXQ1aWxEeWs1bkVGUFlkd1VBdWVPcHh5MWVsSWZaSEpqVkFKNGVrS01GVkVsVHE0VVlTTXE4RUphVTVNVEFXbEE5SXdZb0g2bk9DdE01aGZYWnFDcmo3aUhobHg4VlJUV1FnT09GYzhLY3FKa09OUWJvUnkxbW9CNklIMHFRNnF0RlR0dHdORW9Ya0FBS3p2OFJLdVg2RVE?oc=5",
     "source": "news.google.com",
     "published": "2026-12-21T11:30:57.056597+00:00"
+  },
+  {
+    "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+    "link": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
+    "source": "cnbc.com",
+    "published": "2026-12-21T14:01:52.943277+00:00"
+  },
+  {
+    "title": "Nestlé data breach exposed information of 1 million accounts",
+    "link": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-21T14:03:30.548168+00:00"
+  },
+  {
+    "title": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
+    "link": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+    "source": "marktechpost.com",
+    "published": "2026-12-21T14:06:31.593270+00:00"
   }
 ]
