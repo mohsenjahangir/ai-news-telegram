@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI, Anthropic New Model Code Leaks Put Long-Horizon Reasoning in the Spotlight - BigGo Finance",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0ybUFNUWpwMkY1N0J3VGk1V0t0ZXh3cC0wcmhfZ29mQzJ3TkhWY0dkSVFKa0pCVXY1R2VxMUR4azJLZE9uMVlyOFdVUm5rWlMzaFhrcDBZeGhQVkFmSEYyVXl0dzVmRzF4WFZhOGc5UTRrVGdTVXc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-13T11:26:40.452281+00:00"
-  },
-  {
-    "title": "AWS Bets Formal Logic Can Keep AI Agents in Line",
-    "link": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-13T11:28:06.635030+00:00"
-  },
-  {
-    "title": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models",
-    "link": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
-    "source": "marktechpost.com",
-    "published": "2026-12-13T14:26:18.236067+00:00"
-  },
-  {
     "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
     "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
     "source": "machinelearning.apple.com",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/",
     "source": "the-decoder.com",
     "published": "2026-12-21T03:40:35.057346+00:00"
+  },
+  {
+    "title": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU Physics Simulation",
+    "link": "https://arxiv.org/abs/2609.35639",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-21T11:25:56.618668+00:00"
+  },
+  {
+    "title": "AMPLIFAI: A Multiphase CT Dataset for Benchmarking Clinical Reasoning in LI-RADS Assessment of Liver Lesions",
+    "link": "https://arxiv.org/abs/2608.14778",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-21T11:27:27.416064+00:00"
+  },
+  {
+    "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports - Reuters",
+    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQczhSY3hya1A5c1o5V2ZNR3RKWDhIbmF1UTZHWkMwVEVpMG9SQVcydXQ1aWxEeWs1bkVGUFlkd1VBdWVPcHh5MWVsSWZaSEpqVkFKNGVrS01GVkVsVHE0VVlTTXE4RUphVTVNVEFXbEE5SXdZb0g2bk9DdE01aGZYWnFDcmo3aUhobHg4VlJUV1FnT09GYzhLY3FKa09OUWJvUnkxbW9CNklIMHFRNnF0RlR0dHdORW9Ya0FBS3p2OFJLdVg2RVE?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-21T11:30:57.056597+00:00"
   }
 ]
