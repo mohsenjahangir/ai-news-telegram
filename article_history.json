@@ -1,23 +1,5 @@
 [
   {
-    "title": "‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes",
-    "link": "https://www.theguardian.com/lifeandstyle/2026/dec/14/paris-hilton-sexually-explicit-deepfakes",
-    "source": "theguardian.com",
-    "published": "2026-12-14T14:27:29.609447+00:00"
-  },
-  {
-    "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
-    "link": "https://arxiv.org/abs/2612.18117",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-14T14:29:26.951059+00:00"
-  },
-  {
-    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-    "link": "https://openai.com/index/norad-tracks-santa-2026",
-    "source": "openai.com",
-    "published": "2026-12-14T17:29:02.106730+00:00"
-  },
-  {
     "title": "MedRealMM: A Real-World Multimodal Benchmark for Chinese Online Medical Consultation",
     "link": "https://arxiv.org/abs/2607.09142",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNM1QyTzUwVzF3Z1BRaGpkWGo3bzBndFBFSElGQmpCU2ZPdGNsWmt2M3VOWTJHU04zd08zTWhKY2xESEptYTUxb24yMkp6czEwYTNpUUpnMk5EOUVLSlpVbExfVld3dkYyX1dGdXU1ZGExdVFmTTY5bXNISW8yLXV3S2s0d2NQR0dN?oc=5",
     "source": "news.google.com",
     "published": "2026-12-22T05:59:49.345292+00:00"
+  },
+  {
+    "title": "How Do We Cross the Boundary of Human Knowledge? SkillBuffBench, a Benchmark for Skill-Augmented AI Agents",
+    "link": "https://arxiv.org/abs/2611.22017",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T11:27:40.910401+00:00"
+  },
+  {
+    "title": "FrontierAnimation: Benchmarking the Limits of Coding Agents on Complex 2D and 3D Animation Tasks",
+    "link": "https://arxiv.org/abs/2612.33372",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T11:30:26.243476+00:00"
+  },
+  {
+    "title": "Surge-RSI: Benchmarking Frontier Models as Post-Training Researchers",
+    "link": "https://arxiv.org/abs/2612.32598",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T11:33:40.564160+00:00"
   }
 ]
