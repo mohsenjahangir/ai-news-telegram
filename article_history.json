@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-    "link": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-    "source": "techcrunch.com",
-    "published": "2026-12-15T02:27:17.156430+00:00"
-  },
-  {
-    "title": "OpenAI launches Skydive to let ChatGPT control computers via live video",
-    "link": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
-    "source": "the-decoder.com",
-    "published": "2026-12-15T02:29:21.078583+00:00"
-  },
-  {
-    "title": "Can MLLMs Critique Like Humans? Evaluating Open-Ended Aesthetic Reasoning in Multimodal Large Language Models",
-    "link": "https://arxiv.org/abs/2606.29689",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T09:49:19.500546+00:00"
-  },
-  {
     "title": "Dangerous AI incident could be weeks away, warns PM",
     "link": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
@@ -1198,5 +1180,23 @@
     "link": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
     "source": "techcrunch.com",
     "published": "2026-12-22T17:31:56.400412+00:00"
+  },
+  {
+    "title": "Google Begins Rolling Out Gemini Helium Across Workspace - UC Today",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aeDhvTENOTjktUk5GbGpJX0NnREZQeW1UMzFqTUdWOWJWZ2JRQzQ3ejFob21FRUJ3eVI2TXZONFVicnZvYkR3ejZfbXY3NUkzdXFsQTEyeEhqZXJ6VUNfNVpZLWRSR1p5VkNlWjZhamtoaUNlYWc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T20:26:25.107974+00:00"
+  },
+  {
+    "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+    "link": "https://arxiv.org/abs/2612.34691",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T20:28:52.674601+00:00"
+  },
+  {
+    "title": "TaoD2C-Bench: Benchmarking MLLMs for Industrial UI Code Generation Beyond Visual Fidelity",
+    "link": "https://arxiv.org/abs/2610.10374",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T20:31:20.286870+00:00"
   }
 ]
