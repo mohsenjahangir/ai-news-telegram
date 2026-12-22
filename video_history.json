@@ -138,5 +138,10 @@
     "asset": "the-decoder.com/wp-content/uploads/2026/12/opus_56_puzzle_demo.mp4",
     "article": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning",
     "used": "2026-12-21T23:25:29.033839+00:00"
+  },
+  {
+    "asset": "static.simonwillison.net/static/2026/opus-5.6-sfo.mp4",
+    "article": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+    "used": "2026-12-22T00:08:56.744776+00:00"
   }
 ]

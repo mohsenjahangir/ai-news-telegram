@@ -1,23 +1,5 @@
 [
   {
-    "title": "QUICK TAKE | GPT-6.3 Astra: Seven Things to Know About OpenAI’s New AI Model - Open Magazine",
-    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnZBQXNvZDd3b0xoQzQxSUZzd1NuREdlM2NrTXk3M19nSk13YkxoYlBxQzVFbjJCT3hxQmZYcTF4MG4wX2wtOEhwZUktMWMtcGtIbTh3VUxuYVljcDFkdVNrMUYycEJqMTM1b2JWQkktbDlGbjFkX1FFZjRqWUxYTkhLdldueF9Sek14OFRrR0twelBqMWRIMGU5c0hFTWg5VXdxRDVUOE5heEwtZUNZ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-14T02:29:50.853133+00:00"
-  },
-  {
-    "title": "Instinct brings its AI agent to Google Messages with RCS support",
-    "link": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
-    "source": "techcrunch.com",
-    "published": "2026-12-14T02:31:07.528272+00:00"
-  },
-  {
-    "title": "GenByCode: Can Coding Agents Do the Job of Image Generation Models?",
-    "link": "https://arxiv.org/abs/2612.18142",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-14T11:24:46.500178+00:00"
-  },
-  {
     "title": "LAST: Leveraging Tools as Hints to Enhance Spatial Reasoning for Multimodal Large Language Models",
     "link": "https://arxiv.org/abs/2604.09712",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
     "published": "2026-12-21T23:29:19.734138+00:00"
+  },
+  {
+    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+    "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+    "source": "simonwillison.net",
+    "published": "2026-12-22T00:08:56.743485+00:00"
+  },
+  {
+    "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
+    "link": "https://arxiv.org/abs/2612.29452",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T00:11:18.332372+00:00"
+  },
+  {
+    "title": "Claude Sonnet 5.6: Price, Benchmarks and Who Gets It - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1aQ2ZpZHBYcnlSdGVIMW9jeGdGRlZ4M2N0d1NEOEZPdEQzeUlQUk9ndjBuSDZRbXZmSW9adjY4a1k2TGdISFhnSWNIS1owMEk?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T00:13:18.086522+00:00"
   }
 ]
