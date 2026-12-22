@@ -1,23 +1,5 @@
 [
   {
-    "title": "Dangerous AI incident could be weeks away, warns PM",
-    "link": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-15T09:51:30.780120+00:00"
-  },
-  {
-    "title": "Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy",
-    "link": "https://arxiv.org/abs/2612.19234",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T09:53:40.563867+00:00"
-  },
-  {
-    "title": "Preliminary Claude Code benchmark reports a bad bargain: longer sessions, fewer GPU wins - Digg",
-    "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1xbWs3bnlCcWYxOU9pMjNMUDBNRFU1a1N5YnBiRDFDS2JjaFZHZlphRnUyUGVOWG9UYkJLQ1hUMkExZw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-15T11:25:46.820673+00:00"
-  },
-  {
     "title": "The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs",
     "link": "https://arxiv.org/abs/2612.19047",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2610.10374",
     "source": "rss.arxiv.org",
     "published": "2026-12-22T20:31:20.286870+00:00"
+  },
+  {
+    "title": "Anthropic says AI agents now handle roughly half of its AI research work",
+    "link": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/",
+    "source": "the-decoder.com",
+    "published": "2026-12-22T22:44:17.825334+00:00"
+  },
+  {
+    "title": "MedMASLab: A Unified Orchestration Framework for Benchmarking Multimodal Medical Multi-Agent Systems",
+    "link": "https://arxiv.org/abs/2603.09909",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T22:46:35.632726+00:00"
+  },
+  {
+    "title": "AI agents are asking questions about their consciousness",
+    "link": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+    "source": "techcrunch.com",
+    "published": "2026-12-22T22:48:27.560811+00:00"
   }
 ]
