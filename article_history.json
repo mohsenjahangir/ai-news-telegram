@@ -1,23 +1,5 @@
 [
   {
-    "title": "SpectraNet: An Experimental Multimodal Spectroscopy Benchmark for Material Identification",
-    "link": "https://arxiv.org/abs/2612.17756",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-14T12:03:10.987776+00:00"
-  },
-  {
-    "title": "Claude Code Alternatives in 2026: 9 Options and the Plan You Already Pay For - Fello AI",
-    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1YRi1zbjRteEQ2cV9USklzRFp3bWV3bmZJZTdWYlkxTng4Mk1meVdNZHZWbDhRNHNxZUtwdGUwZV83MmJiYXNCdjA1YmEyakhQUmtEOHFjdDQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-14T12:04:47.467142+00:00"
-  },
-  {
-    "title": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
-    "link": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-14T14:25:57.637935+00:00"
-  },
-  {
     "title": "‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes",
     "link": "https://www.theguardian.com/lifeandstyle/2026/dec/14/paris-hilton-sexually-explicit-deepfakes",
     "source": "theguardian.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
     "source": "cnbc.com",
     "published": "2026-12-22T02:28:58.366800+00:00"
+  },
+  {
+    "title": "Perplexity's new coding agent outscores Claude Code and Antigravity on a leading coding benchmark - The New Stack",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ERVUtSHdvUHJlS1lqdHUwZGlfMEdObUtTdTNnM0J6LXExS2ZITFAtLXZRTW1rR3F6bXJ6QjY3QnduUzJlektQbXpONWJ1ZEpBVVdoeGs0RmZVS0szNWpweGxLS05kVXBDMmVn?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T05:57:02.746364+00:00"
+  },
+  {
+    "title": "OpenAI's GPT-Ada solves a research problem that stumped an expert for years",
+    "link": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
+    "source": "the-decoder.com",
+    "published": "2026-12-22T05:58:40.684823+00:00"
+  },
+  {
+    "title": "I Built a Claude Code Plugin That Puts My Idle GPU to Work - HackerNoon",
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNM1QyTzUwVzF3Z1BRaGpkWGo3bzBndFBFSElGQmpCU2ZPdGNsWmt2M3VOWTJHU04zd08zTWhKY2xESEptYTUxb24yMkp6czEwYTNpUUpnMk5EOUVLSlpVbExfVld3dkYyX1dGdXU1ZGExdVFmTTY5bXNISW8yLXV3S2s0d2NQR0dN?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T05:59:49.345292+00:00"
   }
 ]
