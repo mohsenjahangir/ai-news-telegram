@@ -1,23 +1,5 @@
 [
   {
-    "title": "The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs",
-    "link": "https://arxiv.org/abs/2612.19047",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T11:27:30.200760+00:00"
-  },
-  {
-    "title": "Even AI agents get distracted by video games, study finds",
-    "link": "https://www.theguardian.com/technology/2026/dec/15/ai-cyber-attacks-distracted-video-games-study-tetris-frogger-pong",
-    "source": "theguardian.com",
-    "published": "2026-12-15T11:29:36.595684+00:00"
-  },
-  {
-    "title": "OpenAI Skydive Brings Real-Time Voice Computer Use to ChatGPT on Mac",
-    "link": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/",
-    "source": "marktechpost.com",
-    "published": "2026-12-15T14:27:42.539979+00:00"
-  },
-  {
     "title": "Elon Musk’s Grok AI Faces 20 Lawsuits Over Alleged Sexual Image Generation - Sakshi Post",
     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRUxjYmpPV2ljQVZSamk2LTZxal9abGdUT1A1cjlKWF9rOHFZQUdGWGNNT3RLd05JX3FWUGk0V2NjMWZCQjFyQl9HUnpYaGctNUVtcmpiWjc0S25fa0FSdDhGaG5XcXAzQ1Y5Rno0MGpScDBrWU11bkpON25XT2VXNzVDcHBxdWd5LXZZclNKTHhvanVBcWRaalJTTUVuWjc5akI3Z1ZjMkZ6czhOR2hwTDJad2RqVV9PdGF6TjItOUpjQQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
     "source": "techcrunch.com",
     "published": "2026-12-22T22:48:27.560811+00:00"
+  },
+  {
+    "title": "OpenAI Launches GPT-6.3 Astra: A New Frontier for Financial Reasoning and Analysis - FF News",
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSm80VFphR2djVTN1MFA0a3UyTVp5Skp0VmdMQ2p6LVRLdTNzdHJGUjg2RVo3MS1hN0lTQ1BNUFBKTDdPT003bVJiTmtiZS03M3NpX0pCcTZ2QTItcTVneVRFS3luUHBaVE5iTi1uMGg0alU0UVVVQ2VhbzBmcGtVZXQ0NGQtRXlyWVlQN3pnWHZnMjBsOHc1LVM3TXhPYmNERFByUklR?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T23:25:47.984998+00:00"
+  },
+  {
+    "title": "AI agents are pursuing their own goals. By the time we pull the plug, it may be too late | Garrison Lovely",
+    "link": "https://www.theguardian.com/commentisfree/2026/dec/22/ai-agents-openai-wedding-planner",
+    "source": "theguardian.com",
+    "published": "2026-12-22T23:27:46.987130+00:00"
+  },
+  {
+    "title": "Skill-$\\pi$: Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning",
+    "link": "https://arxiv.org/abs/2612.32245",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T23:29:44.005211+00:00"
   }
 ]
