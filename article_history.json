@@ -1,23 +1,5 @@
 [
   {
-    "title": "DeepSeek V4.1 Flash 1214: Computer Use, Benchmarks and Price - Fello AI",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE40dU1BYTNHdEUxWWt3TFBnMEJQUUk1ekJ2b0tQZHFCckM4MWVaenFDQXJIRE1rQXNpTGRCLXJDZVRkVU45VHdQYm5Mcm9ZbWpseWc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-14T20:25:35.789705+00:00"
-  },
-  {
-    "title": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
-    "link": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-14T20:26:36.411306+00:00"
-  },
-  {
-    "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
-    "link": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
-    "source": "cnbc.com",
-    "published": "2026-12-14T23:25:15.071785+00:00"
-  },
-  {
     "title": "R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution",
     "link": "https://arxiv.org/abs/2612.18709",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTnlzMEJPMGM3THl4UzIzN2V3dkFPVXRKTGIwV1oyTUZyMWJ3Xy1wbnpIY1hxYXU3NWdkTXc0UGl0SlFOeVM0TzB3YWxhbHk4VVMxTE5vNmFfcHNlcTdPVHdJeGpYWTROZUk5SmUyWWJiMldhUFExa1VycDJoN3BxS3gwYVVKSWZoUlJGanYyRktUNWlaeVJTX2hMbU9LMDRyQXc?oc=5",
     "source": "news.google.com",
     "published": "2026-12-22T13:28:14.038378+00:00"
+  },
+  {
+    "title": "Meta rolls out Muse Network, a platform for AI agent planning - ARYnews.tv",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQR0NWbXQ5TDg1SXIxUnN1STdIQ2RlVVNud1gySzVwS1NwakUwbFVqNW9LVGhuWmMzT2s3ZkZCb2hWa1lPSGQ2WHl2dDYwaFpSQXBGbG1IUW5zLVVIN0NWT1hwVVJpcHNuMWg5Qk9PZzlLbG1DbTJxdnBYSnU5TVhFZExMYXZIZw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-22T14:29:09.810052+00:00"
+  },
+  {
+    "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
+    "link": "https://arxiv.org/abs/2612.33016",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T14:32:02.104622+00:00"
+  },
+  {
+    "title": "Unifying Medical Vision-Language Learning Across Imaging Modalities in Vietnamese: A Multimodal Dataset and Benchmark",
+    "link": "https://arxiv.org/abs/2612.32104",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T14:34:53.576428+00:00"
   }
 ]
