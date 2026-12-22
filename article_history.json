@@ -1,23 +1,5 @@
 [
   {
-    "title": "LAST: Leveraging Tools as Hints to Enhance Spatial Reasoning for Multimodal Large Language Models",
-    "link": "https://arxiv.org/abs/2604.09712",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-14T11:25:50.601119+00:00"
-  },
-  {
-    "title": "ReFigBench: Benchmarking Scientific Figure Reconstruction as Editable PowerPoint Artifacts",
-    "link": "https://arxiv.org/abs/2609.18844",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-14T11:26:45.722717+00:00"
-  },
-  {
-    "title": "OpenAI rolls out GPT-6.3 Astra to ChatGPT Edu - EdTech Innovation Hub",
-    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPenplM0ZOUHlUbXVZbnd2bTZ5dVJaUlV0Qy1SdWY3UF95WThISEc1NDR0bUxDTW5ZU05KZTROV2ZlTGhFSmV4SE5KMmE2WGE0ajlWUHZsX1JwcVJhaEdsVlZESXdtRVQ4M25IWjlNeDk3LUE1QmNySjM4WXlLOHcwRW5VNk9TUGFXdUxtQTBB?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-14T12:01:34.714019+00:00"
-  },
-  {
     "title": "SpectraNet: An Experimental Multimodal Spectroscopy Benchmark for Material Identification",
     "link": "https://arxiv.org/abs/2612.17756",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1aQ2ZpZHBYcnlSdGVIMW9jeGdGRlZ4M2N0d1NEOEZPdEQzeUlQUk9ndjBuSDZRbXZmSW9adjY4a1k2TGdISFhnSWNIS1owMEk?oc=5",
     "source": "news.google.com",
     "published": "2026-12-22T00:13:18.086522+00:00"
+  },
+  {
+    "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+    "link": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+    "source": "techcrunch.com",
+    "published": "2026-12-22T02:26:47.017205+00:00"
+  },
+  {
+    "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
+    "link": "https://arxiv.org/abs/2612.29884",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-22T02:27:54.486674+00:00"
+  },
+  {
+    "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+    "link": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
+    "source": "cnbc.com",
+    "published": "2026-12-22T02:28:58.366800+00:00"
   }
 ]

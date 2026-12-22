@@ -1,7 +1,4 @@
 [
-  "techcrunch.com",
-  "spectrum.ieee.org",
-  "theverge.com",
   "cnbc.com",
   "rss.arxiv.org",
   "news.google.com",
@@ -10,5 +7,8 @@
   "feeds.bbci.co.uk",
   "simonwillison.net",
   "rss.arxiv.org",
-  "news.google.com"
+  "news.google.com",
+  "techcrunch.com",
+  "rss.arxiv.org",
+  "cnbc.com"
 ]
