@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI rolls out new feature to allows users to control computer by voice - CNBC",
-    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQM3k5U3dnWjkzZEZGdXFoUmlZQ2ptUzhMY3ZJdmZmaU42LU9XcldyYWVDWDN4c0RaanJremtJTVRjaU5vTnA0dE92UHlTY0VXVnRzbDRVRVl4bUlMRzJDWE5HeDFyLXRlLVZRb0VHRE55M2FFa3BPcVZzTmJiSURsUVVQYmFYSk9lQnY0M1JfYVZvOFhIbmNSY01iNzVPZ3VpVG1hQjBqZUJBMFhWY0xveGtrQWwzTGc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-16T14:27:48.166006+00:00"
-  },
-  {
-    "title": "Four states sue US and Chinese AI giants in demand for safety oversight",
-    "link": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
-    "source": "theguardian.com",
-    "published": "2026-12-16T14:29:53.951739+00:00"
-  },
-  {
-    "title": "The Solution to AI Slop Code May Be Formal Verification",
-    "link": "https://spectrum.ieee.org/formal-verification-code",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-16T16:40:24.905837+00:00"
-  },
-  {
     "title": "Fast Decisions Like Jev: Dissecting System One Modeling for Multimodal Medical Reasoning",
     "link": "https://arxiv.org/abs/2612.23041",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
     "source": "theverge.com",
     "published": "2026-12-23T20:31:30.645663+00:00"
+  },
+  {
+    "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+    "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+    "source": "techcrunch.com",
+    "published": "2026-12-23T22:31:11.782883+00:00"
+  },
+  {
+    "title": "Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get",
+    "link": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+    "source": "the-decoder.com",
+    "published": "2026-12-23T22:32:46.412187+00:00"
+  },
+  {
+    "title": "Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated",
+    "link": "https://arxiv.org/abs/2612.36092",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T22:33:49.810559+00:00"
   }
 ]
