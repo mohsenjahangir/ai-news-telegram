@@ -1,23 +1,5 @@
 [
   {
-    "title": "Elon Musk’s Grok AI Faces 20 Lawsuits Over Alleged Sexual Image Generation - Sakshi Post",
-    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRUxjYmpPV2ljQVZSamk2LTZxal9abGdUT1A1cjlKWF9rOHFZQUdGWGNNT3RLd05JX3FWUGk0V2NjMWZCQjFyQl9HUnpYaGctNUVtcmpiWjc0S25fa0FSdDhGaG5XcXAzQ1Y5Rno0MGpScDBrWU11bkpON25XT2VXNzVDcHBxdWd5LXZZclNKTHhvanVBcWRaalJTTUVuWjc5akI3Z1ZjMkZ6czhOR2hwTDJad2RqVV9PdGF6TjItOUpjQQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-15T14:29:51.380988+00:00"
-  },
-  {
-    "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
-    "link": "https://arxiv.org/abs/2612.22551",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T14:31:55.998773+00:00"
-  },
-  {
-    "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
-    "link": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
-    "source": "techcrunch.com",
-    "published": "2026-12-15T17:25:51.166239+00:00"
-  },
-  {
     "title": "PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature",
     "link": "https://arxiv.org/abs/2510.10909",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.32245",
     "source": "rss.arxiv.org",
     "published": "2026-12-22T23:29:44.005211+00:00"
+  },
+  {
+    "title": "DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use",
+    "link": "https://arxiv.org/abs/2612.32416",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T02:25:07.244977+00:00"
+  },
+  {
+    "title": "Questions as Codes: Correcting Multimodal Reasoning at Test Time",
+    "link": "https://arxiv.org/abs/2612.32278",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T02:26:36.041020+00:00"
+  },
+  {
+    "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+    "link": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+    "source": "techcrunch.com",
+    "published": "2026-12-23T02:27:59.631595+00:00"
   }
 ]
