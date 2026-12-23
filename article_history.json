@@ -1,23 +1,5 @@
 [
   {
-    "title": "Fast Decisions Like Jev: Dissecting System One Modeling for Multimodal Medical Reasoning",
-    "link": "https://arxiv.org/abs/2612.23041",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T16:42:57.430863+00:00"
-  },
-  {
-    "title": "Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach",
-    "link": "https://arxiv.org/abs/2612.23640",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T16:45:32.773920+00:00"
-  },
-  {
-    "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns",
-    "link": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
-    "source": "cnbc.com",
-    "published": "2026-12-16T17:25:10.835175+00:00"
-  },
-  {
     "title": "Google rolls out Gemini agent across apps for consumers - The Paypers",
     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPazlDcHNHZ3ZrVFdxZXhDRVFZY0VEdVAtSzJEOHoxYmE3S3ZudkE3SUlVcUhoYjZYS3h5VXJDMWxfQmdBRlNxeUluUG1hSFF0em96a2p1eFBzS2VOMDhETk50MG9FNzNnNW1Ic1p1RzFqUFJMYUkxeDIzSmRmaXJyQmRfWHlGYVU?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.36092",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T22:33:49.810559+00:00"
+  },
+  {
+    "title": "I use these 5 Claude Code skills to make vibe-coded apps look less vibe-coded - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdjZWdnNFMU9rd1JSZkxaWWpvb1FyME1FaUJuaFdCSzFSZFJTTnRrX0NKWWJ1WXhkTUtKWVRQRkl5Ml9KOUJaTWF4Ty05UHZrek5GaW9XcE1JZ1Q5MFVfT2dsd3NiZENGMlZvWG5NbnVnUjRBWG5sQkVDNll5d3dqY0lxYw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-23T23:25:13.787436+00:00"
+  },
+  {
+    "title": "CFR-bench: A benchmark for evaluating large language models on complex code reasoning",
+    "link": "https://arxiv.org/abs/2612.36165",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T23:26:52.771697+00:00"
+  },
+  {
+    "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+    "link": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-23T23:28:07.284042+00:00"
   }
 ]
