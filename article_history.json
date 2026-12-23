@@ -1,23 +1,5 @@
 [
   {
-    "title": "Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents",
-    "link": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
-    "source": "marktechpost.com",
-    "published": "2026-12-16T02:29:17.015123+00:00"
-  },
-  {
-    "title": "The Origins of Stochasticity: Comprehensive Investigations on Uncertainty Quantification for Large Language Models",
-    "link": "https://arxiv.org/abs/2606.22792",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T02:31:37.126474+00:00"
-  },
-  {
-    "title": "AI agents are running into a busywork problem",
-    "link": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
-    "source": "techcrunch.com",
-    "published": "2026-12-16T05:32:04.736180+00:00"
-  },
-  {
     "title": "Anthropic Adds Voice Conversations to Claude Code - TradingView",
     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcUdnMVpzcW5Wbkh0OHZsX2M4ZFQwckNJRF96YS14cHh5TV91bVUtQ0c3QkpQSE1DN0FyV2JIeFpzS1BEZWdrNXQwdUZvbTZCalRHZzNEMUFUazhUTUpGUHYxVWVWeDc5cGcyd1haU1ktMTIwNUVtNVhoZW1lQ0ZmNkZDRkNLVWhqQ3NnbVBrODkxVU8zbVZUQmFpMjZlTlh4RkQ0NWN1YzFva09BSTNrZVVn?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.37731",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T13:06:03.063746+00:00"
+  },
+  {
+    "title": "Google DeepMind brings real-time security oversight to AI agents in Antigravity and Gemini - OpenTools",
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWFVxYms0RUl3bG8wVnFuODQzclRiU0dvSHByTnVPN1lqSF9wVG4wWHR3elYwdHBidXpfUkg1OXl2Z2F4eEVOeExuQUdLMGFhdmNpdnVrdUZRMEpEX1pqTmlsMmxlaEhrTGhna3lVOC1IV1gwX21YQzRGSlNkaVljMTc4cklodkE?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-23T14:26:04.362107+00:00"
+  },
+  {
+    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+    "link": "https://arxiv.org/abs/2612.35593",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T14:28:05.399498+00:00"
+  },
+  {
+    "title": "SLVR: Structured Latent Visual Reasoning via Human-like Reasoning Flows",
+    "link": "https://arxiv.org/abs/2610.10563",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T14:29:54.142059+00:00"
   }
 ]
