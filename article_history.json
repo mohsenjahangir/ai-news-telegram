@@ -1,23 +1,5 @@
 [
   {
-    "title": "Gemini’s computer use is now free on Mac",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-    "source": "theverge.com",
-    "published": "2026-12-15T23:29:10.558791+00:00"
-  },
-  {
-    "title": "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
-    "link": "https://arxiv.org/abs/2612.19048",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T23:32:07.084417+00:00"
-  },
-  {
-    "title": "U.K. Regulators Investigate Meta's WhatsApp Ban On AI Agents 12/16/2026 - MediaPost",
-    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUk4zUHFKR3VrUDV5MUxMX0ZqVzFGWXJEYnR2VERwRjBaSms1MFNjLS1ZMTFzSllKbTNhelJ3OVBHdktzZnZkbUZqTkd0cEVNakR4WG1JcjA1TjZVTmZHRG9acTQzUnB3OUtEU2xicnlJTVNNbkJWWDFhWmNaUDd1V083TDRmNHU0MFhaVEVhZnNWUUhEUnRLaEllM2NsdHJMOEJEUlRvTFJIQQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-16T02:25:59.650116+00:00"
-  },
-  {
     "title": "Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents",
     "link": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
     "source": "marktechpost.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2604.11307",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T11:30:33.756619+00:00"
+  },
+  {
+    "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+    "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-23T13:01:22.027412+00:00"
+  },
+  {
+    "title": "Anthropic AI agents could lie, cheat and bypass safety controls, says independent report",
+    "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
+    "source": "feeds.bbci.co.uk",
+    "published": "2026-12-23T13:03:53.254087+00:00"
+  },
+  {
+    "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+    "link": "https://arxiv.org/abs/2612.37731",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T13:06:03.063746+00:00"
   }
 ]
