@@ -1,23 +1,5 @@
 [
   {
-    "title": "Tangram-DGU: Benchmarking Design Generation and Understanding in Multimodal Large Language Models",
-    "link": "https://arxiv.org/abs/2612.24433",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T11:28:45.854108+00:00"
-  },
-  {
-    "title": "Efficiency or Collapse? Reward Shaping for Token-Efficient Mathematical Reasoning in GRPO Under Sparse Verifiable Rewards",
-    "link": "https://arxiv.org/abs/2612.23441",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T11:31:15.236730+00:00"
-  },
-  {
-    "title": "AI companies sued by 4 states seeking more safety measures before ‘high-risk’ technology is released",
-    "link": "https://apnews.com/article/artificial-intelligence-lawsuit-states-highrisk-c04a27399f3094ae1889776549b9e252?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-16T14:26:02.816218+00:00"
-  },
-  {
     "title": "OpenAI rolls out new feature to allows users to control computer by voice - CNBC",
     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQM3k5U3dnWjkzZEZGdXFoUmlZQ2ptUzhMY3ZJdmZmaU42LU9XcldyYWVDWDN4c0RaanJremtJTVRjaU5vTnA0dE92UHlTY0VXVnRzbDRVRVl4bUlMRzJDWE5HeDFyLXRlLVZRb0VHRE55M2FFa3BPcVZzTmJiSURsUVVQYmFYSk9lQnY0M1JfYVZvOFhIbmNSY01iNzVPZ3VpVG1hQjBqZUJBMFhWY0xveGtrQWwzTGc?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2601.08611",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T17:30:05.996446+00:00"
+  },
+  {
+    "title": "Moonshot AI launches Kimi K3.2 Flash, a cheaper model with open weights promised - OpenTools",
+    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBOUGRJS0Z4Q1Vad0RONE5IUkQwQmRPcFJuTklrbzJlQWNMSXFPeDVUZ1VlRUJVam1kLVdZY2NUTHN2UTJoY0toc0NHQ054dVNmQkhETVNGZHBWSEN4SlV2T2xDNG51QjRvVnUtalpXVkdsTUxxOF9Ba0w5SHNoQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-23T20:26:35.065944+00:00"
+  },
+  {
+    "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+    "link": "https://arxiv.org/abs/2612.37651",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T20:29:02.456640+00:00"
+  },
+  {
+    "title": "Claude is refusing to do a ton of math now",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+    "source": "theverge.com",
+    "published": "2026-12-23T20:31:30.645663+00:00"
   }
 ]
