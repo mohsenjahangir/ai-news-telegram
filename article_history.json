@@ -1,23 +1,5 @@
 [
   {
-    "title": "ChatGPT’s new feature lets users control computer with their voice - Modern Ghana",
-    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zb0JRdGVPYTZ2Wm1ZanJPZGJpeDBnbmdFbm9WZldtVVpyNlRXSGxMRUpvbnNfaXZSRDBScUV3ODlsN2QxdTNUV05LM3Z3T1B5OXJ4Y2ZFTU1fb3Ffc00w0gFcQVVfeXFMTmZUd2sxQnd1X0J4T191MDVPRXdteDcySjFpZHVpSmtlcmk2ZEVhZk85LTFTT29rRVRiS2N0a1ROVm12eHJSWEFpSnNRczJnXzFDc3k1akN0YVVIWDQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-15T20:28:31.197131+00:00"
-  },
-  {
-    "title": "Multimodal Latent Reasoning via Predictive Embeddings",
-    "link": "https://arxiv.org/abs/2604.08065",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T20:30:21.452398+00:00"
-  },
-  {
-    "title": "A new kind of cyberattack is targeting coding agents",
-    "link": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
-    "source": "techcrunch.com",
-    "published": "2026-12-15T23:26:19.581953+00:00"
-  },
-  {
     "title": "Gemini’s computer use is now free on Mac",
     "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
     "source": "theverge.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.33417",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T04:36:23.898411+00:00"
+  },
+  {
+    "title": "Grok Imagine Video Generation: 20+ Prompts, Video 1.5 Specs and Pricing - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KYWd2cGpKLUVReWhBRDkteU83YmRIMkZ4TDZrbE9GUE9WRUxPNzFNWGZfQ09XTGh1ZU0zY0xqWXdwYVpXcmVoUzU3SFEyTWxucFpfNE1odW9NRERZRmdV?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-23T11:26:00.252975+00:00"
+  },
+  {
+    "title": "AutoResearchBench: Benchmarking AI Agents on Complex Scientific Literature Discovery",
+    "link": "https://arxiv.org/abs/2604.25256",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T11:28:25.113210+00:00"
+  },
+  {
+    "title": "PaperScope: A Multi-Modal Multi-Document Benchmark for Agentic Deep Research Across Massive Scientific Papers",
+    "link": "https://arxiv.org/abs/2604.11307",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T11:30:33.756619+00:00"
   }
 ]
