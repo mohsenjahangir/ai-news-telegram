@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic Adds Voice Conversations to Claude Code - TradingView",
-    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcUdnMVpzcW5Wbkh0OHZsX2M4ZFQwckNJRF96YS14cHh5TV91bVUtQ0c3QkpQSE1DN0FyV2JIeFpzS1BEZWdrNXQwdUZvbTZCalRHZzNEMUFUazhUTUpGUHYxVWVWeDc5cGcyd1haU1ktMTIwNUVtNVhoZW1lQ0ZmNkZDRkNLVWhqQ3NnbVBrODkxVU8zbVZUQmFpMjZlTlh4RkQ0NWN1YzFva09BSTNrZVVn?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-16T05:33:32.961272+00:00"
-  },
-  {
-    "title": "Muse AI now has a Windows app",
-    "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-    "source": "theverge.com",
-    "published": "2026-12-16T05:35:33.073526+00:00"
-  },
-  {
-    "title": "Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems",
-    "link": "https://arxiv.org/abs/2612.24283",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T11:26:16.327744+00:00"
-  },
-  {
     "title": "Tangram-DGU: Benchmarking Design Generation and Understanding in Multimodal Large Language Models",
     "link": "https://arxiv.org/abs/2612.24433",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2610.10563",
     "source": "rss.arxiv.org",
     "published": "2026-12-23T14:29:54.142059+00:00"
+  },
+  {
+    "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+    "link": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "source": "techcrunch.com",
+    "published": "2026-12-23T17:26:05.757436+00:00"
+  },
+  {
+    "title": "Google Creative Lab open-sources eight skills that teach AI agents music theory and browser audio",
+    "link": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
+    "source": "the-decoder.com",
+    "published": "2026-12-23T17:28:03.609781+00:00"
+  },
+  {
+    "title": "VeriTaS: The First Dynamic Benchmark for Multimodal Automated Fact-Checking",
+    "link": "https://arxiv.org/abs/2601.08611",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T17:30:05.996446+00:00"
   }
 ]
