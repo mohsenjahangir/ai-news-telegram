@@ -1,23 +1,5 @@
 [
   {
-    "title": "PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature",
-    "link": "https://arxiv.org/abs/2510.10909",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-15T17:28:07.944129+00:00"
-  },
-  {
-    "title": "Chinese Startup Builds AI Micro-Models for 2G Phones, Small Robots",
-    "link": "https://spectrum.ieee.org/tiny-ai-models-china-startup",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-15T17:30:23.025927+00:00"
-  },
-  {
-    "title": "Google opens background Computer Use to free Gemini Mac users",
-    "link": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/",
-    "source": "the-decoder.com",
-    "published": "2026-12-15T20:26:42.605911+00:00"
-  },
-  {
     "title": "ChatGPT’s new feature lets users control computer with their voice - Modern Ghana",
     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zb0JRdGVPYTZ2Wm1ZanJPZGJpeDBnbmdFbm9WZldtVVpyNlRXSGxMRUpvbnNfaXZSRDBScUV3ODlsN2QxdTNUV05LM3Z3T1B5OXJ4Y2ZFTU1fb3Ffc00w0gFcQVVfeXFMTmZUd2sxQnd1X0J4T191MDVPRXdteDcySjFpZHVpSmtlcmk2ZEVhZk85LTFTT29rRVRiS2N0a1ROVm12eHJSWEFpSnNRczJnXzFDc3k1akN0YVVIWDQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
     "source": "techcrunch.com",
     "published": "2026-12-23T02:27:59.631595+00:00"
+  },
+  {
+    "title": "VS Code Gets New Claude Models with Major Gains in Computer Use - Visual Studio Magazine",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNREZsUnBVQVdyTk1rU3lEMkszQ0NEc2lZTjVXTzZfZzhOTkg0dkUzck1PVnRSMVlPNWdya0IyOG03azFQLXRuTmRlSzRQaW5ad0VxQ2piWUVua3prM0U5LUNWalhuRjgtLTYzZTBwYXctckFjeTJoRnF2N20zOElHanFOb0ZKZU5DVy1vLS04T1ByUkJEeGlqTWRQUHJOYWN3dHJIeURQWXRzMVN0bjFtTWpkX0FPQTdUN011R0pR?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-23T04:31:02.331003+00:00"
+  },
+  {
+    "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+    "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+    "source": "theguardian.com",
+    "published": "2026-12-23T04:33:40.647239+00:00"
+  },
+  {
+    "title": "DeepVisualMath: Comprehensive Evaluation of Visual Mathematical Reasoning in Large Multimodal Models",
+    "link": "https://arxiv.org/abs/2612.33417",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-23T04:36:23.898411+00:00"
   }
 ]
