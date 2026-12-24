@@ -1,23 +1,5 @@
 [
   {
-    "title": "Google launches Gemini Live 1 and Live Duplex 1 for real-time voice AI - Business Upturn",
-    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMHVhakxWdDlfRFdIaTNaQ193dDJ0VkVtTm9ZTnVrUkc0Wms1cUZXSnEwQVlBcDdyeTZJSTJ5S3FlQ3dNckhlbXNveFh6dUo2d1M5Y0k5VzdoNHRPWWNZNUxzbXNCWjhJOXFGOUk1eEdtZURQSkNPY084dWtTaUtsRkppclQzcXdLbUttb2NVdHd3NjJvRXVBZzJCbk02NjY4bXdBQ1h6c0p1S012bmNKLVV6cw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-17T14:27:57.573158+00:00"
-  },
-  {
-    "title": "HSBC prevents AI agents from accessing customer accounts",
-    "link": "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts",
-    "source": "theguardian.com",
-    "published": "2026-12-17T14:30:09.168809+00:00"
-  },
-  {
-    "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-    "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-    "source": "blogs.nvidia.com",
-    "published": "2026-12-17T17:26:37.592243+00:00"
-  },
-  {
     "title": "Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity",
     "link": "https://arxiv.org/abs/2612.26220",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
     "source": "the-decoder.com",
     "published": "2026-12-24T22:30:36.885963+00:00"
+  },
+  {
+    "title": "UniFinEval: Towards Unified Evaluation of Financial Multimodal Models across Text, Images and Videos",
+    "link": "https://arxiv.org/abs/2601.22162",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T23:25:15.512458+00:00"
+  },
+  {
+    "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+    "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+    "source": "techcrunch.com",
+    "published": "2026-12-24T23:26:55.305131+00:00"
+  },
+  {
+    "title": "A harness for evaluating coding agents that build surrogate models",
+    "link": "https://arxiv.org/abs/2612.39727",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T23:28:24.554738+00:00"
   }
 ]
