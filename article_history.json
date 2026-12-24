@@ -1,23 +1,5 @@
 [
   {
-    "title": "Claude Code Gets Voice Command Support, Developers Can Now Just Speak - TelecomTalk",
-    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1veWJyQjJTYjY1Y0RtZXA0NTcxUjctNm1sZUx3NTFKVkdSaWY3bXc2U20tMUhDbV9VOUxNQTZjMG1DV0p2dS1KNzJTdVNFWkZPRTNZVHQ4RkNoU0VMQVVLNkpoQXJZeTlWYm9ockJkX0pzVWJWUmJmQXViRmk?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-17T11:27:53.944490+00:00"
-  },
-  {
-    "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
-    "link": "https://arxiv.org/abs/2612.26079",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T11:30:15.571465+00:00"
-  },
-  {
-    "title": "OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time",
-    "link": "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time/",
-    "source": "the-decoder.com",
-    "published": "2026-12-17T12:17:06.065029+00:00"
-  },
-  {
     "title": "Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists",
     "link": "https://arxiv.org/abs/2607.11079",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
     "source": "cnbc.com",
     "published": "2026-12-24T17:31:30.307023+00:00"
+  },
+  {
+    "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
+    "link": "https://arxiv.org/abs/2612.38051",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T20:25:14.610833+00:00"
+  },
+  {
+    "title": "Claude Code creator Boris Cherny: I now deleg... - ChainCatcher",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KMERZN1BSMjY3Rmtrbk5Wc2FJSjlfTXJvZXZTd3lZbXdzVElkcFdLNTNIbk9GWGxMUHR4NC1DcnhkTVVYaHJZSHhUX2ZCZFZzaXN2ZXU2NmR4NGc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-24T20:26:51.145583+00:00"
+  },
+  {
+    "title": "Can General-Purpose AI Assistants Plan an EV Road Trip? A mechanically scored benchmark of ChatGPT, Claude and Gemini against a charging-aware planner",
+    "link": "https://arxiv.org/abs/2612.37917",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T20:28:26.389657+00:00"
   }
 ]
