@@ -1,23 +1,5 @@
 [
   {
-    "title": "Can Coding Agents Migrate to Post-Quantum Cryptography?",
-    "link": "https://arxiv.org/abs/2512.12989",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T04:22:30.929437+00:00"
-  },
-  {
-    "title": "A Benchmark for Long-Horizon Reasoning with Dispute Resolution",
-    "link": "https://arxiv.org/abs/2612.23283",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T04:24:27.871996+00:00"
-  },
-  {
-    "title": "Reports detail a $1.2 billion Taiwan pipeline funneling banned Nvidia Blackwell Ultra chips to China",
-    "link": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/",
-    "source": "the-decoder.com",
-    "published": "2026-12-17T11:26:08.583789+00:00"
-  },
-  {
     "title": "Claude Code Gets Voice Command Support, Developers Can Now Just Speak - TelecomTalk",
     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1veWJyQjJTYjY1Y0RtZXA0NTcxUjctNm1sZUx3NTFKVkdSaWY3bXc2U20tMUhDbV9VOUxNQTZjMG1DV0p2dS1KNzJTdVNFWkZPRTNZVHQ4RkNoU0VMQVVLNkpoQXJZeTlWYm9ockJkX0pzVWJWUmJmQXViRmk?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.37838",
     "source": "rss.arxiv.org",
     "published": "2026-12-24T14:31:04.964673+00:00"
+  },
+  {
+    "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+    "link": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+    "source": "the-decoder.com",
+    "published": "2026-12-24T17:26:30.324480+00:00"
+  },
+  {
+    "title": "Anthropic's Boris Cherny says Claude Code has been 100% AI-written for a year, and the harness is next to go - BigGo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCeU1Oemo3WmJ3NFpCOFRWbk9OOTV5T09FMTBaaUlOMzlBNWlRenhieldPdWNXSlZrcWQzNHdVeHdNT3hOTzVodEt6SmhvN05uRzVjMHhneGtaMUU?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-24T17:28:59.754553+00:00"
+  },
+  {
+    "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+    "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+    "source": "cnbc.com",
+    "published": "2026-12-24T17:31:30.307023+00:00"
   }
 ]
