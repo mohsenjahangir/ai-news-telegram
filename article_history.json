@@ -1,23 +1,5 @@
 [
   {
-    "title": "Google rolls out Gemini agent across apps for consumers - The Paypers",
-    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPazlDcHNHZ3ZrVFdxZXhDRVFZY0VEdVAtSzJEOHoxYmE3S3ZudkE3SUlVcUhoYjZYS3h5VXJDMWxfQmdBRlNxeUluUG1hSFF0em96a2p1eFBzS2VOMDhETk50MG9FNzNnNW1Ic1p1RzFqUFJMYUkxeDIzSmRmaXJyQmRfWHlGYVU?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-16T17:26:51.149556+00:00"
-  },
-  {
-    "title": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language",
-    "link": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
-    "source": "theguardian.com",
-    "published": "2026-12-16T17:28:40.427817+00:00"
-  },
-  {
-    "title": "Google Deepmind bringt Gemini Titanium: Neues Cybersecurity-Modell findet über 100 Zero-Days in 48 Stunden",
-    "link": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden/",
-    "source": "the-decoder.com",
-    "published": "2026-12-16T20:25:25.463283+00:00"
-  },
-  {
     "title": "Reasoning Length, Calculation Errors and Condition Dilution on WindBench",
     "link": "https://arxiv.org/abs/2612.24519",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
     "source": "spectrum.ieee.org",
     "published": "2026-12-23T23:28:07.284042+00:00"
+  },
+  {
+    "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+    "link": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+    "source": "aws.amazon.com",
+    "published": "2026-12-24T02:26:24.588966+00:00"
+  },
+  {
+    "title": "Coding agents can pause their own work to rewrite the software that runs them",
+    "link": "https://the-decoder.com/coding-agents-can-pause-their-own-work-to-rewrite-the-software-that-runs-them/",
+    "source": "the-decoder.com",
+    "published": "2026-12-24T02:28:52.797821+00:00"
+  },
+  {
+    "title": "Improving LLM Reasoning with Homophily-aware Structural and Semantic Text-Attributed Graph Compression",
+    "link": "https://arxiv.org/abs/2601.08187",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T02:30:52.630673+00:00"
   }
 ]
