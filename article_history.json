@@ -1,23 +1,5 @@
 [
   {
-    "title": "Reasoning Length, Calculation Errors and Condition Dilution on WindBench",
-    "link": "https://arxiv.org/abs/2612.24519",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T20:27:09.113109+00:00"
-  },
-  {
-    "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
-    "link": "https://arxiv.org/abs/2612.24662",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T20:28:53.246125+00:00"
-  },
-  {
-    "title": "Google releases Gemini 4 Argon, its new frontier model: Benchmarks, how to try it, and pricing - Mashable",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02ZGlQM0xOMUw2NkM5ZVBUb0UzeXVFZV9BcEp4cGY4RzdyVjNDRXVPM3pQdUp2UnladkZmeDRYZGVsdDF1VG9qekhNaU5xeXVYVkRQSjVZdnhvTjZmWUtYVi1tUzhwZTQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-16T23:25:19.355307+00:00"
-  },
-  {
     "title": "AI oversight bill proposes an FDA-like regulatory agency for industry",
     "link": "https://www.cnbc.com/2026/12/16/ai-commission-greg-landsman.html",
     "source": "cnbc.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2601.08187",
     "source": "rss.arxiv.org",
     "published": "2026-12-24T02:30:52.630673+00:00"
+  },
+  {
+    "title": "Claude Code Father Unveils New AI Programming Workflow: Team Stops Manual Coding 1+ Years & Scraps Long-Term Roadmap - 36Kr",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjb2daaXU0M1pVbHlTb3RMUkR1VXRXRzNMVk9Dbi01RVdVdWFjMWEzOTVlb05zc2J5WEM3ajhXLW9taDRpS1VmeHI1anlrcFhkV1BV?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-24T04:36:01.991895+00:00"
+  },
+  {
+    "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+    "link": "https://arxiv.org/abs/2612.35713",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T04:37:07.849384+00:00"
+  },
+  {
+    "title": "Bringing real-time security oversight to AI agents",
+    "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "source": "deepmind.google",
+    "published": "2026-12-24T04:38:16.192627+00:00"
   }
 ]
