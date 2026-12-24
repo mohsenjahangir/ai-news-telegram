@@ -1,23 +1,5 @@
 [
   {
-    "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
-    "link": "https://arxiv.org/abs/2612.23238",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T23:47:51.181557+00:00"
-  },
-  {
-    "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
-    "link": "https://arxiv.org/abs/2612.24873",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-16T23:49:43.938577+00:00"
-  },
-  {
-    "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-    "link": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-17T02:26:14.906445+00:00"
-  },
-  {
     "title": "Anthropic launches Claude Opus 5.5: Benchmarks, pricing, safety - Mashable",
     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR3kyT0JlSC1QNUhOT0RtQ0VZVzFRSF9IZVE1TlhmY3RMU012NENzcm9IVXdXM0NQMmZRVVRxV0d4QmgyUHBCWXRsQ1J3OGhCZ1JPUGhJOG1ZYTdXcTBLVG5PQ1NHUzB6WEVlZFl6U2tDcUdqVkYzSndmOGxlREwtd05Fb1VIUnZpT2d3bDhKWQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2611.20935",
     "source": "rss.arxiv.org",
     "published": "2026-12-24T11:28:57.443827+00:00"
+  },
+  {
+    "title": "Consumer AI Agent War Heats Up: Meta Muse Launches New Video/Image Models to Rival Gemini Agent - VOCO News",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8yb0ZpMDM3ZDlzcXQ0MEUtMXhwdE9nMWpWRWFnY21wR0xkZElEWjZ6NDdpNGcxeHBIY3ZaUTc2ZEFzeEt1eDYxd2pnOUx6V0NTWWNBbjNEbmYxUGc0WEdFYW9rQy1DM3hSb1JQWVF1R1Jqem9TNU9vMllCMA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-24T13:07:57.149424+00:00"
+  },
+  {
+    "title": "Hit-RAG: Learning to Reason with Long Contexts via Preference Alignment",
+    "link": "https://arxiv.org/abs/2603.07023",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T13:10:28.462918+00:00"
+  },
+  {
+    "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+    "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-24T13:12:31.555534+00:00"
   }
 ]
