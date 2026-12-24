@@ -1,23 +1,5 @@
 [
   {
-    "title": "Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists",
-    "link": "https://arxiv.org/abs/2607.11079",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T12:19:16.175048+00:00"
-  },
-  {
-    "title": "Web Automatic Investigator (WAI): an Agentic Framework for Regulatory Multimodal Analysis of Web Contents",
-    "link": "https://arxiv.org/abs/2612.25240",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T12:21:08.136972+00:00"
-  },
-  {
-    "title": "Could Hardwired Hardware Pause Frontier AI Development?",
-    "link": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-17T14:26:03.610475+00:00"
-  },
-  {
     "title": "Google launches Gemini Live 1 and Live Duplex 1 for real-time voice AI - Business Upturn",
     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMHVhakxWdDlfRFdIaTNaQ193dDJ0VkVtTm9ZTnVrUkc0Wms1cUZXSnEwQVlBcDdyeTZJSTJ5S3FlQ3dNckhlbXNveFh6dUo2d1M5Y0k5VzdoNHRPWWNZNUxzbXNCWjhJOXFGOUk1eEdtZURQSkNPY084dWtTaUtsRkppclQzcXdLbUttb2NVdHd3NjJvRXVBZzJCbk02NjY4bXdBQ1h6c0p1S012bmNKLVV6cw?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.37917",
     "source": "rss.arxiv.org",
     "published": "2026-12-24T20:28:26.389657+00:00"
+  },
+  {
+    "title": "Singapore healthcare data breach impacts 1.1 million people",
+    "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-24T22:27:56.744427+00:00"
+  },
+  {
+    "title": "Claude Code creator: most software will soon come from non-programmers - techtoday.in.ua",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOVVic2xhNExteWl1LTZOMDd3b0c1WkdUckZuSGZWYkZQWm03TExaV0hpM3Bob1lhRy1qc1lYNTlNaUNxcEdVZU9YMWFTekhhY2lsVmxVek84bjRkZXQtNnZsTXotYXhHYXU4eERoVG9MMUlsNXdCbEdqYmY4RzROLTdtbEVDc3BNVlltM0wyOEg?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-24T22:29:32.942061+00:00"
+  },
+  {
+    "title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
+    "link": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+    "source": "the-decoder.com",
+    "published": "2026-12-24T22:30:36.885963+00:00"
   }
 ]
