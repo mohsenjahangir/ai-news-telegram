@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic launches Claude Opus 5.5: Benchmarks, pricing, safety - Mashable",
-    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR3kyT0JlSC1QNUhOT0RtQ0VZVzFRSF9IZVE1TlhmY3RMU012NENzcm9IVXdXM0NQMmZRVVRxV0d4QmgyUHBCWXRsQ1J3OGhCZ1JPUGhJOG1ZYTdXcTBLVG5PQ1NHUzB6WEVlZFl6U2tDcUdqVkYzSndmOGxlREwtd05Fb1VIUnZpT2d3bDhKWQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-17T02:28:26.874615+00:00"
-  },
-  {
-    "title": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
-    "link": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model/",
-    "source": "marktechpost.com",
-    "published": "2026-12-17T02:32:16.634652+00:00"
-  },
-  {
-    "title": "'Deepfake' among 100 new AI terms developed for BSL users",
-    "link": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-17T04:20:49.370701+00:00"
-  },
-  {
     "title": "Can Coding Agents Migrate to Post-Quantum Cryptography?",
     "link": "https://arxiv.org/abs/2512.12989",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
     "source": "bleepingcomputer.com",
     "published": "2026-12-24T13:12:31.555534+00:00"
+  },
+  {
+    "title": "Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost",
+    "link": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+    "source": "marktechpost.com",
+    "published": "2026-12-24T14:27:32.388772+00:00"
+  },
+  {
+    "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
+    "link": "https://arxiv.org/abs/2612.37853",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T14:29:29.899543+00:00"
+  },
+  {
+    "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+    "link": "https://arxiv.org/abs/2612.37838",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T14:31:04.964673+00:00"
   }
 ]
