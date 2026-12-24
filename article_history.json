@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI oversight bill proposes an FDA-like regulatory agency for industry",
-    "link": "https://www.cnbc.com/2026/12/16/ai-commission-greg-landsman.html",
-    "source": "cnbc.com",
-    "published": "2026-12-16T23:26:48.175979+00:00"
-  },
-  {
-    "title": "My AI Agents Are Starting to Anticipate My Needs, and I’m Scared",
-    "link": "https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/",
-    "source": "wired.com",
-    "published": "2026-12-16T23:29:03.926170+00:00"
-  },
-  {
-    "title": "OpenAI thinks AI agents need to get simpler",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
-    "source": "theverge.com",
-    "published": "2026-12-16T23:46:10.721440+00:00"
-  },
-  {
     "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
     "link": "https://arxiv.org/abs/2612.23238",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
     "source": "deepmind.google",
     "published": "2026-12-24T04:38:16.192627+00:00"
+  },
+  {
+    "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+    "link": "https://arxiv.org/abs/2608.06865",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T11:25:38.347032+00:00"
+  },
+  {
+    "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
+    "link": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
+    "source": "cnbc.com",
+    "published": "2026-12-24T11:27:20.970431+00:00"
+  },
+  {
+    "title": "Razavi-Bench: Tracking AI Progress in Analog Circuit Reasoning",
+    "link": "https://arxiv.org/abs/2611.20935",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-24T11:28:57.443827+00:00"
   }
 ]
