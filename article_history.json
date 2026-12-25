@@ -1,23 +1,5 @@
 [
   {
-    "title": "Claude Gets New Features: You Can Now Write Emails and More Without Typing a Word - Gizbot",
-    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMXpFNWo1a2kzYlBmekV3Nl9VNFpQT3FyT1FraHd0aklDQ3JpbnNrWG9jNnpDMzdBcjAxNGdfdzBMcFlfeHZqd1ltYXh2TmxjTDE1VmNFMHJMdENlT29xSW1kekxCRDZ3X2YtSjljRzFMYmlRQ2ZIdy1vdmhLS3ZwRlNJa0J6NzdIUGlYS0diX2ZUa1luVFJGV1R2Q0x4ZkFJRU1fWWNiS1FSVkVtNGVVajhBVXgxS09ZYTRmei13RVV0THhfNjJRY1haS1RzZ3JLbURtZl9n?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-18T11:58:04.650339+00:00"
-  },
-  {
-    "title": "Meta's new voice model keeps talking while a text model does the heavy lifting",
-    "link": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
-    "source": "the-decoder.com",
-    "published": "2026-12-18T12:00:40.062925+00:00"
-  },
-  {
-    "title": "Can image generation help visual reasoning? An empirical study",
-    "link": "https://arxiv.org/abs/2611.34935",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T14:26:24.859620+00:00"
-  },
-  {
     "title": "Agent Concurrency Beyond Paging: Lifecycle-Level Memory Management for Fleets of Claude Code Sessions",
     "link": "https://arxiv.org/abs/2612.27996",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2611.05559",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T20:29:42.661354+00:00"
+  },
+  {
+    "title": "Google DeepMind benchmark: top AI agents still fail nearly a third of everyday tasks - Arageek",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcE1DV2xwd2dqYzVlTDdyS0RvRUJ3bDNtMmRhSW9GclNtUUJzczYwYlF3SUt5MUlKdmRqTmx0MHc5d3RiSFg4cm0ySU9vTHV4ZFVueXVPRWpMaTlKTE54eWc5ci1WSkJoLWV2M1ZjSHhQd0xoTDhmM3p2WWZpYlNjZS1PZDNzVG44eXhaenltMVlOOEFWQmZjdmxfMWQzLWN3bHk1bVVlcmNqTEdZbWlF?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T22:26:14.134578+00:00"
+  },
+  {
+    "title": "Walk Before You Run! Concise LLM Reasoning via Reinforcement Learning",
+    "link": "https://arxiv.org/abs/2505.21178",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T22:28:38.684493+00:00"
+  },
+  {
+    "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+    "link": "https://arxiv.org/abs/2612.40532",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T22:30:31.054930+00:00"
   }
 ]
