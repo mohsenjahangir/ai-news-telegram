@@ -1,23 +1,5 @@
 [
   {
-    "title": "Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity",
-    "link": "https://arxiv.org/abs/2612.26220",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T17:29:19.425339+00:00"
-  },
-  {
-    "title": "RW-Post: Auditable Evidence-Grounded Multimodal Fact-Checking in the Wild",
-    "link": "https://arxiv.org/abs/2512.22933",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T17:31:43.277324+00:00"
-  },
-  {
-    "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-    "source": "theverge.com",
-    "published": "2026-12-17T20:26:02.724782+00:00"
-  },
-  {
     "title": "Anthropic rolls out beta voice conversations in Claude Code - Crypto Briefing",
     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9rM0ctei00UmdCMnpMWlFYWHZhbUxUTVFTQ3l5MmYxUkpUc2lrbE1OeHo1T1Fnd0t0NmNhRTlSeTduLWt2eUoxdk5IOEdKVWUtNTBpRHdUYXV3SzVQdm5yWGFrNF9qUmNCN1U3M3VVWTdjeGxVWjQ5SXNEV0c0Q1E?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.39727",
     "source": "rss.arxiv.org",
     "published": "2026-12-24T23:28:24.554738+00:00"
+  },
+  {
+    "title": "Google rolls out Nano Banana 2 after viral success of AI image generation tool - DD News",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQkI2d0NidHFFbURBWlo3UmhGQTBsdmRxemxHcHRMNG0tMVJjbE9VQ3RrWnJXazVnLVU1cmNlSFZwYW50bl9ZMU1XZlBJRExldmcyVktiN0NqSmZoTVUwaDBoSEEwWlhCMGpQUl9mYXE4OF9fRFRpdy14NW52VHNoSTI4VmI5WjRFODBqUElrczJfVXZ2TkRJQ1ZDclJhaEN2bWtFdWNrNA?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T02:25:43.515396+00:00"
+  },
+  {
+    "title": "Claude Opus 5.6: Benchmarks, Price and What Gets Blocked - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOMl9MYnQwR05LZzZXN1VYd05VSDNJU241djE3ZDYxckFPSjF4LXpyNEJDeWpxYzM3VTVvaVVMMzR5a1VhV3VIeDRmRWo?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T02:27:32.316433+00:00"
+  },
+  {
+    "title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
+    "link": "https://arxiv.org/abs/2612.38889",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T02:29:22.833258+00:00"
   }
 ]
