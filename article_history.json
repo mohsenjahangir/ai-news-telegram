@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI's GPT-6.3 Astra fuelling AI doomsday fears: ChatGPT's new AI model can diagnose car problems, build - The Economic Times",
-    "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPWjVuTUs1VjlYY21wU09xOGZWYm5wamdxLW0wVlhhNVFKazA5QXFKZTB3SDJBRTQ3ZFlKUmNmY2hfZTZ5OC1yMENKU3FkeTVqcC03SWJnN05mUlRvM3hUY2tTZTlueGwzQUZLYmxDWnhfX3c3Z3NaVkIyOTVsQUlDa0QwMEo2dFZVTWZCbFdnRG0tcFYzUEQwcDFvNnFUNzJOcU8taWNmR1hRX2s2YWQzRGpkclc3SDllNkRCQmhGMWxTOVZQV05VNWhmRE9oS0ZvejdpOHppOGVtT3ZLV2t3QkhXZl9WcXBMS0w3ZlRucjZtTm9hd2F1bVF5U0Y1WUw4NHFtWHptNXh1d2I1dTJlRjlTZmpoekY3WDBnVU9PZ3VEOUE0dnAxRXhjYzFyQmxQZExnc1pfeGZEeEpuY1lFUmNGUHUwckF1UjRpVzZMdDFWY1BIbzNmLXowTkhZM2VXNDZpZFVoMTNRc3Zl0gHyAkFVX3lxTFBISVA1SXVBOGlDUDFCMFN6cHpXMS0yS21VQ3pYNDRKNm85dmVGNklpQW03TGdhY0Z2aG1PYlV4bTljM0x1X2U2S2E4bW1uZFIwaXZTalQ2XzlaRVc1Q3VfelcxazBJWC1WdUJjUm10Vk53cGZCXzg0anNsWUFrYWJMZHd2bk9EMHo1NlpBTnBCNEs1MXdTYVFxdEVYLUNxVzExWnZOUF9UWmNDUDRIQzBRZkRFQlVqeWpXUTNNdzBfMFZfUG4xOFJzQUd6YWNmZWNISkxfY1dzR0FZMS1wUTgzT1B3TWRnSHhtb1pnVGVPZ1FMSEJsM0ZSdUVrelVfd0ZSQnd0Y0hCdWE3RWFJaExEY0tKQUxCWHc2NTRQSWFLLXRuLS1pMzByT0pyT1JVQUZvTmk4WXJtRHVTaVRaSkxNdWZVMmVqdWxRTjZTRFpaTzZtb096RVhDR2xFZ3YydzlSRU0tZS1obDR2U1R5YXZhUHc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-18T03:44:18.078521+00:00"
-  },
-  {
-    "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
-    "link": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
-    "source": "the-decoder.com",
-    "published": "2026-12-18T03:46:32.916775+00:00"
-  },
-  {
-    "title": "Coherent but Misleading: Benchmarking Harmful Intent Reasoning in Reframed Multimodal News",
-    "link": "https://arxiv.org/abs/2612.28186",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T11:25:09.620011+00:00"
-  },
-  {
     "title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
     "link": "https://arxiv.org/abs/2612.28293",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.40894",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T14:27:55.820352+00:00"
+  },
+  {
+    "title": "Grok Bot on iMessage: AI agent joins group chats - KarloBag.eu",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXBXYnhKREtHbXd6UWVMUWRoRElWLTZiUjYwNnB5QUdZX1prTkFDbUloa2xGVFMyc3hZYmYzUm5iUW9mZHZ2ck04V3VqNndRTlVMdGk1SkpWMndNTTJ2N3J0aVM0QjBzcl8zZjF4SjZQdmpyQkt4VTRjb2hibFZkOHNUMkxSNVUwaXZkY19OTi1ESEVQZDNCLXdUTzE3WHRoOHZKYzRvaUhzZEVnbTZianlGVFpwZEN5SU9pMFRB?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T17:25:53.122262+00:00"
+  },
+  {
+    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+    "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+    "source": "simonwillison.net",
+    "published": "2026-12-25T17:28:12.592559+00:00"
+  },
+  {
+    "title": "Chain-of-Thought Helps Multimodal LLMs See Through Degraded Images",
+    "link": "https://arxiv.org/abs/2612.40152",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T17:30:13.624082+00:00"
   }
 ]
