@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI’s Skydive Is “the Biggest New Feature” in AI Since ChatGPT, per Mark Gurman. That’s a Big Risk for Apple - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX0loZWtDQURPQnptdGp1N2NKQmhTUHVld0kxbmlZZjdzSmU1ZFJIMURURDVTZVgtckE3X3JOM3NkNFlFai0tMGxMTlR6MUNvQkVCOE1zUmRKVzE3dFNnRVVZNU52X2dDazY4Szh6SURXcTI4V0VjY3R0RkRCNTR2TWUzSVYyS3dCaEc4MER1UjZpeEg0SGxhdFhZR3p3QQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-17T23:29:04.509105+00:00"
-  },
-  {
-    "title": "Arm and Anthropic want one standard for AI agents in robotics and industry",
-    "link": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry/",
-    "source": "the-decoder.com",
-    "published": "2026-12-17T23:31:17.911324+00:00"
-  },
-  {
-    "title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
-    "link": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
-    "source": "cnbc.com",
-    "published": "2026-12-18T02:25:50.011916+00:00"
-  },
-  {
     "title": "Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies",
     "link": "https://arxiv.org/abs/2612.26367",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oeG1CNkk3cjl2V0ZvbGJveXdrWC1CU2taR0xKR2swRU92cDNxWVcwWGRNN1dXZ2FhWUhCMGx6NmYxYVhFc000Rm1teXRtMjhEWXo4QlhSZmdWblRVdUlxTHhsbU9xa19KMmcyb3gzWGlxUnRDUGc?oc=5",
     "source": "news.google.com",
     "published": "2026-12-25T11:30:25.989227+00:00"
+  },
+  {
+    "title": "DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
+    "link": "https://arxiv.org/abs/2612.40869",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T12:58:09.709631+00:00"
+  },
+  {
+    "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+    "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+    "source": "cnbc.com",
+    "published": "2026-12-25T12:59:42.110358+00:00"
+  },
+  {
+    "title": "The Xu-TGR Criteria for Artificial General Intelligence: From the Concept of Generality to a Minimal Benchmark Design for Quasi-AGI",
+    "link": "https://arxiv.org/abs/2612.40545",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T13:01:15.805354+00:00"
   }
 ]
