@@ -1,23 +1,5 @@
 [
   {
-    "title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
-    "link": "https://arxiv.org/abs/2612.28293",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T11:26:52.171418+00:00"
-  },
-  {
-    "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
-    "link": "https://arxiv.org/abs/2612.29424",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T11:28:34.648713+00:00"
-  },
-  {
-    "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-    "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-18T11:55:42.544559+00:00"
-  },
-  {
     "title": "Claude Gets New Features: You Can Now Write Emails and More Without Typing a Word - Gizbot",
     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMXpFNWo1a2kzYlBmekV3Nl9VNFpQT3FyT1FraHd0aklDQ3JpbnNrWG9jNnpDMzdBcjAxNGdfdzBMcFlfeHZqd1ltYXh2TmxjTDE1VmNFMHJMdENlT29xSW1kekxCRDZ3X2YtSjljRzFMYmlRQ2ZIdy1vdmhLS3ZwRlNJa0J6NzdIUGlYS0diX2ZUa1luVFJGV1R2Q0x4ZkFJRU1fWWNiS1FSVkVtNGVVajhBVXgxS09ZYTRmei13RVV0THhfNjJRY1haS1RzZ3JLbURtZl9n?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.40152",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T17:30:13.624082+00:00"
+  },
+  {
+    "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+    "link": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+    "source": "the-decoder.com",
+    "published": "2026-12-25T20:25:50.473696+00:00"
+  },
+  {
+    "title": "Codex vs Claude Code: 2 Default Models Swapped in 10 Days - shattered.io",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQkdVZHpXbF9UMzI0M21hLXFXa1JXeF9ZR0s5bmNIVU5MZC1CMU1VLXpHZFg2MVNqU09HMklDNjgtX21ITkJYU2twM2tfdmEwY21leG01S2tHa0J5TWFYcTVYVTBDd1Vpd1k2ejZpTTlXRlk5ZDZJc01oVEtaM3BYWnllVUFrS1VzUENvZnZJOVpxNWJoaTBR?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T20:27:48.908640+00:00"
+  },
+  {
+    "title": "How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning",
+    "link": "https://arxiv.org/abs/2611.05559",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T20:29:42.661354+00:00"
   }
 ]
