@@ -1,23 +1,5 @@
 [
   {
-    "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
-    "link": "https://arxiv.org/abs/2611.32131",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T21:48:24.416041+00:00"
-  },
-  {
-    "title": "Benchmarking and Advancing Physical Reasoning in Large Language Models Through Agents",
-    "link": "https://arxiv.org/abs/2612.25837",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-17T21:51:03.365863+00:00"
-  },
-  {
-    "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
-    "link": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
-    "source": "aws.amazon.com",
-    "published": "2026-12-17T23:26:32.544552+00:00"
-  },
-  {
     "title": "OpenAI’s Skydive Is “the Biggest New Feature” in AI Since ChatGPT, per Mark Gurman. That’s a Big Risk for Apple - Yahoo Finance",
     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX0loZWtDQURPQnptdGp1N2NKQmhTUHVld0kxbmlZZjdzSmU1ZFJIMURURDVTZVgtckE3X3JOM3NkNFlFai0tMGxMTlR6MUNvQkVCOE1zUmRKVzE3dFNnRVVZNU52X2dDazY4Szh6SURXcTI4V0VjY3R0RkRCNTR2TWUzSVYyS3dCaEc4MER1UjZpeEg0SGxhdFhZR3p3QQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.12374",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T04:20:09.156214+00:00"
+  },
+  {
+    "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+    "link": "https://arxiv.org/abs/2612.01254",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T11:25:59.936296+00:00"
+  },
+  {
+    "title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
+    "link": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+    "source": "the-decoder.com",
+    "published": "2026-12-25T11:28:11.764236+00:00"
+  },
+  {
+    "title": "ChatGPT's Voice Model \"GPT-Live-1.2\" Analyzes Camera Footage in Real Time - BigGo Finance",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oeG1CNkk3cjl2V0ZvbGJveXdrWC1CU2taR0xKR2swRU92cDNxWVcwWGRNN1dXZ2FhWUhCMGx6NmYxYVhFc000Rm1teXRtMjhEWXo4QlhSZmdWblRVdUlxTHhsbU9xa19KMmcyb3gzWGlxUnRDUGc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T11:30:25.989227+00:00"
   }
 ]
