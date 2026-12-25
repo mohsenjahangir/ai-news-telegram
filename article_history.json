@@ -1,23 +1,5 @@
 [
   {
-    "title": "Agent Concurrency Beyond Paging: Lifecycle-Level Memory Management for Fleets of Claude Code Sessions",
-    "link": "https://arxiv.org/abs/2612.27996",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T14:28:52.720365+00:00"
-  },
-  {
-    "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
-    "link": "https://arxiv.org/abs/2605.12243",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T14:31:16.208182+00:00"
-  },
-  {
-    "title": "Leaving Kilo Code? 5 AI Coding Agents Developers Are Switching To",
-    "link": "https://www.marktechpost.com/2026/12/18/leaving-kilo-code-5-ai-coding-agents-developers-are-switching-to/",
-    "source": "marktechpost.com",
-    "published": "2026-12-18T17:19:33.220057+00:00"
-  },
-  {
     "title": "ChatGPT New Features in December: Every Update by Plan - Digital Boom",
     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kWFpKcTdLUEVkOEZmWGVacW5mUW95anpKYlYxSnNNcEt6UWdkYk5tWlpQanRPM1hZN2R6QUQ5UjJfYnZCWmppUS1TYzRFSG1yYy1maW1wZ3ppblJEUTBVQlNyVkEwMGxORmowN1VhM1JrMEZFN0xHRA?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.40532",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T22:30:31.054930+00:00"
+  },
+  {
+    "title": "Google rolls out Gemini Helium with faster coding, improved reasoning and agentic capabilities - FoneArena.com",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBESTBhYUw5bVRmaGladE9aNVpNU1Z3eGItWjlBaUtsWENSd0kzWnoyUkZlNTducHBEV29aeTJpd1BaVmFsbXVwajFqMGVKTzFBTXdnZlJuelAtaVJJSVZXNmw2REdNM0VSQ0Q0cWFKWHZSMTZxTlVYU3FFZnbSAYIBQVVfeXFMTkhhcGo1R3JMLWRVTHBwZWVOMVkyajFLRV9BVXBZQmtubzZQRHRueFp1b2dBVnpFVTN3dmJyWlNuWmhyTFNpRGtXbVR4WDI4SUloMThlOFBqRkw1Sm9jYmUydDQ2SmxOSVBRMnRrc2U4V2JJWklqdFVJYmZiSHlVbmxSQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-25T23:25:40.455689+00:00"
+  },
+  {
+    "title": "Pelican brass band Christmas carols",
+    "link": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+    "source": "simonwillison.net",
+    "published": "2026-12-25T23:27:49.595463+00:00"
+  },
+  {
+    "title": "Sci-MMR: Benchmarking Multi-Step Evidence-Grounded Scientific Reasoning in Multimodal Agents",
+    "link": "https://arxiv.org/abs/2609.11243",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T23:30:08.594169+00:00"
   }
 ]
