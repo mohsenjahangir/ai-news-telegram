@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic rolls out beta voice conversations in Claude Code - Crypto Briefing",
-    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9rM0ctei00UmdCMnpMWlFYWHZhbUxUTVFTQ3l5MmYxUkpUc2lrbE1OeHo1T1Fnd0t0NmNhRTlSeTduLWt2eUoxdk5IOEdKVWUtNTBpRHdUYXV3SzVQdm5yWGFrNF9qUmNCN1U3M3VVWTdjeGxVWjQ5SXNEV0c0Q1E?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-17T20:27:47.505697+00:00"
-  },
-  {
-    "title": "Mistral takes aim at China’s open AI dominance with two new models",
-    "link": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-    "source": "techcrunch.com",
-    "published": "2026-12-17T20:30:04.576199+00:00"
-  },
-  {
-    "title": "Carney says cyberattacks could cut off cities as Canada urges citizens to prepare",
-    "link": "https://apnews.com/article/canada-ai-cyberattacks-carney-cities-0596e3a38bed8e6a0b7f6a12c391e4a5?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-17T21:45:41.298382+00:00"
-  },
-  {
     "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
     "link": "https://arxiv.org/abs/2611.32131",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.38889",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T02:29:22.833258+00:00"
+  },
+  {
+    "title": "True-Companion: Benchmarking Human Understanding from Reasoning over Longitudinal Real-World Conversations",
+    "link": "https://arxiv.org/abs/2610.01780",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T04:16:44.885177+00:00"
+  },
+  {
+    "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+    "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+    "source": "theguardian.com",
+    "published": "2026-12-25T04:18:42.350237+00:00"
+  },
+  {
+    "title": "GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation",
+    "link": "https://arxiv.org/abs/2612.12374",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-25T04:20:09.156214+00:00"
   }
 ]
