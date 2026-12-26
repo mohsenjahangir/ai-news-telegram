@@ -1,23 +1,5 @@
 [
   {
-    "title": "ChatGPT Dots Get Three New Features on iPhone, Mac, and Apple Watch - MacRumors",
-    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdEMtaTY3aFNlYTRqX29RNHZGZFVkRUxTdlotLTZvM0FPc0Jjc1pvMWtEbkNMZWRaYkszQVN0b085ZzhIVU1jNThMLWM3Q2x2TlJabjN4VzlFWjR2SlczaEw5LUR6d1duUUg3LU5UcTZOLWVkclhHemVlaUpzdGlKWWd6SWVlRGxyMGc2N2FqOA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T02:27:24.199449+00:00"
-  },
-  {
-    "title": "ChatGPT’s new voice model can see, listen, and talk to you at the same time - Android Authority",
-    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNc1BnVW5RSXpfUGk3TkcxTGU3S0RBVzJXSnRicjZ0THRXaUxvXzZFVTZVN1VpcFdDRTJRVzBxY25JUzYtVnFuQzllR2FSdUE1cUtyaTFoTFNUQ2ZfRW1PYWpKd255Tnk2SkZQWl95RXpOMFpvUm9JOXZlbjVSMG9JWG1TaEFOcnc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T02:28:49.250528+00:00"
-  },
-  {
-    "title": "Google will ban AI agents from accessing its ad platforms starting in January 2027",
-    "link": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
-    "source": "the-decoder.com",
-    "published": "2026-12-19T03:35:36.667847+00:00"
-  },
-  {
     "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
     "link": "https://arxiv.org/abs/2611.39420",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
     "source": "simonwillison.net",
     "published": "2026-12-26T12:22:30.596871+00:00"
+  },
+  {
+    "title": "If AI is so good, why is no one using it? | Eduardo Porter",
+    "link": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+    "source": "theguardian.com",
+    "published": "2026-12-26T14:25:24.841762+00:00"
+  },
+  {
+    "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
+    "link": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T14:27:03.526080+00:00"
+  },
+  {
+    "title": "Which AI Has the Best Voice Mode? 6 Apps Compared - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9sUHZMdks3Smc2ZlR4anJnZkE5d1BBcHYtSXVxRXpzalVaX1dkZkpmd0ZwZGl5TkRrQXRRTGdYVXpaVnZib0ZoYnBLcmVxUExi?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T14:28:35.013303+00:00"
   }
 ]
