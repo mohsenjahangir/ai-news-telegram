@@ -1,23 +1,5 @@
 [
   {
-    "title": "ChatGPT New Features in December: Every Update by Plan - Digital Boom",
-    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kWFpKcTdLUEVkOEZmWGVacW5mUW95anpKYlYxSnNNcEt6UWdkYk5tWlpQanRPM1hZN2R6QUQ5UjJfYnZCWmppUS1TYzRFSG1yYy1maW1wZ3ppblJEUTBVQlNyVkEwMGxORmowN1VhM1JrMEZFN0xHRA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-18T17:21:53.269276+00:00"
-  },
-  {
-    "title": "Perplexity wades into the AI coding wars with model-agnostic agents",
-    "link": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/",
-    "source": "the-decoder.com",
-    "published": "2026-12-18T17:24:18.976411+00:00"
-  },
-  {
-    "title": "Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
-    "link": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/",
-    "source": "the-decoder.com",
-    "published": "2026-12-18T20:26:21.964602+00:00"
-  },
-  {
     "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
     "link": "https://arxiv.org/abs/2612.29210",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2609.11243",
     "source": "rss.arxiv.org",
     "published": "2026-12-25T23:30:08.594169+00:00"
+  },
+  {
+    "title": "OpenAI explains how your personal data shapes what ChatGPT finds on the web",
+    "link": "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T02:26:15.731546+00:00"
+  },
+  {
+    "title": "Claude Code vs. Codex vs. Antigravity: Windows 11 Snippet Manager Test - Windows Forum",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQnZ6eU1GQjNmSXRpbFcwbWR3OEpBVmJFRGhybzJHSlFIN3ROalFoYzNFemZ0SHdqNG5HeVRTenpOaV9GTmVxbUt3VTZBUVRoUlNXZDAwc0otdjN5cmd6cF9ULU1uUzlTVnA5elUyTHVncjV1VGJSdFNUSldQMDQ3UWY0RkJkX1lpbXB0Qk4tTzNwRmE1OUtQZkY2NVBjcXhWZlVmSlhzWXg?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T02:30:06.872473+00:00"
+  },
+  {
+    "title": "Multimodal Agentic AI for Unified Attack Identification in ISAC Systems",
+    "link": "https://arxiv.org/abs/2612.39982",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-26T02:31:58.419963+00:00"
   }
 ]
