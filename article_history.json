@@ -1,23 +1,5 @@
 [
   {
-    "title": "Raycast Agents for Mac: Claude Code meets Codex app - KarloBag.eu",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQanNrNTV4cm9sc0VGNlVTelF2dXhFczZibUhCZHgwdll1eUloaGZqQ1lCbEphSm5HdGpraWd0V0RjU0RUNVBsYjhadUdFaGFQWHRzdnVGTjM4ZGNBRFJNRHllZnlfNy1yNzNTQzhDaEx3S0puNHhYOXJuUEVSbkNlWHVtY1RBaE1kd3RhS2kwOENtT3FXNVVCSUYxbVBwQ3J2MHBWY0o1bHhEYW45VFdPTzNjbDVGU29BbC1xeHdR?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-18T21:34:34.843260+00:00"
-  },
-  {
-    "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
-    "link": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
-    "source": "aws.amazon.com",
-    "published": "2026-12-18T21:36:32.341975+00:00"
-  },
-  {
-    "title": "Personal AI agents stumble on social cues and honesty in Scale Labs' new PSI Bench tests",
-    "link": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/",
-    "source": "the-decoder.com",
-    "published": "2026-12-18T23:25:08.759417+00:00"
-  },
-  {
     "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
     "link": "https://arxiv.org/abs/2612.28168",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.40379",
     "source": "rss.arxiv.org",
     "published": "2026-12-26T04:20:15.994941+00:00"
+  },
+  {
+    "title": "Researchers test AI agents on cloning popular open-source software without source code",
+    "link": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T11:25:30.738220+00:00"
+  },
+  {
+    "title": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+    "link": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T11:27:02.906849+00:00"
+  },
+  {
+    "title": "Claude vs ChatGPT: 2 New Models, 2 January Deadlines - shattered.io",
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOHEwZngxWGhnWld4VG1VQ2lTalF4RHBkU2hmVjV6MWhnWGNZSmE5dXhkTHJHRDhCdzNYVmhISVhYYW9hcURnY1hyUnhsbGxBb1V2d0dwOVgzcXluVDJ5OF9aSnNQbmhsYVFqUjhrUlNwSnlKS0NsNmVuMlJrclBUUktzc3IyVUFtQ1hz?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T11:28:39.365172+00:00"
   }
 ]
