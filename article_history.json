@@ -1,23 +1,5 @@
 [
   {
-    "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
-    "link": "https://arxiv.org/abs/2612.28168",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T23:26:14.452240+00:00"
-  },
-  {
-    "title": "Coordinating AI Agent Emergency Shutdowns",
-    "link": "https://arxiv.org/abs/2612.29291",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T23:27:21.697963+00:00"
-  },
-  {
-    "title": "Second Google engineer resigns publicly amid AI concerns",
-    "link": "https://apnews.com/article/google-engineer-resigns-neel-nanda-jeff-klingner-fd1a6e106b8c44c65e6a79ed0a0fbab1?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-19T02:25:42.679831+00:00"
-  },
-  {
     "title": "ChatGPT Dots Get Three New Features on iPhone, Mac, and Apple Watch - MacRumors",
     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdEMtaTY3aFNlYTRqX29RNHZGZFVkRUxTdlotLTZvM0FPc0Jjc1pvMWtEbkNMZWRaYkszQVN0b085ZzhIVU1jNThMLWM3Q2x2TlJabjN4VzlFWjR2SlczaEw5LUR6d1duUUg3LU5UcTZOLWVkclhHemVlaUpzdGlKWWd6SWVlRGxyMGc2N2FqOA?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOHEwZngxWGhnWld4VG1VQ2lTalF4RHBkU2hmVjV6MWhnWGNZSmE5dXhkTHJHRDhCdzNYVmhISVhYYW9hcURnY1hyUnhsbGxBb1V2d0dwOVgzcXluVDJ5OF9aSnNQbmhsYVFqUjhrUlNwSnlKS0NsNmVuMlJrclBUUktzc3IyVUFtQ1hz?oc=5",
     "source": "news.google.com",
     "published": "2026-12-26T11:28:39.365172+00:00"
+  },
+  {
+    "title": "Meta rolls out WhatsApp ‘incognito’ mode to address privacy concerns for AI chats - DD News",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS3haZV9mbGVJOEFyY3RjNmViOUthQ0swZGR0R1gxSWVKRy1vUUhSTXRUdTBrY0ZHbzJvY3hpR0dld1NWZnVrOEpiWGxJODhQUmVaMmtCMHVPck0yZjh3SmN5YWY1cUE3dTVFaW4tZVdfZmlsS2VzY0pGS01JMDhSRjREamstc1lYY19OZi1vYlRaZjZWeUZMN0V0ajlWajBxR0w3MXM3RFM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T12:19:24.506993+00:00"
+  },
+  {
+    "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+    "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+    "source": "wired.com",
+    "published": "2026-12-26T12:20:54.705707+00:00"
+  },
+  {
+    "title": "Quoting Sholto Douglas, Anthropic",
+    "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+    "source": "simonwillison.net",
+    "published": "2026-12-26T12:22:30.596871+00:00"
   }
 ]
