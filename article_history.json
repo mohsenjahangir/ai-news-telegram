@@ -1,23 +1,5 @@
 [
   {
-    "title": "ChatGPT's New Voice Model Adds Live Video and Screen Sharing - iClarified",
-    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMDBDWF81Vk9nSHR5bVZjODF0Q19FZDZuWEZKMmVaVWRPVGltWGNLR0dTRjltOGJVN1Q1UTNSVEhpdVJPQ3I3bzNMUmNYQVpOaFg2dVg5ZU9NcEh0MUVmaG9aY25fVUhGYk9HZERoRjF1OHBpUUc5aVVQbEo4SE9xQUFneWF1cUxVc3gtSXVtbmVTQlJkZm8zSw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T11:26:20.546731+00:00"
-  },
-  {
-    "title": "GPT-6.3 Astra turns $500 into a quindecillion dollars by exploiting a loophole in a business simulation",
-    "link": "https://the-decoder.com/gpt-6-3-astra-turns-500-into-a-quindecillion-dollars-by-exploiting-a-loophole-in-a-business-simulation/",
-    "source": "the-decoder.com",
-    "published": "2026-12-19T11:28:08.673211+00:00"
-  },
-  {
-    "title": "California Compels Big Tech to Label Media to Reveal Deepfakes",
-    "link": "https://spectrum.ieee.org/california-deepfake-law",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-19T14:25:56.849748+00:00"
-  },
-  {
     "title": "From better models to faster inference with Etched",
     "link": "https://openai.com/index/faster-inference-with-etched",
     "source": "openai.com",
@@ -1198,5 +1180,23 @@
     "link": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
     "source": "simonwillison.net",
     "published": "2026-12-26T17:27:50.476101+00:00"
+  },
+  {
+    "title": "The year the big tech backlash got real",
+    "link": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+    "source": "theguardian.com",
+    "published": "2026-12-26T20:25:37.033286+00:00"
+  },
+  {
+    "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
+    "link": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T20:27:27.204361+00:00"
+  },
+  {
+    "title": "Theo Browne open-sources t3os for AI coding agents - OpenTools",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc1ZHYkc3R0t2WTk0OUJQT2E4OF9ESkk2SW5nMFZGOU52X2NGTE9JX01KSXByem5WZjMybU84bWlmcVY4dDVEWExmdTVBeDZub2JyTEoxNXRKNHVaNkd1MExaTTVLU3pGdFR0VlYtRS1NMzNweUlUUFNCOTZKMHI1VlJmQi0?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T20:29:19.139637+00:00"
   }
 ]
