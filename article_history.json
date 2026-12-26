@@ -1,23 +1,5 @@
 [
   {
-    "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
-    "link": "https://arxiv.org/abs/2611.39420",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-19T03:37:40.828000+00:00"
-  },
-  {
-    "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
-    "link": "https://arxiv.org/abs/2612.16477",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-19T03:39:09.872558+00:00"
-  },
-  {
-    "title": "Google rolls out Gemini Helium globally with improved AI reasoning - People Daily",
-    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNaDhSZ3VjNWpqb3M0ZmhlTy1OWlFOVXNmemphU1o3SUtBa3FGTndEYWRWdElWM05jNmxkUTVqMWkzNjhUZGpuZGtSWm5UR2xYeFp5RzVqWFRDbUlzazhQZGpEbW1HSGFQMWdiQWxCV2lDT0kzUGdyWUhad3F1RV9FV0JWUnhUdkFwWVVhVlAxTzNvU3ZfX3czMGx5RFhVMUs5?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T11:24:32.067769+00:00"
-  },
-  {
     "title": "ChatGPT's New Voice Model Adds Live Video and Screen Sharing - iClarified",
     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMDBDWF81Vk9nSHR5bVZjODF0Q19FZDZuWEZKMmVaVWRPVGltWGNLR0dTRjltOGJVN1Q1UTNSVEhpdVJPQ3I3bzNMUmNYQVpOaFg2dVg5ZU9NcEh0MUVmaG9aY25fVUhGYk9HZERoRjF1OHBpUUc5aVVQbEo4SE9xQUFneWF1cUxVc3gtSXVtbmVTQlJkZm8zSw?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9sUHZMdks3Smc2ZlR4anJnZkE5d1BBcHYtSXVxRXpzalVaX1dkZkpmd0ZwZGl5TkRrQXRRTGdYVXpaVnZib0ZoYnBLcmVxUExi?oc=5",
     "source": "news.google.com",
     "published": "2026-12-26T14:28:35.013303+00:00"
+  },
+  {
+    "title": "The Father of Claude Code Returns: Master AI Usage with Exclusive Expert Guidance - 36Kr",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBZTWtiSG5ueTJqUGhPTDlCRWx4ZGRBLVk2eG1OTE8ta3YtR1dxYnlQU3cwdjVOM2FjRFlhRE1ra20tck9uSTJZb1NUa29KOTl6NkNB?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T17:25:22.726103+00:00"
+  },
+  {
+    "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+    "link": "https://spectrum.ieee.org/analog-ai-chips",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-26T17:26:49.259506+00:00"
+  },
+  {
+    "title": "Quoting Boris Cherny",
+    "link": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+    "source": "simonwillison.net",
+    "published": "2026-12-26T17:27:50.476101+00:00"
   }
 ]
