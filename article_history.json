@@ -1,23 +1,5 @@
 [
   {
-    "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
-    "link": "https://arxiv.org/abs/2612.29210",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T20:28:45.247381+00:00"
-  },
-  {
-    "title": "Benchmarking Large Language Models on Parallel Algorithmic Reasoning",
-    "link": "https://arxiv.org/abs/2612.27238",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-18T20:31:11.016032+00:00"
-  },
-  {
-    "title": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
-    "link": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
-    "source": "theguardian.com",
-    "published": "2026-12-18T21:32:33.159002+00:00"
-  },
-  {
     "title": "Raycast Agents for Mac: Claude Code meets Codex app - KarloBag.eu",
     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQanNrNTV4cm9sc0VGNlVTelF2dXhFczZibUhCZHgwdll1eUloaGZqQ1lCbEphSm5HdGpraWd0V0RjU0RUNVBsYjhadUdFaGFQWHRzdnVGTjM4ZGNBRFJNRHllZnlfNy1yNzNTQzhDaEx3S0puNHhYOXJuUEVSbkNlWHVtY1RBaE1kd3RhS2kwOENtT3FXNVVCSUYxbVBwQ3J2MHBWY0o1bHhEYW45VFdPTzNjbDVGU29BbC1xeHdR?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.39982",
     "source": "rss.arxiv.org",
     "published": "2026-12-26T02:31:58.419963+00:00"
+  },
+  {
+    "title": "I set up Claude Code the way its creator now does, and it's nothing like his setup nine months ago - XDA",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbDdKSTdDWVpkcXhMZnByMDRDdWtKNGFJb0w4M0YtYWRqbzh2VmFLSUUzUDZWUDhwSDhqNllUeXEzSmVBNENucGMwX3ZzNUw3ZEtsdGlmNDFKcGFVcnM5Skxra2NPMjB4czFWLUFGNFFFVkJqNTBEQkpOeTlGU2JmcWVYT01DTkFoay14blZtZ0ItSjBNQXRLTm1TRlhJdW1Yb19oUTctZms2THBCaWwzR3RfMl9tWHNiY3c?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T04:15:46.182692+00:00"
+  },
+  {
+    "title": "QuickGameBench: Benchmarking AI Systems That See, Think, and Act in Realtime",
+    "link": "https://arxiv.org/abs/2612.40075",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-26T04:17:52.023862+00:00"
+  },
+  {
+    "title": "Do What You Say: Towards Verifiable Reasoning for Scientific Editing",
+    "link": "https://arxiv.org/abs/2612.40379",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-26T04:20:15.994941+00:00"
   }
 ]
