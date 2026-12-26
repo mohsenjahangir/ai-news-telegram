@@ -1,23 +1,5 @@
 [
   {
-    "title": "Gemini New Features: The Gemini Agent, New Live and Helium - Digital Boom",
-    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5yTEdSZ1cwd09jZnZDbi1QenNJaUtCeVFSMXZmU2l4LTY1SkNuNzJxeWt1cE1DTTZFenJuUkktSHludGFDV2NkTlNlSE5WaWRKZUxlRENUOWd2T0kwSjB4SjFBektkamdNbHYtSHJVbFhadlJBbU53?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T16:28:31.711996+00:00"
-  },
-  {
-    "title": "Mistral develops Bytes, new proactive AI agents for Vibe - TestingCatalog AI News",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVmtELTNnN3R3VnVOb3JKdHA4NnE2MEhmVnBRYnkwNXdySV9NRzlwcUptb19KUFRLVUtIaGQ4SVQtRHBmT2VvaHlpR0dHaWxmUUxZYVNPd01vVURocDkza0U5czhBOHJXYWF4d1V0VWt5OVFMdDhHTXdwSjgtY3BvZXhSeE5PUHg5UGV1NkJnVS0?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T16:29:56.084707+00:00"
-  },
-  {
-    "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-    "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-19T17:24:54.310009+00:00"
-  },
-  {
     "title": "Multi-agent AI systems fall prey to bureaucracy and herd mentality, study shows",
     "link": "https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://deepmind.google/blog/introducing-computer-use-in-gemini-3-5-flash/",
     "source": "deepmind.google",
     "published": "2026-12-26T21:21:55.596410+00:00"
+  },
+  {
+    "title": "Cash for cachet: tech bros are buying their way into fashion and film",
+    "link": "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley",
+    "source": "theguardian.com",
+    "published": "2026-12-26T23:25:32.498392+00:00"
+  },
+  {
+    "title": "Claude Opus 5.6 takes rule-following too far and silently deletes research data",
+    "link": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+    "source": "the-decoder.com",
+    "published": "2026-12-26T23:26:47.229483+00:00"
+  },
+  {
+    "title": "5 Fun Projects to Build Over the Holiday Break (Claude Code + Local Models) - KDnuggets",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObWI2Qm9ZNmVtNGYwdjJZdFpzbmJ0X0VRVzlxYzNCX2N1ck1sZTctYUVLX1J4V0YwYUt6a0FSM2x4RklLbnZDQmZWVkZsMEZ5aXNXVFN5S2F5ZExBUnNfRm1lakRKd1FFM3Z4R2RGSDk3SXpKZlUzeV9zZm1ZakNaMkM4VndqMWllT0NKcW93TGt5RVBYTFdZT1N2RThXdw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-26T23:28:29.634214+00:00"
   }
 ]
