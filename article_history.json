@@ -1,23 +1,5 @@
 [
   {
-    "title": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
-    "link": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
-    "source": "the-decoder.com",
-    "published": "2026-12-20T11:27:22.420471+00:00"
-  },
-  {
-    "title": "meta muse wonder ai frontier model release - Startup Fortune",
-    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VbEpjSm5qRE1tei14THJGQ2JLeURpMkxFSWtiR1B1aWQ3Znh6NDVoWGdlTGpNYUpiZG0ya0piMkJvXzgzWnlibExtdlNRQzhMbHZLT2tCUnJVN3I1b1FfMkJoQzFCNXhWSXJ3QlV1WExIYm8tV2ZLQkJlY1JaenM?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T11:29:02.800497+00:00"
-  },
-  {
-    "title": "AI Companies Develop Decision Models to Avoid Hallucinations",
-    "link": "https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-20T14:25:04.726682+00:00"
-  },
-  {
     "title": "Disrupting a Cambodia-based criminal scam operation",
     "link": "https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation",
     "source": "openai.com",
@@ -1198,5 +1180,23 @@
     "link": "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api",
     "source": "openai.com",
     "published": "2026-12-27T17:30:19.438725+00:00"
+  },
+  {
+    "title": "I asked Claude Code for a one-word reply and it sent 62,000 tokens before I'd even started coding, so I took my setup apart to find out why - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSFBWakVtazJJcUxxY2FLMmhEMEtnanVTZjdDbWdHcFVjNVJpYVJFVUVtS1NZOTEtaU5TY29fTnAtak0wZDZobS1udnNyRGpYVUpnRVVDMklIZUFiTUFYNkJMMTZsWjhtcjd0ZEZ6SFZaWkZELVByZTFFdnVhVFl3ZlBVTkNWaGM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T20:25:45.797206+00:00"
+  },
+  {
+    "title": "Britain’s safeguards against AI attacks are too weak | Letters",
+    "link": "https://www.theguardian.com/technology/2026/dec/27/britains-safeguards-against-ai-attacks-are-too-weak",
+    "source": "theguardian.com",
+    "published": "2026-12-27T20:27:10.348309+00:00"
+  },
+  {
+    "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+    "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+    "source": "techcrunch.com",
+    "published": "2026-12-27T20:28:03.364837+00:00"
   }
 ]
