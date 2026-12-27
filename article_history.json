@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-    "source": "theverge.com",
-    "published": "2026-12-20T02:26:26.977368+00:00"
-  },
-  {
-    "title": "Gemini Robotics-ER 1.6: Powering real-world robotics tasks through enhanced embodied reasoning",
-    "link": "https://deepmind.google/blog/gemini-robotics-er-1-6/",
-    "source": "deepmind.google",
-    "published": "2026-12-20T02:27:48.739837+00:00"
-  },
-  {
-    "title": "Will AI Coding Eat Video Game Engines?",
-    "link": "https://spectrum.ieee.org/epic-games-unreal-engine-ai",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-20T03:17:25.897413+00:00"
-  },
-  {
     "title": "Claude Code 2.1.353 – MCP Skills Go GA, Dozens of Fixes - Meteora Web",
     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWlLVEhEMnZ4MDI2bjZHQnpkbnliekJMcTRRUGoxWHlMZWtSbkpPcllZZ3M0TmphemV1d2VRemNmMFZCV0FidHB0ejFoS19UbWtNajVvWUdiVWdwZ2dDNEE4MHlzOEo1WEtPbEQtaGVrdVVkbzNCSDVPOVJfX2Utd1lvclloYndyanlSMzc3dms2TDRyMVdkazFMal9aT1lxMVVtd3h6X3BKQXFu?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
     "source": "simonwillison.net",
     "published": "2026-12-27T12:34:04.556183+00:00"
+  },
+  {
+    "title": "Busy Clawd Animates Claude Code Activity in Claude Desktop; Windows 11 Needs Claude Code 2.1.334 - Windows Forum",
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPREZpT2xYUzB4VWVYZmVRVVFHZ2tqQ0FyLWJUZV9ncGZCd1l0bXp3WTZmbFBaUXA0UGtYdVU0bGdlU0w2cTNDSXVOTnNIQk5JX1g5SGpWR3Z5S05Ec2RMTWtJVUVvc1dzTzM2Ylh6MTlZRWZEYmF5aFhTX0tqMzdfelFuVmJKRWt5RkNzcVZCb0gwelZaM2VXbGZwWW4wZ19mQXpVdFZWQVpyX1VZUlVmME82TExMUHE2YVdZNC11UUZydzBBdXhWR1lLQlNoQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T14:25:42.793513+00:00"
+  },
+  {
+    "title": "Can we just not? A manifesto on defeating the AI apocalypse with laziness",
+    "link": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not",
+    "source": "theguardian.com",
+    "published": "2026-12-27T14:27:30.881852+00:00"
+  },
+  {
+    "title": "Claude Code on Windows 11: Plain-English Diagnostics and the Need to Review Commands - Windows Forum",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeWU3a3kxdHpzWWktVGVrY2lDTkd2ZFYyUW5veFRpeFVzWWV0aVdMcE12Qk1CSmxLT2NzWm9Rd2ExSmp1OUdXQ1l4Q0hDUlJTMXJoQU9vTXBRNUZONDE5ZUNxNkI5Q2UzWkVERFpXcWZUemhSWkJ5djRaMDdkUHRRLTBsZUZfRHBpV0hzZGVTNzlXNTBsYjlXcExsMy1IXzdjRjhfVk11VTZRLXNGZXNpdWRlX0t6Sk1lbnVsWF93?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T14:29:01.620272+00:00"
   }
 ]
