@@ -1,23 +1,5 @@
 [
   {
-    "title": "Disrupting a Cambodia-based criminal scam operation",
-    "link": "https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation",
-    "source": "openai.com",
-    "published": "2026-12-20T14:26:26.434377+00:00"
-  },
-  {
-    "title": "Claude Code Adds Voice Conversations in Beta - remio",
-    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FNFdSRzAyQzRyTWJqZDFIQ3gzT004eXA4Z0gzdUhHdHVTdWwxNnJNSURxZVh4X1ZaQTNRSXdfMkZIU1JzcDlfQ1Z3ZFNkWlhBdjVwd3VWNzVQc2ctbjdDVm5rRFBwN2luUWJMeUI5dnFfd1ZsNkt2QWRLQl9pNzQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T14:27:13.590732+00:00"
-  },
-  {
-    "title": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense",
-    "link": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/",
-    "source": "the-decoder.com",
-    "published": "2026-12-20T16:42:09.140932+00:00"
-  },
-  {
     "title": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
     "link": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
     "source": "marktechpost.com",
@@ -1198,5 +1180,23 @@
     "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
     "source": "techcrunch.com",
     "published": "2026-12-27T20:28:03.364837+00:00"
+  },
+  {
+    "title": "From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026",
+    "link": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/",
+    "source": "marktechpost.com",
+    "published": "2026-12-27T21:51:19.353635+00:00"
+  },
+  {
+    "title": "Google Deepmind rolls out new safeguards to stop Gemini from helping break encryption",
+    "link": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/",
+    "source": "the-decoder.com",
+    "published": "2026-12-27T21:52:35.825902+00:00"
+  },
+  {
+    "title": "Rivian's New AI Voice Assistant Is Rolling Out. Here's What It Can Do - InsideEVs",
+    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1HMEhJUHRQaVR4eGJxcmE2WGtiRFg3V0FoUkVCRkFRU2pQaDJJZzlHTUpSeFgxVmU0ZjI5dEZseVV5VFl3bm9LMU5QbHZjaURNVW8xbjJ6UHlnWGt6MU1iVldTUGxIUldfZUM0ZXU4Mk5CYzJUaURQQg?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T21:53:52.148352+00:00"
   }
 ]
