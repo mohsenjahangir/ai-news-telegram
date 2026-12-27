@@ -1,23 +1,5 @@
 [
   {
-    "title": "Developers Release \"MIT + No Claude\" License That Bars Anthropic From Using Their Code After Company Restricts Pretraining Research In New Models - OfficeChai",
-    "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQbmR5THlyZlMtUy1CVWVBZ3ZabDkyZnU2djJuZkVibEFURzdlOGFMa0ViWDc5bzl1bFFqOU1kYzFlOEE3TjdKdUhfa3VSM3A5U1hyOHpFaEx3aS1zTWZzYlZmNUtaYjY3MXZPNXhDdkVYcnRXNk1nUURMaEgzOTFtTHRRWmE4Tk1JS3VmOTNKZlV4Z0xaWXJoTUlvRUJlbFBQU2tjZHlkdmNHbUVTNGNWQmZlZWk4OWd2UVEtbF9FYjBWa2ExblM1bDdWRFNZUjdRbFpoRGlfS1NmcUR6dmdEb0dNVERiT19fUnZwbHlJNUFCUE4zT1hRd0JyZ0M?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T23:26:35.863667+00:00"
-  },
-  {
-    "title": "Grok Bot Brings Its AI Agents to Apple CarPlay, Letting Drivers Hand Off Work by Voice - The Eastern Herald",
-    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUFkwaGJ2RTNIWHRKUDBuUjdXUzlyV2NzOTdka3dlSk05QUxWLVFRQktueXQwOWpRODFRTVJfQTBZRzFEMDNlb21zRUIzRENtWkw4d3NEZ2hkdHNiWjZYRVNtS2FPRmZXa0NSS0lvNFJuTEJ2MnZocnZLd2o4UUtDeGJ6TEUzd1ZXNmhGcmtLM0Z0djRwWjVOT1NESjc4ZnJLVjhTZlhIRWU2Z3ItZ25uc29USzlZdzl1bmxwU1FZUlM?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-19T23:27:31.391906+00:00"
-  },
-  {
-    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
-    "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
-    "source": "simonwillison.net",
-    "published": "2026-12-20T02:25:08.490616+00:00"
-  },
-  {
     "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
     "link": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
     "source": "theverge.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGZXNqWXFaSzVFZmViclVDeHZBODV5cXVFODFfeTlwM3hjUE9IZm80a0FQdlFjbmdUWjZkcnFSRld5VHJJZWV1MzBfWQ?oc=5",
     "source": "news.google.com",
     "published": "2026-12-27T11:28:04.137438+00:00"
+  },
+  {
+    "title": "How Endava is redesigning software delivery around AI agents",
+    "link": "https://openai.com/index/endava-frontiers",
+    "source": "openai.com",
+    "published": "2026-12-27T12:32:16.699114+00:00"
+  },
+  {
+    "title": "Tencent's Hy World 3 turns text or images into editable 3D worlds",
+    "link": "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/",
+    "source": "the-decoder.com",
+    "published": "2026-12-27T12:33:14.693369+00:00"
+  },
+  {
+    "title": "Endings and Beginnings",
+    "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+    "source": "simonwillison.net",
+    "published": "2026-12-27T12:34:04.556183+00:00"
   }
 ]
