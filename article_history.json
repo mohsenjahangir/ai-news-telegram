@@ -1,23 +1,5 @@
 [
   {
-    "title": "Claude Code 2.1.353 – MCP Skills Go GA, Dozens of Fixes - Meteora Web",
-    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWlLVEhEMnZ4MDI2bjZHQnpkbnliekJMcTRRUGoxWHlMZWtSbkpPcllZZ3M0TmphemV1d2VRemNmMFZCV0FidHB0ejFoS19UbWtNajVvWUdiVWdwZ2dDNEE4MHlzOEo1WEtPbEQtaGVrdVVkbzNCSDVPOVJfX2Utd1lvclloYndyanlSMzc3dms2TDRyMVdkazFMal9aT1lxMVVtd3h6X3BKQXFu?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T03:18:13.691332+00:00"
-  },
-  {
-    "title": "Anthropic Adds Task Commands, Dictation, and Live Translate to Claude Voice Mode - NewsBreak: Local News & Alerts",
-    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbzBUaHlqNU1LWFI0ZmFjN1NLQ2l0ckFRV0ZDeHRodVYwR3RvWUlmbEswd3h2R1MzVEdpbTRGQk1ib1dQREZCNmFUM2k5NEUxRDlRSFZndm93YzFkN29RWmRKU1ZfMUF4aUlYTUYwekJIQlJMU2JNWDZrT2Z5NGRrTlcxU3RuSk5BcnhCQ0N6cXpIRnhhTzlSMWVBUEoyeEo5b2NWWllsZTJRN3N4ZjYwU2Y3R0xFTjZXb1k4aHExRUlVUTBaSndfbEljSUtRWENOWDFn?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T03:19:29.355496+00:00"
-  },
-  {
-    "title": "‘Bazooka’? ‘melon’? It doesn’t matter what it is, a family safe word could protect you from AI scams",
-    "link": "https://www.theguardian.com/money/2026/dec/20/family-safe-word-protect-yourself-from-ai-voice-scams",
-    "source": "theguardian.com",
-    "published": "2026-12-20T11:25:42.865709+00:00"
-  },
-  {
     "title": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
     "link": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeWU3a3kxdHpzWWktVGVrY2lDTkd2ZFYyUW5veFRpeFVzWWV0aVdMcE12Qk1CSmxLT2NzWm9Rd2ExSmp1OUdXQ1l4Q0hDUlJTMXJoQU9vTXBRNUZONDE5ZUNxNkI5Q2UzWkVERFpXcWZUemhSWkJ5djRaMDdkUHRRLTBsZUZfRHBpV0hzZGVTNzlXNTBsYjlXcExsMy1IXzdjRjhfVk11VTZRLXNGZXNpdWRlX0t6Sk1lbnVsWF93?oc=5",
     "source": "news.google.com",
     "published": "2026-12-27T14:29:01.620272+00:00"
+  },
+  {
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "source": "deepmind.google",
+    "published": "2026-12-27T17:25:43.169660+00:00"
+  },
+  {
+    "title": "AI models think GPT-6.2 Astra is hilarious, humans don't",
+    "link": "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/",
+    "source": "the-decoder.com",
+    "published": "2026-12-27T17:27:20.296403+00:00"
+  },
+  {
+    "title": "Advancing voice intelligence with new models in the API",
+    "link": "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api",
+    "source": "openai.com",
+    "published": "2026-12-27T17:30:19.438725+00:00"
   }
 ]

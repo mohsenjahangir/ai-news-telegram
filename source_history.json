@@ -1,7 +1,4 @@
 [
-  "techcrunch.com",
-  "the-decoder.com",
-  "news.google.com",
   "news.google.com",
   "wired.com",
   "news.google.com",
@@ -10,5 +7,8 @@
   "simonwillison.net",
   "news.google.com",
   "theguardian.com",
-  "news.google.com"
+  "news.google.com",
+  "deepmind.google",
+  "the-decoder.com",
+  "openai.com"
 ]
