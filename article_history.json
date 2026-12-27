@@ -1,23 +1,5 @@
 [
   {
-    "title": "The ‘Dune’ Universe Hates AI Weapons. We All Should",
-    "link": "https://www.wired.com/story/dune-ai-weapons-warfare/",
-    "source": "wired.com",
-    "published": "2026-12-19T20:50:49.681177+00:00"
-  },
-  {
-    "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-    "source": "blog.google",
-    "published": "2026-12-19T20:51:53.862533+00:00"
-  },
-  {
-    "title": "Former researchers accuse OpenAI and Anthropic of bending safety standards to keep up in the AI race",
-    "link": "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race/",
-    "source": "the-decoder.com",
-    "published": "2026-12-19T23:25:05.716331+00:00"
-  },
-  {
     "title": "Developers Release \"MIT + No Claude\" License That Bars Anthropic From Using Their Code After Company Restricts Pretraining Research In New Models - OfficeChai",
     "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQbmR5THlyZlMtUy1CVWVBZ3ZabDkyZnU2djJuZkVibEFURzdlOGFMa0ViWDc5bzl1bFFqOU1kYzFlOEE3TjdKdUhfa3VSM3A5U1hyOHpFaEx3aS1zTWZzYlZmNUtaYjY3MXZPNXhDdkVYcnRXNk1nUURMaEgzOTFtTHRRWmE4Tk1JS3VmOTNKZlV4Z0xaWXJoTUlvRUJlbFBQU2tjZHlkdmNHbUVTNGNWQmZlZWk4OWd2UVEtbF9FYjBWa2ExblM1bDdWRFNZUjdRbFpoRGlfS1NmcUR6dmdEb0dNVERiT19fUnZwbHlJNUFCUE4zT1hRd0JyZ0M?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZGNuSC1IMHhCcy1KdkplekRGT1JaQzVTUFc4amtxQ0lyUVhSbHNtOEVwNnE4RHJZZGFzRWF1Yk5lUEZIOWlmVVcyT1haQ0pzTGo4ZGx6MHNqVXZSS2xWMWItcHlJUUc1QzFnRHJMSTk4Q3c3S0NYQ1VhVHpVUmU1SXlrdXVMaFVW?oc=5",
     "source": "news.google.com",
     "published": "2026-12-27T03:55:54.839932+00:00"
+  },
+  {
+    "title": "Claude Sonnet 5.5 tops new benchmark that asks AI agents to rebuild real apps from scratch - Arageek",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaG9yLW05R2ttMXRHbDNKNTM0cTdEWlhzeUlHOUVJd0VUamUtVHpweWJ3VWVSNnVzX0cwR0ZaQ1FHSW1QMkRncVFwTk1RYjFkM0FKXzFMZTRyVFhRNExDUkMzbEtzc0VwQWlGcFBPZGRXTjJYemdBUnlGUFNNR09tYWFVUzV6VUZ4dEpUNDJITWhIYUxkb1RYakdKaVJydlVNQlRQWkh5SDhXUDNjTTRzdTJoU2hfVFhv?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T11:25:04.857502+00:00"
+  },
+  {
+    "title": "It’s Official. I’m a Widget Guy Now",
+    "link": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
+    "source": "wired.com",
+    "published": "2026-12-27T11:26:38.256215+00:00"
+  },
+  {
+    "title": "Is Claude Safe? Privacy, Cowork and Claude Code Risks - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGZXNqWXFaSzVFZmViclVDeHZBODV5cXVFODFfeTlwM3hjUE9IZm80a0FQdlFjbmdUWjZkcnFSRld5VHJJZWV1MzBfWQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T11:28:04.137438+00:00"
   }
 ]
