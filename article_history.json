@@ -1,23 +1,5 @@
 [
   {
-    "title": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
-    "link": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
-    "source": "marktechpost.com",
-    "published": "2026-12-20T16:45:27.737016+00:00"
-  },
-  {
-    "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-    "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
-    "source": "techcrunch.com",
-    "published": "2026-12-20T16:47:30.902634+00:00"
-  },
-  {
-    "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
-    "link": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
-    "source": "theguardian.com",
-    "published": "2026-12-20T17:24:58.880245+00:00"
-  },
-  {
     "title": "ChatGPT's voice mode can see now too - Ammon News",
     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9nZWU0dGx0X0xjX19fdFJXREFKVWd2ck44SWxkdkVVMm44ZGVsbVVacnJMaDhYUlQydFNjWGVFaTRPc2d0RnJhcHRrR0hZZw?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1HMEhJUHRQaVR4eGJxcmE2WGtiRFg3V0FoUkVCRkFRU2pQaDJJZzlHTUpSeFgxVmU0ZjI5dEZseVV5VFl3bm9LMU5QbHZjaURNVW8xbjJ6UHlnWGt6MU1iVldTUGxIUldfZUM0ZXU4Mk5CYzJUaURQQg?oc=5",
     "source": "news.google.com",
     "published": "2026-12-27T21:53:52.148352+00:00"
+  },
+  {
+    "title": "Designing AI agents to resist prompt injection",
+    "link": "https://openai.com/index/designing-agents-to-resist-prompt-injection",
+    "source": "openai.com",
+    "published": "2026-12-27T23:26:04.156735+00:00"
+  },
+  {
+    "title": "AI-generated words and images require human oversight | Letters",
+    "link": "https://www.theguardian.com/technology/2026/dec/27/ai-generated-images-and-words-still-require-human-oversight",
+    "source": "theguardian.com",
+    "published": "2026-12-27T23:27:03.051490+00:00"
+  },
+  {
+    "title": "Vodafone data breach exposes banking details of some UK customers",
+    "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-27T23:29:20.388937+00:00"
   }
 ]
