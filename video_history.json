@@ -198,5 +198,10 @@
     "asset": "the-decoder.de/wp-content/uploads/2026/12/looped-transformer-en.mp4",
     "article": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
     "used": "2026-12-26T20:27:27.205640+00:00"
+  },
+  {
+    "asset": "storage.googleapis.com/gdm-deepmind-com-prod-public/media/-yaxkswmmfkfcs4f/alphaevolve__cover.mp4",
+    "article": "AlphaEvolve: How our Gemini-powered coding agent is scaling impact across fields",
+    "used": "2026-12-27T02:28:25.696991+00:00"
   }
 ]

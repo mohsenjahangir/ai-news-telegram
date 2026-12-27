@@ -1,23 +1,5 @@
 [
   {
-    "title": "Multi-agent AI systems fall prey to bureaucracy and herd mentality, study shows",
-    "link": "https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/",
-    "source": "the-decoder.com",
-    "published": "2026-12-19T17:26:30.503612+00:00"
-  },
-  {
-    "title": "What will AI do in 2027? Model collapse, cybersecurity hacks and physics revolution",
-    "link": "https://www.nature.com/articles/d41586-026-04069-w",
-    "source": "nature.com",
-    "published": "2026-12-19T17:28:03.401488+00:00"
-  },
-  {
-    "title": "OpenAI's AI agents took on more research decisions while humans lost track",
-    "link": "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/",
-    "source": "the-decoder.com",
-    "published": "2026-12-19T20:25:35.397180+00:00"
-  },
-  {
     "title": "Perplexity for Mac can now import your Codex and Claude Code setup - 9to5Mac",
     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNVlfMlZLRTFGbmZfd2NYS1JTZzlNZzBIM2gwVDJXcFZCWll1Z092WW9xN2RFUDM1ckE5MjJkalR3NHQxelRIaDlYUmJlbGxzaE1EYzlhSGE5c3pVaFNPLWtZeWVreXFfTUFYWW9KQjgyN25BMzhTUE9wVUp3bDFHQQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObWI2Qm9ZNmVtNGYwdjJZdFpzbmJ0X0VRVzlxYzNCX2N1ck1sZTctYUVLX1J4V0YwYUt6a0FSM2x4RklLbnZDQmZWVkZsMEZ5aXNXVFN5S2F5ZExBUnNfRm1lakRKd1FFM3Z4R2RGSDk3SXpKZlUzeV9zZm1ZakNaMkM4VndqMWllT0NKcW93TGt5RVBYTFdZT1N2RThXdw?oc=5",
     "source": "news.google.com",
     "published": "2026-12-26T23:28:29.634214+00:00"
+  },
+  {
+    "title": "Google opens access to Gemini 4 Carbon: what the new AI model can do - MY.UA",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa3NvZnF5QmVQRlNRZzluRFRGYmpYXzRBaEdaNDU3dWtDTEtXcWc5VjFpcUtQSzE3Z2JvcGdqM04zVjVtd2lOX0FmU0I3LVlPUXFQcEMydjZ2NVd2bHFmSldCaDQ2WnE1VklnZFAxc1JhQUVLdENYeWVFOTQ1Qm02dVRRal8zNy1aME5ib3VqazhrWmZTMk85RWFscmJ0bmhKRGp4N3NYZXJkQ2wt0gGuAUFVX3lxTFBoRGh3aDc1RUlOSnE1cTRqazBIVU1EUUw4NmNPeXAzZTM4TDVIWDBkamNDUjVQa1RaT0hmQ1B3OVpWZWd2X2psNTY3OFZ1VEV5dDBCUHVGb2VPZXNPTk1GMGVoTUd5ejhDblRhajZqMGRpYXYwbXV0akFFSUZDQlRXVUhhamlVbFp5TV91RTZldUxPZGZPQkNHelhmNFVxdHctdnY4V3dQRW9USGxRQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-27T02:25:17.223582+00:00"
+  },
+  {
+    "title": "How enabling two settings tripled our scores on the ARC-AGI-3 benchmark",
+    "link": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores",
+    "source": "openai.com",
+    "published": "2026-12-27T02:26:56.412015+00:00"
+  },
+  {
+    "title": "AlphaEvolve: How our Gemini-powered coding agent is scaling impact across fields",
+    "link": "https://deepmind.google/blog/alphaevolve-impact/",
+    "source": "deepmind.google",
+    "published": "2026-12-27T02:28:25.695881+00:00"
   }
 ]
