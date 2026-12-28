@@ -1,23 +1,5 @@
 [
   {
-    "title": "Bun 1.5 compiler behind Claude Code's 40% memory cut opens to everyone - news.lavx.hu",
-    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaFppYnFuR3h2WTAyWlRJRkJOdkFoeWVBSVdnTEhSeHlYLUhjaXI3OFRodUJ5eDN2aUVpNzIyU2Y3aGR1dHhYRklMeEtCSk1KVm5WNmx2QlhvVjFDSE5LOEtlX0xBYThRR09sODVCbVluUEVQMjVNUUhYWm5YQUJFRGRaOXlXcm1aWk90Q29HUWpra2NKMUZGTktSYS1fRjA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T21:03:42.539016+00:00"
-  },
-  {
-    "title": "Google launches Gemini Titanium cybersecurity model and two new Gemini Live voice models - SiliconANGLE",
-    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMXYtRDZnYUdWbnVCTVJmYXZzYkFja3V1b3l2UjdKMmlCZnJSZ1lLeEdJTk9GOElCMXFPRU95QnVvWFlLcjJUczRTM0t5QVRITllqTFY4cHFvMTlEb1lVNjhlTEc5c0VQS2lMemJxOEdFeURGQVB6ZlBSYlotUVk1RVNtajFuR0w3dkQyS2xIWTloVGxxVGZvWmNDUHpEbTd4eUhBc3RDR3lkRWpBVkxBMzc5VTA5eHlXbDVGdWpvRWpaTnM?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T21:05:01.774135+00:00"
-  },
-  {
-    "title": "Meet Shepherd, the Meta-Agent Keeping Rogue AI in Check",
-    "link": "https://spectrum.ieee.org/ai-agent-manager",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-20T23:25:09.559784+00:00"
-  },
-  {
     "title": "Measuring how AI agents handle everyday wet-lab science",
     "link": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
     "source": "openai.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
     "source": "cnbc.com",
     "published": "2026-12-28T04:23:38.617335+00:00"
+  },
+  {
+    "title": "The Most Dangerous People on the Internet in 2026",
+    "link": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
+    "source": "wired.com",
+    "published": "2026-12-28T11:26:02.495906+00:00"
+  },
+  {
+    "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+    "link": "https://apnews.com/article/singapore-megaspeed-charges-nvidia-chips-transfers-98d10c6a918aaebd940a7efabb7768c2?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
+    "source": "flipboard.com",
+    "published": "2026-12-28T11:27:43.710414+00:00"
+  },
+  {
+    "title": "Google Gemini Image Generation Crisis: A PR Case Study - Everything-PR",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05ZVlVQW5HTFV3TFowQjU5b1UzRnpTd3hNa2wxenN2SnVUblUwSTU2aFJoSTRNZFR2V0lsaUJvNHZtTjY1NGtkd0hVOThsc25TTEpTTGxXdk9PZmRaaDdYM1NkejlkRXM?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T11:29:26.693167+00:00"
   }
 ]

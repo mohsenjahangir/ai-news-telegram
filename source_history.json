@@ -1,7 +1,4 @@
 [
-  "marktechpost.com",
-  "the-decoder.com",
-  "news.google.com",
   "openai.com",
   "theguardian.com",
   "bleepingcomputer.com",
@@ -10,5 +7,8 @@
   "news.google.com",
   "openai.com",
   "theguardian.com",
-  "cnbc.com"
+  "cnbc.com",
+  "wired.com",
+  "flipboard.com",
+  "news.google.com"
 ]
