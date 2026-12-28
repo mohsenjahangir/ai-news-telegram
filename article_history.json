@@ -1,23 +1,5 @@
 [
   {
-    "title": "AMPLIFAI: A Multiphase CT Dataset for Benchmarking Clinical Reasoning in LI-RADS Assessment of Liver Lesions",
-    "link": "https://arxiv.org/abs/2608.14778",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-21T11:27:27.416064+00:00"
-  },
-  {
-    "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports - Reuters",
-    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQczhSY3hya1A5c1o5V2ZNR3RKWDhIbmF1UTZHWkMwVEVpMG9SQVcydXQ1aWxEeWs1bkVGUFlkd1VBdWVPcHh5MWVsSWZaSEpqVkFKNGVrS01GVkVsVHE0VVlTTXE4RUphVTVNVEFXbEE5SXdZb0g2bk9DdE01aGZYWnFDcmo3aUhobHg4VlJUV1FnT09GYzhLY3FKa09OUWJvUnkxbW9CNklIMHFRNnF0RlR0dHdORW9Ya0FBS3p2OFJLdVg2RVE?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-21T11:30:57.056597+00:00"
-  },
-  {
-    "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
-    "link": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-    "source": "cnbc.com",
-    "published": "2026-12-21T14:01:52.943277+00:00"
-  },
-  {
     "title": "Nestlé data breach exposed information of 1 million accounts",
     "link": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
     "source": "bleepingcomputer.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
     "source": "theguardian.com",
     "published": "2026-12-28T17:27:28.757137+00:00"
+  },
+  {
+    "title": "Vague prompts are holding your AI coding agent back, new benchmark shows",
+    "link": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+    "source": "the-decoder.com",
+    "published": "2026-12-28T20:25:27.970794+00:00"
+  },
+  {
+    "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+    "link": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "source": "aws.amazon.com",
+    "published": "2026-12-28T20:26:41.240858+00:00"
+  },
+  {
+    "title": "Musk's Grok 4.8 ranks sixth in AI benchmark as 1.8T model advances - Bol News",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQVRESHpMMzZab2JmeVFqblU2SGpHV1UwX3R0WVRQWmxkQWc1aVZZUmppcEFVaWJRM3haYzZwb0ZnbVF5TUNBUE5LZEc4ZHBoeTVnbzAxMWhJT1VNRkNlODFqV2tLT0kwdTZaUUZVdndkdVBxU2ktWU9Ga1RmTzZEV190dmI1Z3dHeHg0aFhibWRMTVN0MzlPaFNn?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T20:28:14.080717+00:00"
   }
 ]
