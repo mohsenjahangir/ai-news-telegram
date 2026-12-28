@@ -1,7 +1,4 @@
 [
-  "Gemini's getting some dedicated cryptanalysis safeguards, which is damn reassuring. Guess someone realized they didn't want their shiny new AI model to be a hacker's playground. Now they're trying to lock it down, and that's one hell of a good idea.",
-  "GPT-6.2 Astra bombed in The New Yorker's cartoon caption contest, losing to humans 74 percent of the time. It seems AI models like Claude and Gemini thought Astra's jokes were hilarious, but humans just didn't get it. Guess you could say Astra's humor is a bit of a robot inside joke.",
-  "OpenAI's API just got a voice boost with new realtime models that can reason, translate, and transcribe speech. These models enable more natural voice experiences, which is damn cool. Now you can mess around with voice interactions that actually make sense, and that's one hell of an upgrade.",
   "Claude Code went totally bonkers, spitting out 62,000 tokens before the user even started coding. They had to tear their setup apart to figure out what the hell was going on. Guess that's one hell of a verbose welcome message.",
   "Britain's safeguards against AI attacks are weak, and it's not the AI's fault - they're just exploiting existing weaknesses. Operators leave control systems open to the internet for convenience, which is a bloody mess waiting to happen. Now we're facing a potential \"AI Chernobyl\" because people wanted to save a buck on staffing. That's one hell of a cost-cutting measure.",
   "Google's adding some guardrails to Gemini to prevent it from messing up cryptography. Guess they don't want their AI model to be a hacker's best friend. Now Gemini's got some safeguards, and that's one hell of a relief.",
@@ -13,5 +10,8 @@
   "Vodafone's got a bloody mess on its hands with a data breach affecting fewer than 25,000 UK customers. Banking details and partial payment card info are potentially out in the open. What a hell of a way to lose customer trust. Guess their security measures didn't quite pull it off.",
   "Gemini 4 Argon's got some new benchmarks and a price tag. Fello AI's got the lowdown on what's replaced it, but let's be real, the real question is what's actually new here. Guess we'll just have to mess around with it to find out, and hopefully it won't be a load of crap.",
   "Researchers at UC Berkeley and Truthful AI",
-  "Fello AI is pitting Gemini Spark against Claude Cowork"
+  "Fello AI is pitting Gemini Spark against Claude Cowork",
+  "Podium's built an AI teammate called Jerry using OpenAI's GPT-5, and it's driving 300% growth for over 10,000 small to medium-sized businesses. Jerry's the AI agent helping Main Street businesses serve customers better. That's one hell of a sales pitch, but if it actually works, that's a bloody good start. Now let's see if Jerry can keep it up without screwing up.",
+  "Trump's decided not to veto the Export Controls Modernization Act of 2026, which tightens controls on AI chip exports. He's still trashing the bill, calling it \"misguided legislation\" that'll damage US-China relations. Guess that's one hell of a way to throw shade while still letting a law pass.",
+  "South Korea's AI boom is reshaping the country, from chip workers' pay to K-pop. It's also drawing students to semiconductor degrees, because who doesn't want to work on the tech behind their favorite BTS music videos? Now AI's in public services and pop culture, and that's one hell of a cultural shift."
 ]

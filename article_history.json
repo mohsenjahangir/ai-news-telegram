@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic to block Claude from being used to pretrain new AI models",
-    "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-    "source": "cnbc.com",
-    "published": "2026-12-20T20:26:41.900416+00:00"
-  },
-  {
-    "title": "OpenAI shows the AI self-optimization potential Anthropic warned about",
-    "link": "https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/",
-    "source": "the-decoder.com",
-    "published": "2026-12-20T20:28:06.868201+00:00"
-  },
-  {
-    "title": "Slide two hands across the face: how experts create AI-related signs for BSL",
-    "link": "https://www.theguardian.com/society/2026/dec/20/slide-two-hands-across-the-face-how-experts-create-ai-related-signs-for-bsl",
-    "source": "theguardian.com",
-    "published": "2026-12-20T21:01:51.704460+00:00"
-  },
-  {
     "title": "Bun 1.5 compiler behind Claude Code's 40% memory cut opens to everyone - news.lavx.hu",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaFppYnFuR3h2WTAyWlRJRkJOdkFoeWVBSVdnTEhSeHlYLUhjaXI3OFRodUJ5eDN2aUVpNzIyU2Y3aGR1dHhYRklMeEtCSk1KVm5WNmx2QlhvVjFDSE5LOEtlX0xBYThRR09sODVCbVluUEVQMjVNUUhYWm5YQUJFRGRaOXlXcm1aWk90Q29HUWpra2NKMUZGTktSYS1fRjA?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMTmllT2xrR2wyTGQ1VnNoVWNhQ0Vjd1lHX1U4YWJhTGhkQzNaQTJiVTdaTkswNE8yTVNTUGJHN0l6TU9VcVBnZVpRb0JodVpDOTFnckRhdGRidG9temlz?oc=5",
     "source": "news.google.com",
     "published": "2026-12-28T02:27:44.283250+00:00"
+  },
+  {
+    "title": "How Podium is arming 10,000+ SMBs with AI agents",
+    "link": "https://openai.com/index/podium",
+    "source": "openai.com",
+    "published": "2026-12-28T04:21:30.990561+00:00"
+  },
+  {
+    "title": "Trump says he will not veto bill to toughen controls on AI chip exports",
+    "link": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+    "source": "theguardian.com",
+    "published": "2026-12-28T04:22:20.897623+00:00"
+  },
+  {
+    "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+    "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+    "source": "cnbc.com",
+    "published": "2026-12-28T04:23:38.617335+00:00"
   }
 ]
