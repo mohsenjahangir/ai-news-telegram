@@ -1,23 +1,5 @@
 [
   {
-    "title": "Bun 1.5 AOT Compiler: Claude Code Reports 40% Less Memory - Emergent",
-    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1Ya2NGWUpIcFgwVGFwcnZZQTFYMzB2ZXotNWNyanZvbzZ6N0ZaNDlHUTJ0dW90N3FlTGdhUlBTSXZUMnUwNzJTbmdKMW94MmZYejRYSUdjWHFxSXhUN1dpVk0wWTQ4TzUzV3QteDUwVFIzV3ExU21XTTVxWWF6UQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-21T02:27:25.539478+00:00"
-  },
-  {
-    "title": "Bun 1.5: AOT Compiler Cuts Claude Code Memory 40% - explainx.ai",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMHlUVzZEQ3hCNkt1MWVXMEdKbWVzUUU2TnZzSklaN0VGMzFkaGdiNEs3elVJVk8yZHMyQlBUNmttS3pvbUlJWkNwOGdTVHV6OXJVX2o4OWFSRTNFOGpPR0tPUGppaktQQnIwQWdDMERhS2RaWW5HOGRfbmVkdlpLTWJyajlNVllOeFVnWC05WVdjRFFJUFQxdG9rakdtS3VES20wSl95RQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-21T02:28:44.970887+00:00"
-  },
-  {
-    "title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
-    "link": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-21T03:38:31.934401+00:00"
-  },
-  {
     "title": "Advancing computer use with Ironclad",
     "link": "https://openai.com/index/advancing-computer-use-with-ironclad",
     "source": "openai.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/technology/video/2026/dec/28/black-box-the-chatbots-spirals-episode-1",
     "source": "theguardian.com",
     "published": "2026-12-28T14:29:07.155596+00:00"
+  },
+  {
+    "title": "Brain-Like Computing Is Coming to Consumers in 2027",
+    "link": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-28T15:24:39.111886+00:00"
+  },
+  {
+    "title": "Users could be liable for what AI agents do, even when they have little control over them",
+    "link": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+    "source": "the-decoder.com",
+    "published": "2026-12-28T15:26:00.734276+00:00"
+  },
+  {
+    "title": "OpenAI made an official plugin for Claude Code, it's very weirdly useful - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQM0JFMHFLV2hFd1A1S3pQZWtCTm9kb3hob29vT2lWOHpMRFBLQ281ZkJZbWt0SjFHRXhGWXlvZ1JUT2dNRmYzNFpmNEtaZ25UTktreklXYnFNMGFueGZSNTA4LUZpMF92aXVyVkctUFI1YU5xR0lEeXNpQ3ZGT0ltYnJiWXBVMWczV25nV2lWSlFkXzlhekN4RE1QWHc?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T15:27:45.456919+00:00"
   }
 ]
