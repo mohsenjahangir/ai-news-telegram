@@ -1,23 +1,5 @@
 [
   {
-    "title": "Advancing computer use with Ironclad",
-    "link": "https://openai.com/index/advancing-computer-use-with-ironclad",
-    "source": "openai.com",
-    "published": "2026-12-21T03:39:19.701684+00:00"
-  },
-  {
-    "title": "Maybe your AI setup doesn't need a whole team of agents after all",
-    "link": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/",
-    "source": "the-decoder.com",
-    "published": "2026-12-21T03:40:35.057346+00:00"
-  },
-  {
-    "title": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU Physics Simulation",
-    "link": "https://arxiv.org/abs/2609.35639",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-21T11:25:56.618668+00:00"
-  },
-  {
     "title": "AMPLIFAI: A Multiphase CT Dataset for Benchmarking Clinical Reasoning in LI-RADS Assessment of Liver Lesions",
     "link": "https://arxiv.org/abs/2608.14778",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQM0JFMHFLV2hFd1A1S3pQZWtCTm9kb3hob29vT2lWOHpMRFBLQ281ZkJZbWt0SjFHRXhGWXlvZ1JUT2dNRmYzNFpmNEtaZ25UTktreklXYnFNMGFueGZSNTA4LUZpMF92aXVyVkctUFI1YU5xR0lEeXNpQ3ZGT0ltYnJiWXBVMWczV25nV2lWSlFkXzlhekN4RE1QWHc?oc=5",
     "source": "news.google.com",
     "published": "2026-12-28T15:27:45.456919+00:00"
+  },
+  {
+    "title": "I replaced four desktop utilities with tiny Claude Code builds, and I don't have to install anything for one-off jobs ever again - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdWRhdXRkRjgwN0M2cHh3aldFWW5xTndBS2ZuSkFHX0hNNWdLSWtQRWRnYXoyekRqRWZURlBLZFJETTF1Qm1PRFNpVElZWkRHQ1pzT2dCT2ZnZno3VGw5NEI2V01CWGR4MFl2S1ZqN0ozdy1Pb2MwSDR5bllQRTI3Nm5mdGJzV3ZzeEgtLVdmRnJhSEFSTjVZWjV2WDVwZU1mbmVvQ1Y5aUhXYjltaTlKXzY2a0FoS202R1NIZ2F3d1lxel9vOFAyYUNwYzVBZw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T17:25:13.110624+00:00"
+  },
+  {
+    "title": "Mistral AI discloses breach, asks users to rotate credentials",
+    "link": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-28T17:26:06.687400+00:00"
+  },
+  {
+    "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+    "link": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+    "source": "theguardian.com",
+    "published": "2026-12-28T17:27:28.757137+00:00"
   }
 ]

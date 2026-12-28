@@ -1,7 +1,4 @@
 [
-  "openai.com",
-  "theguardian.com",
-  "cnbc.com",
   "wired.com",
   "flipboard.com",
   "news.google.com",
@@ -10,5 +7,8 @@
   "theguardian.com",
   "spectrum.ieee.org",
   "the-decoder.com",
-  "news.google.com"
+  "news.google.com",
+  "news.google.com",
+  "bleepingcomputer.com",
+  "theguardian.com"
 ]
