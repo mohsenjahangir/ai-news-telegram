@@ -1,23 +1,5 @@
 [
   {
-    "title": "ChatGPT's voice mode can see now too - Ammon News",
-    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9nZWU0dGx0X0xjX19fdFJXREFKVWd2ck44SWxkdkVVMm44ZGVsbVVacnJMaDhYUlQydFNjWGVFaTRPc2d0RnJhcHRrR0hZZw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T17:26:13.987292+00:00"
-  },
-  {
-    "title": "Anthropic’s new Claude Code proxy keeps credentials separate, but some data still leaves - Superpower Daily",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWVdGNnhyNUtiRjF4VkNhcjZ1bkhsUGtBeDdaQng1MmdsbWFsdVlWZzlCbTFTR3RVN002MUdZY1VuRWpyV1U1ZnpMRjAwNUJjMWpUdnpPbHhTNnhwYk1Pdl9WUlhhcU5CbVpCOXh0dzl4YVVhQW1QS0sxYkltYWpPT0NEWDVlME04eHNVaWQxbTRial9NVEF4em9SemV5RVVYWXZUQnpqQWVSazVuampSYXJWTExvUjQ2VVg4UUVB?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-20T17:26:59.854658+00:00"
-  },
-  {
-    "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
-    "link": "https://apnews.com/article/nvidia-lutnick-huang-export-controls-ai-chips-154d0d0aa1d72b540fdd49ca5e1e7cac?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTechnology",
-    "source": "flipboard.com",
-    "published": "2026-12-20T20:25:23.345610+00:00"
-  },
-  {
     "title": "Anthropic to block Claude from being used to pretrain new AI models",
     "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
     "source": "cnbc.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
     "source": "bleepingcomputer.com",
     "published": "2026-12-27T23:29:20.388937+00:00"
+  },
+  {
+    "title": "Gemini 4 Argon: Benchmarks, Price and What Replaced It - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE41R1NZRmRFWW1jbkxEMkZxUEtidlUxYV80eDlZSUdFdDBtSnd0R0NYdUdIZzByQVQzcFVyX1Vhck9JUlh2OHBadmxWYw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T02:25:16.755793+00:00"
+  },
+  {
+    "title": "\"Poisonless Poisoning\" lets researchers plant backdoors in AI models with tiny tweaks to training prompts",
+    "link": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
+    "source": "the-decoder.com",
+    "published": "2026-12-28T02:26:18.372458+00:00"
+  },
+  {
+    "title": "Gemini Spark vs Claude Cowork: Which AI Agent Wins? - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMTmllT2xrR2wyTGQ1VnNoVWNhQ0Vjd1lHX1U4YWJhTGhkQzNaQTJiVTdaTkswNE8yTVNTUGJHN0l6TU9VcVBnZVpRb0JodVpDOTFnckRhdGRidG9temlz?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T02:27:44.283250+00:00"
   }
 ]
