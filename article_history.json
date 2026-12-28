@@ -1,23 +1,5 @@
 [
   {
-    "title": "Measuring how AI agents handle everyday wet-lab science",
-    "link": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
-    "source": "openai.com",
-    "published": "2026-12-20T23:26:41.584647+00:00"
-  },
-  {
-    "title": "Meta turns your Muse AI chats into personalized Instagram and Facebook ads",
-    "link": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/",
-    "source": "the-decoder.com",
-    "published": "2026-12-20T23:27:48.312762+00:00"
-  },
-  {
-    "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-    "source": "theverge.com",
-    "published": "2026-12-21T02:25:36.110351+00:00"
-  },
-  {
     "title": "Bun 1.5 AOT Compiler: Claude Code Reports 40% Less Memory - Emergent",
     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1Ya2NGWUpIcFgwVGFwcnZZQTFYMzB2ZXotNWNyanZvbzZ6N0ZaNDlHUTJ0dW90N3FlTGdhUlBTSXZUMnUwNzJTbmdKMW94MmZYejRYSUdjWHFxSXhUN1dpVk0wWTQ4TzUzV3QteDUwVFIzV3ExU21XTTVxWWF6UQ?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05ZVlVQW5HTFV3TFowQjU5b1UzRnpTd3hNa2wxenN2SnVUblUwSTU2aFJoSTRNZFR2V0lsaUJvNHZtTjY1NGtkd0hVOThsc25TTEpTTGxXdk9PZmRaaDdYM1NkejlkRXM?oc=5",
     "source": "news.google.com",
     "published": "2026-12-28T11:29:26.693167+00:00"
+  },
+  {
+    "title": "Claude Code Creator Reveals New Workflow: 90% of Tasks Handed to Projects, Approval Authority Given to Another AI - BigGo Finance",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1xUHQwRGduWFlVOWZITmZGbG9hc0JJaDdCZ3lnUVQxV3JhWVV6a3ItYkVqSjdydjAzemc1SU1KUTBJbHdkSlVrX25MODJVTHpPWFl3dDBLV2Yzck55ZU1zWjhKbFQwMGtmU2lSbTJYRnluV3d1N3c?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-28T14:25:31.381028+00:00"
+  },
+  {
+    "title": "AI agents and AI-assisted peer reviews are standardizing statistical methods across science",
+    "link": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/",
+    "source": "the-decoder.com",
+    "published": "2026-12-28T14:27:19.492987+00:00"
+  },
+  {
+    "title": "Black Box: The Chatbots | Spirals | Episode 1",
+    "link": "https://www.theguardian.com/technology/video/2026/dec/28/black-box-the-chatbots-spirals-episode-1",
+    "source": "theguardian.com",
+    "published": "2026-12-28T14:29:07.155596+00:00"
   }
 ]
