@@ -1,23 +1,5 @@
 [
   {
-    "title": "OpenAI's GPT-Ada solves a research problem that stumped an expert for years",
-    "link": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
-    "source": "the-decoder.com",
-    "published": "2026-12-22T05:58:40.684823+00:00"
-  },
-  {
-    "title": "I Built a Claude Code Plugin That Puts My Idle GPU to Work - HackerNoon",
-    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNM1QyTzUwVzF3Z1BRaGpkWGo3bzBndFBFSElGQmpCU2ZPdGNsWmt2M3VOWTJHU04zd08zTWhKY2xESEptYTUxb24yMkp6czEwYTNpUUpnMk5EOUVLSlpVbExfVld3dkYyX1dGdXU1ZGExdVFmTTY5bXNISW8yLXV3S2s0d2NQR0dN?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-22T05:59:49.345292+00:00"
-  },
-  {
-    "title": "How Do We Cross the Boundary of Human Knowledge? SkillBuffBench, a Benchmark for Skill-Augmented AI Agents",
-    "link": "https://arxiv.org/abs/2611.22017",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T11:27:40.910401+00:00"
-  },
-  {
     "title": "FrontierAnimation: Benchmarking the Limits of Coding Agents on Complex 2D and 3D Animation Tasks",
     "link": "https://arxiv.org/abs/2612.33372",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVDZGWU9nZDJtRDU0N0Y2SWlJWTJjYUdZMVdTbnozTnY4UEZualdlVDQyV0xyUEtlVXl5bTV1ZTYzb3haRTVkYV84WkxaUWNvelB3TEFlUkt6YkFHTmVlVDFXU0hYbGZNOWJlMkwzd0FueFJqWVRwRmV2VkxIM1A1dVIxazdNZw?oc=5",
     "source": "news.google.com",
     "published": "2026-12-29T20:32:30.358228+00:00"
+  },
+  {
+    "title": "Datasette video advent calendar retrospective",
+    "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+    "source": "simonwillison.net",
+    "published": "2026-12-29T23:02:25.403868+00:00"
+  },
+  {
+    "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+    "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-29T23:05:35.111184+00:00"
+  },
+  {
+    "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+    "link": "https://arxiv.org/abs/2612.34295",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-29T23:08:04.532457+00:00"
   }
 ]
