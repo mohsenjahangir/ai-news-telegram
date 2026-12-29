@@ -1,23 +1,5 @@
 [
   {
-    "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
-    "link": "https://arxiv.org/abs/2612.29884",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T02:27:54.486674+00:00"
-  },
-  {
-    "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
-    "link": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
-    "source": "cnbc.com",
-    "published": "2026-12-22T02:28:58.366800+00:00"
-  },
-  {
-    "title": "Perplexity's new coding agent outscores Claude Code and Antigravity on a leading coding benchmark - The New Stack",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ERVUtSHdvUHJlS1lqdHUwZGlfMEdObUtTdTNnM0J6LXExS2ZITFAtLXZRTW1rR3F6bXJ6QjY3QnduUzJlektQbXpONWJ1ZEpBVVdoeGs0RmZVS0szNWpweGxLS05kVXBDMmVn?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-22T05:57:02.746364+00:00"
-  },
-  {
     "title": "OpenAI's GPT-Ada solves a research problem that stumped an expert for years",
     "link": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2611.35868",
     "source": "rss.arxiv.org",
     "published": "2026-12-29T17:33:07.580087+00:00"
+  },
+  {
+    "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-29T20:26:50.542964+00:00"
+  },
+  {
+    "title": "GRPO-MMS: A Cross-Generator Benchmark and Multi-Granularity Reward Learning for Multimodal Scam Detection",
+    "link": "https://arxiv.org/abs/2612.43436",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-29T20:29:29.138233+00:00"
+  },
+  {
+    "title": "Claude Code Pricing: Pro $20 vs Max $100 vs Ultra $200 - shattered.io",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVDZGWU9nZDJtRDU0N0Y2SWlJWTJjYUdZMVdTbnozTnY4UEZualdlVDQyV0xyUEtlVXl5bTV1ZTYzb3haRTVkYV84WkxaUWNvelB3TEFlUkt6YkFHTmVlVDFXU0hYbGZNOWJlMkwzd0FueFJqWVRwRmV2VkxIM1A1dVIxazdNZw?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-29T20:32:30.358228+00:00"
   }
 ]
