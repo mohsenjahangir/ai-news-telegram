@@ -1,23 +1,5 @@
 [
   {
-    "title": "Harnessing Frontier Models for Closed-Loop Driving",
-    "link": "https://arxiv.org/abs/2612.30158",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-21T14:28:10.349011+00:00"
-  },
-  {
-    "title": "Mistral 5 arrives as Nano and Flash, the open-weight NemoChonks built with NVIDIA: specs, API pricing, license terms, benchmarks and early local tests - OpenTools",
-    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLXQwdEpGSW9XRFNEM25TVTcwOGgxNEpoWEs5b1V3RmZSRnRITWxqbHRMUl84Nk9fTGg2VmNST3Jxd1B5YXlUOFFmVng2cDNCQWpFWk1LRnVoZWdXS0JqdHJXc29qcFJPU3FSYjE0YVRWOUs1dHdVR1ZXbW52LW9MVnJEMklpQXhHdFNJSTNucGxtU1ZrUlRWSU1KNmtacGdSS2NQVm1QazJBblpqREE?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-21T14:30:03.300130+00:00"
-  },
-  {
-    "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
-    "link": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-    "source": "techcrunch.com",
-    "published": "2026-12-21T17:25:40.159776+00:00"
-  },
-  {
     "title": "The Top 6 Tech Policy Stories of 2026",
     "link": "https://spectrum.ieee.org/top-tech-policy-news-2026",
     "source": "spectrum.ieee.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/commentisfree/2026/dec/29/the-year-of-unease-the-defining-vibe-of-2026",
     "source": "theguardian.com",
     "published": "2026-12-28T23:26:50.386462+00:00"
+  },
+  {
+    "title": "Anthropic faces criticism over hidden data collection in Claude apps",
+    "link": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+    "source": "the-decoder.com",
+    "published": "2026-12-29T01:27:24.905740+00:00"
+  },
+  {
+    "title": "I’m ready to hand my inbox over to AI",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+    "source": "theverge.com",
+    "published": "2026-12-29T01:28:54.209769+00:00"
+  },
+  {
+    "title": "Meta's AI agent can list goods on Mercari. It still can't buy them - PPC Land",
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa0lCSXZBbGtOd1Y5MHNwb1ZaZTZOdG0xT2tSQ2VaRWkwSGMxT3haaG8zM0NyVk5SZzk4M2Y5MUNSSFlVYkxQX2FwcGpRWjY0TGNnNExVSHB5YjdpNnJBcXdqSjFsOThpMlo5eFUtUjR4cDB1dk9ZSmlTRG94XzlVR1ZiQmxxV05L?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-29T01:29:52.949159+00:00"
   }
 ]
