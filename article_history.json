@@ -1,23 +1,5 @@
 [
   {
-    "title": "The Top 6 Tech Policy Stories of 2026",
-    "link": "https://spectrum.ieee.org/top-tech-policy-news-2026",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-21T17:27:31.652656+00:00"
-  },
-  {
-    "title": "Instinct is the first AI agent given access to Amazon listings",
-    "link": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-    "source": "theverge.com",
-    "published": "2026-12-21T17:28:53.004475+00:00"
-  },
-  {
-    "title": "Anthropic launches two new AI models, Claude Opus 5.6 and Claude Sonnet 5.6",
-    "link": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
-    "source": "cnbc.com",
-    "published": "2026-12-21T20:26:19.770542+00:00"
-  },
-  {
     "title": "Off the Record: Demystifying Multimodal Side-Channel Inference by Frontier Models",
     "link": "https://arxiv.org/abs/2612.29847",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa0lCSXZBbGtOd1Y5MHNwb1ZaZTZOdG0xT2tSQ2VaRWkwSGMxT3haaG8zM0NyVk5SZzk4M2Y5MUNSSFlVYkxQX2FwcGpRWjY0TGNnNExVSHB5YjdpNnJBcXdqSjFsOThpMlo5eFUtUjR4cDB1dk9ZSmlTRG94XzlVR1ZiQmxxV05L?oc=5",
     "source": "news.google.com",
     "published": "2026-12-29T01:29:52.949159+00:00"
+  },
+  {
+    "title": "OpenAI’s new AI model is a huge boon — for mass surveillance - Blaze Media",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB5bDZ5b2ZqMjdYTkRXVWo3ZXpoTUJPNUI3TzlXLThjalhweG9ZbUQ5b21KbnZlZzZDWElzcnlLeFYzc2dCLUxDaUo0aVlZYUZKaUlfVlhwV2UxdFB3UnJuNTM5Y0k?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-29T02:25:21.119532+00:00"
+  },
+  {
+    "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+    "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-29T02:27:05.569584+00:00"
+  },
+  {
+    "title": "Create on-brand visuals with image generation",
+    "link": "https://openai.com/business/learn/create-on-brand-visuals-with-image-generation",
+    "source": "openai.com",
+    "published": "2026-12-29T02:29:14.902460+00:00"
   }
 ]
