@@ -1,7 +1,4 @@
 [
-  "the-decoder.com",
-  "aws.amazon.com",
-  "news.google.com",
   "news.google.com",
   "bleepingcomputer.com",
   "theguardian.com",
@@ -10,5 +7,8 @@
   "news.google.com",
   "news.google.com",
   "bleepingcomputer.com",
-  "openai.com"
+  "openai.com",
+  "rss.arxiv.org",
+  "rss.arxiv.org",
+  "the-decoder.com"
 ]
