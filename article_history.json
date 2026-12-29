@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic debuts new models with controversial restrictions on AI research",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-    "source": "theverge.com",
-    "published": "2026-12-21T23:27:23.472207+00:00"
-  },
-  {
-    "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-    "link": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-21T23:29:19.734138+00:00"
-  },
-  {
-    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-    "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-    "source": "simonwillison.net",
-    "published": "2026-12-22T00:08:56.743485+00:00"
-  },
-  {
     "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
     "link": "https://arxiv.org/abs/2612.29452",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
     "source": "the-decoder.com",
     "published": "2026-12-29T11:32:54.373763+00:00"
+  },
+  {
+    "title": "Misinformation quickly circulates online in hours after US attack on Cuba",
+    "link": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba",
+    "source": "theguardian.com",
+    "published": "2026-12-29T14:26:22.108338+00:00"
+  },
+  {
+    "title": "COMET: Contrastive Motion-Enhanced Temporal Reasoning for Video Multimodal Large Language Models",
+    "link": "https://arxiv.org/abs/2608.21030",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-29T14:28:47.222891+00:00"
+  },
+  {
+    "title": "Claude Code Founder’s AI Solution to Long-Standing Legacy Code Maintenance Problem: The Harsh Reality That Derailed It - 36Kr",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5SRTZjVE1xTXdhTnJxLWdFNnpFeElXcUFlUWpUa045Q0ZCSGw1aVJ6WmlqTm96VzREQ2FWbF9oWnRjM3I0Mm9tcHd6VG1oMDFwRmlz?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-29T14:31:28.342490+00:00"
   }
 ]
