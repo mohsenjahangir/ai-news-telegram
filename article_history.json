@@ -1,23 +1,5 @@
 [
   {
-    "title": "AutoResearchBench: Benchmarking AI Agents on Complex Scientific Literature Discovery",
-    "link": "https://arxiv.org/abs/2604.25256",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T11:28:25.113210+00:00"
-  },
-  {
-    "title": "PaperScope: A Multi-Modal Multi-Document Benchmark for Agentic Deep Research Across Massive Scientific Papers",
-    "link": "https://arxiv.org/abs/2604.11307",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T11:30:33.756619+00:00"
-  },
-  {
-    "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-    "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-23T13:01:22.027412+00:00"
-  },
-  {
     "title": "Anthropic AI agents could lie, cheat and bypass safety controls, says independent report",
     "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
@@ -1198,5 +1180,23 @@
     "link": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
     "source": "marktechpost.com",
     "published": "2026-12-30T23:20:02.053010+00:00"
+  },
+  {
+    "title": "If 2026 was the year of living dangerously, 2027 looks like a straight choice between boom and bust | Larry Elliott",
+    "link": "https://www.theguardian.com/commentisfree/2026/dec/30/2026-2027-boom-bust-investment-ai-climate-risks-global-financial-crisis",
+    "source": "theguardian.com",
+    "published": "2026-12-30T23:25:48.245642+00:00"
+  },
+  {
+    "title": "HomeSafe-Bench: Evaluating Vision-Language Models on Unsafe Action Detection for Embodied Agents in Household Scenarios",
+    "link": "https://arxiv.org/abs/2603.11975",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T23:27:39.529095+00:00"
+  },
+  {
+    "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+    "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+    "source": "theverge.com",
+    "published": "2026-12-30T23:29:24.796663+00:00"
   }
 ]
