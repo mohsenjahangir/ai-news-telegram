@@ -1,23 +1,5 @@
 [
   {
-    "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
-    "link": "https://arxiv.org/abs/2612.33016",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T14:32:02.104622+00:00"
-  },
-  {
-    "title": "Unifying Medical Vision-Language Learning Across Imaging Modalities in Vietnamese: A Multimodal Dataset and Benchmark",
-    "link": "https://arxiv.org/abs/2612.32104",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T14:34:53.576428+00:00"
-  },
-  {
-    "title": "AI’s Next New Thing Could Be an Old Idea",
-    "link": "https://spectrum.ieee.org/recurrent-neural-network",
-    "source": "spectrum.ieee.org",
-    "published": "2026-12-22T17:26:44.524131+00:00"
-  },
-  {
     "title": "Escape the Language Prior: Mitigating Late-Stage Modality Collapse in Audio Reasoning via Modality-Aware Policy Optimization",
     "link": "https://arxiv.org/abs/2605.27741",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2603.20209",
     "source": "rss.arxiv.org",
     "published": "2026-12-30T02:31:26.455914+00:00"
+  },
+  {
+    "title": "Government: Claude Code Use in 'MOAI' Is 'Separate From Model Development' Amid Allegations - 파이낸셜뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1jRk82R203TlZWandlUmd5dFkyQ1h4eC1BQzBoaHIxVldBZnlRclZXQ0xXa2ZlMndHb0h2Ym9EblVpVER2TmFxeEFfMW11OWE0WmtSU1hFSWs?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-30T04:40:01.947402+00:00"
+  },
+  {
+    "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+    "link": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+    "source": "cnbc.com",
+    "published": "2026-12-30T04:42:05.743620+00:00"
+  },
+  {
+    "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+    "link": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+    "source": "theguardian.com",
+    "published": "2026-12-30T04:44:00.548937+00:00"
   }
 ]
