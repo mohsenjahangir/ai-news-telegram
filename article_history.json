@@ -1,23 +1,5 @@
 [
   {
-    "title": "Questions as Codes: Correcting Multimodal Reasoning at Test Time",
-    "link": "https://arxiv.org/abs/2612.32278",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T02:26:36.041020+00:00"
-  },
-  {
-    "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
-    "link": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-    "source": "techcrunch.com",
-    "published": "2026-12-23T02:27:59.631595+00:00"
-  },
-  {
-    "title": "VS Code Gets New Claude Models with Major Gains in Computer Use - Visual Studio Magazine",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNREZsUnBVQVdyTk1rU3lEMkszQ0NEc2lZTjVXTzZfZzhOTkg0dkUzck1PVnRSMVlPNWdya0IyOG03azFQLXRuTmRlSzRQaW5ad0VxQ2piWUVua3prM0U5LUNWalhuRjgtLTYzZTBwYXctckFjeTJoRnF2N20zOElHanFOb0ZKZU5DVy1vLS04T1ByUkJEeGlqTWRQUHJOYWN3dHJIeURQWXRzMVN0bjFtTWpkX0FPQTdUN011R0pR?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-23T04:31:02.331003+00:00"
-  },
-  {
     "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
     "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
     "source": "theguardian.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
     "source": "feeds.bbci.co.uk",
     "published": "2026-12-30T17:30:55.242770+00:00"
+  },
+  {
+    "title": "AI will bring ‘magical’ medical advances in 2027 but humans run risk of losing control, says expert",
+    "link": "https://www.theguardian.com/technology/2026/dec/30/ai-will-bring-magical-medical-advances-in-2027-but-humans-risk-of-losing-control-mustafa-suleyman",
+    "source": "theguardian.com",
+    "published": "2026-12-30T21:01:08.059477+00:00"
+  },
+  {
+    "title": "TRIAD: Benchmarking Omni-Modal Ambiguity in Multimodal Large Language Models",
+    "link": "https://arxiv.org/abs/2610.30841",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T21:02:31.415404+00:00"
+  },
+  {
+    "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+    "link": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+    "source": "wired.com",
+    "published": "2026-12-30T21:06:13.776945+00:00"
   }
 ]
