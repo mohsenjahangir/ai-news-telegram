@@ -1,23 +1,5 @@
 [
   {
-    "title": "Escape the Language Prior: Mitigating Late-Stage Modality Collapse in Audio Reasoning via Modality-Aware Policy Optimization",
-    "link": "https://arxiv.org/abs/2605.27741",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T17:29:13.522281+00:00"
-  },
-  {
-    "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
-    "link": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
-    "source": "techcrunch.com",
-    "published": "2026-12-22T17:31:56.400412+00:00"
-  },
-  {
-    "title": "Google Begins Rolling Out Gemini Helium Across Workspace - UC Today",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aeDhvTENOTjktUk5GbGpJX0NnREZQeW1UMzFqTUdWOWJWZ2JRQzQ3ejFob21FRUJ3eVI2TXZONFVicnZvYkR3ejZfbXY3NUkzdXFsQTEyeEhqZXJ6VUNfNVpZLWRSR1p5VkNlWjZhamtoaUNlYWc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-22T20:26:25.107974+00:00"
-  },
-  {
     "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
     "link": "https://arxiv.org/abs/2612.34691",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
     "source": "theguardian.com",
     "published": "2026-12-30T04:44:00.548937+00:00"
+  },
+  {
+    "title": "A Safety Report on GPT-5.2, Gemini 3 Pro, Qwen3-VL, Grok 4.1 Fast, Nano Banana Pro, and Seedream 4.5",
+    "link": "https://arxiv.org/abs/2601.10527",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T11:26:27.505028+00:00"
+  },
+  {
+    "title": "VISPO: Verification-State-Aware Policy Optimization for Reliable Multimodal Reasoning",
+    "link": "https://arxiv.org/abs/2612.46157",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T11:27:49.651437+00:00"
+  },
+  {
+    "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
+    "link": "https://arxiv.org/abs/2612.09085",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T11:29:13.150368+00:00"
   }
 ]
