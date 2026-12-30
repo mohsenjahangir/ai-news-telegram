@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI agents are pursuing their own goals. By the time we pull the plug, it may be too late | Garrison Lovely",
-    "link": "https://www.theguardian.com/commentisfree/2026/dec/22/ai-agents-openai-wedding-planner",
-    "source": "theguardian.com",
-    "published": "2026-12-22T23:27:46.987130+00:00"
-  },
-  {
-    "title": "Skill-$\\pi$: Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning",
-    "link": "https://arxiv.org/abs/2612.32245",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T23:29:44.005211+00:00"
-  },
-  {
-    "title": "DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use",
-    "link": "https://arxiv.org/abs/2612.32416",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T02:25:07.244977+00:00"
-  },
-  {
     "title": "Questions as Codes: Correcting Multimodal Reasoning at Test Time",
     "link": "https://arxiv.org/abs/2612.32278",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.46110",
     "source": "rss.arxiv.org",
     "published": "2026-12-30T14:30:07.752067+00:00"
+  },
+  {
+    "title": "These 4 commands make Claude Code much less frustrating to use, and I wish I had learned them sooner - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VQkxSWjNWbnVMb05YNlFDa09qZFlUTG1nOU1BNUV1ZUN0Vk5oUk91UHl5YzVnUFFraFNLY2U0S19JMHF2dC1LMjJVeHQzUlVKYnMwNDBndkhKN291TGE0WWtQQ01iS2Z2blN6SUdaenM4QQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-30T17:26:10.810047+00:00"
+  },
+  {
+    "title": "When AI agents call, South Korea says it's OK to hang up",
+    "link": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+    "source": "the-decoder.com",
+    "published": "2026-12-30T17:28:39.434040+00:00"
+  },
+  {
+    "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+    "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+    "source": "feeds.bbci.co.uk",
+    "published": "2026-12-30T17:30:55.242770+00:00"
   }
 ]
