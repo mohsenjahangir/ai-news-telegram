@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
-    "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
-    "source": "theguardian.com",
-    "published": "2026-12-23T04:33:40.647239+00:00"
-  },
-  {
-    "title": "DeepVisualMath: Comprehensive Evaluation of Visual Mathematical Reasoning in Large Multimodal Models",
-    "link": "https://arxiv.org/abs/2612.33417",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T04:36:23.898411+00:00"
-  },
-  {
-    "title": "Grok Imagine Video Generation: 20+ Prompts, Video 1.5 Specs and Pricing - Fello AI",
-    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KYWd2cGpKLUVReWhBRDkteU83YmRIMkZ4TDZrbE9GUE9WRUxPNzFNWGZfQ09XTGh1ZU0zY0xqWXdwYVpXcmVoUzU3SFEyTWxucFpfNE1odW9NRERZRmdV?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-23T11:26:00.252975+00:00"
-  },
-  {
     "title": "AutoResearchBench: Benchmarking AI Agents on Complex Scientific Literature Discovery",
     "link": "https://arxiv.org/abs/2604.25256",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
     "source": "wired.com",
     "published": "2026-12-30T21:06:13.776945+00:00"
+  },
+  {
+    "title": "4 extremely useful Claude Code skills that have nothing to do with coding - MakeUseOf",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMDZWazltekZ2eGxhSFBrU1BEeFhJSGttbW5pNkxOUUMzbTlaVWh2ZUhabXlxQ2NsNm5RNnJRMmlWbFYycnFYbHdSOF9MNmkwMWcxUzdVTmh4MzUtdDl2OEdTRlZJc0szUFZGR2JpamxSTlFjWFp1WmV1RklLVmItZU05YnlacnItN1lFLTNVNGllNzBwWHpjZG1iQWtEdkU?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-30T23:14:21.301432+00:00"
+  },
+  {
+    "title": "Leveraging Large Multimodal Models for Road Safety Assessment: Data Mining and Risk Profiling Using Street-Level Imagery",
+    "link": "https://arxiv.org/abs/2612.45726",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-30T23:16:13.997305+00:00"
+  },
+  {
+    "title": "Google Cloud Open-Sources SpannerCG, a Code Graph for Coding Agents",
+    "link": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
+    "source": "marktechpost.com",
+    "published": "2026-12-30T23:20:02.053010+00:00"
   }
 ]
