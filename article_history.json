@@ -1,23 +1,5 @@
 [
   {
-    "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
-    "link": "https://arxiv.org/abs/2612.34691",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T20:28:52.674601+00:00"
-  },
-  {
-    "title": "TaoD2C-Bench: Benchmarking MLLMs for Industrial UI Code Generation Beyond Visual Fidelity",
-    "link": "https://arxiv.org/abs/2610.10374",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-22T20:31:20.286870+00:00"
-  },
-  {
-    "title": "Anthropic says AI agents now handle roughly half of its AI research work",
-    "link": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/",
-    "source": "the-decoder.com",
-    "published": "2026-12-22T22:44:17.825334+00:00"
-  },
-  {
     "title": "MedMASLab: A Unified Orchestration Framework for Benchmarking Multimodal Medical Multi-Agent Systems",
     "link": "https://arxiv.org/abs/2603.09909",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.09085",
     "source": "rss.arxiv.org",
     "published": "2026-12-30T11:29:13.150368+00:00"
+  },
+  {
+    "title": "DIY ChatGPT Wrapped With Claude Code and Remotion: Windows Setup and Privacy Risks - Windows Forum",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMlpiSm43dU92ejRoZ2xsT0hmd1ZQM3B5bUZDMWl6c1dvSWtGVC1vMVFCRC1ZTm41RE9UY3ZKNnlBbG0xbXdqWUNRdXlDRUV5WjJIZTAwS0pzSlhyc1pfbTN6ZWNmcnJ2RllJb0NDUmhtZ1pfNjJHUjVMdHVzNjBjVmEyZmZNaWs0UGlVSF9wdHRGamRha3I1M1ZzSi1PZUtKaXBibTFWV3lTYmJDdnF5UGF4LUF2T3o5RW0w?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-30T13:34:21.293338+00:00"
+  },
+  {
+    "title": "The year AI hacked it all",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+    "source": "theverge.com",
+    "published": "2026-12-30T13:36:02.883250+00:00"
+  },
+  {
+    "title": "AI agents could be tasked with running disinformation drives, experts warn",
+    "link": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation",
+    "source": "theguardian.com",
+    "published": "2026-12-30T13:38:24.376571+00:00"
   }
 ]
