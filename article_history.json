@@ -1,23 +1,5 @@
 [
   {
-    "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
-    "link": "https://arxiv.org/abs/2612.35713",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T04:37:07.849384+00:00"
-  },
-  {
-    "title": "Bringing real-time security oversight to AI agents",
-    "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-    "source": "deepmind.google",
-    "published": "2026-12-24T04:38:16.192627+00:00"
-  },
-  {
-    "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
-    "link": "https://arxiv.org/abs/2608.06865",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T11:25:38.347032+00:00"
-  },
-  {
     "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
     "link": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
     "source": "cnbc.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
     "source": "cnbc.com",
     "published": "2026-12-31T20:29:04.645482+00:00"
+  },
+  {
+    "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+    "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+    "source": "bleepingcomputer.com",
+    "published": "2026-12-31T23:05:07.114923+00:00"
+  },
+  {
+    "title": "SpaceX Tests Grok 5 Against Leading AI Models - Limapagi",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2VVczc0h4OGI0U0t2emZuSDBMZEgwRWZRNUlEZjVmdUh1eGpEajNnbC1EWjRYZE13TWRfZmFKWi1CZVRudWlVNUh1NXdwYzYwM01ENkFCZkZzRjZnY1I1b0JYSmFnQWJk?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-31T23:06:51.038298+00:00"
+  },
+  {
+    "title": "A Versatile Pathology Co-pilot via Reasoning Enhanced Multimodal Large Language Model",
+    "link": "https://arxiv.org/abs/2507.17303",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T23:08:19.175220+00:00"
   }
 ]
