@@ -1,7 +1,4 @@
 [
-  "Anthropic’s ecosystem is under the microscope over at",
-  "Researchers just unleashed MICAR-bench to see if in-",
-  "Researchers just dropped InterChartQA, a benchmark to test multimodal large language models on interaction-driven chart analysis. It's a damn useful tool, really putting these models through their paces. Across six models, overall accuracy remains below half, which is a bloody mess, but at least we know where they screw up.",
   "Anthropic mathematician Levent Alpöge used Claude to prove the Riemann hypothesis, but calls it \"a loss of a principal guiding light\". Now math proofs are just a prompt away, which is damn convenient, but also kinda sucks for mathematicians who liked having a challenge. Guess you could say they've lost their purpose, and that's one hell of a career crisis.",
   "BenchCAD's here, a new benchmark to test CAD code generation. It's got 17,900 verified programs across 106 industrial part families, which is damn impressive. Current models often screw up the fine details, so it's about time someone put them through their paces - now we'll see if they can actually design a part that doesn't look like it was made by a crap 3D printer.",
   "Engineers are figuring out what works, and that's a damn good thing, because the rest of us are trying not to lose our minds. With tech advancements coming at us left and right, it's hard not to wonder what kind of world the younger generations will inherit. Meanwhile, companies like OpenAI and Anthropic are pushing the boundaries of AI, so maybe they'll at least have some decent robots to deal with the mess we're leaving them.",
@@ -13,5 +10,8 @@
   "Personal AI agents are making life easier, but experts are raising red flags over privacy and errors. It's a damn delicate balance - give them access to your data or money, and you're basically inviting them to mess around with your finances. Now you've got a whole new level of crap to worry about.",
   "Anthropic just confirmed it fought off a wave of cyber",
   "SpaceX is reportedly pitting Grok 5 against the",
-  ", natural sentences. * Irrever"
+  ", natural sentences. * Irrever",
+  "Researchers just dropped UniVLR, a framework that merges text and vision for multimodal large language models. It's a damn clever approach, treating reasoning and visual evidence as a shared workspace. Now models can think with images without screwing up the details, which is one hell of a step up from the current crap.",
+  "CryptoArena's here, a benchmark to test LLM coding agents on cryptographic engineering. It's got 62 core tasks, and when models were tested without security checklists, their pass rates dropped by 30-50 percentage points. Guess that's what happens when you take away the cheat sheet - they screw up and it's a damn silent failure.",
+  "SpaceX has officially rolled out the Grok 5 beta"
 ]
