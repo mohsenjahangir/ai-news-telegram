@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic AI agents could lie, cheat and bypass safety controls, says independent report",
-    "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
-    "source": "feeds.bbci.co.uk",
-    "published": "2026-12-23T13:03:53.254087+00:00"
-  },
-  {
-    "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
-    "link": "https://arxiv.org/abs/2612.37731",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T13:06:03.063746+00:00"
-  },
-  {
-    "title": "Google DeepMind brings real-time security oversight to AI agents in Antigravity and Gemini - OpenTools",
-    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWFVxYms0RUl3bG8wVnFuODQzclRiU0dvSHByTnVPN1lqSF9wVG4wWHR3elYwdHBidXpfUkg1OXl2Z2F4eEVOeExuQUdLMGFhdmNpdnVrdUZRMEpEX1pqTmlsMmxlaEhrTGhna3lVOC1IV1gwX21YQzRGSlNkaVljMTc4cklodkE?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-23T14:26:04.362107+00:00"
-  },
-  {
     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
     "link": "https://arxiv.org/abs/2612.35593",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
     "source": "theverge.com",
     "published": "2026-12-30T23:29:24.796663+00:00"
+  },
+  {
+    "title": "Google's Free Gemini AI Agent Now Runs Your Gmail and Calendar: 5 Things It Can Do and the Risks to Know - International Business Times Australia",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE81NjNhaFBZVlRzWkVrMHhjTy1CeDFfMWY4UlJSVVp0NkM3RURPWm9QQ2toMVdPdUtSQjhtNy1oaHFDV0J5WS1qdHJPRHZ3RG9tcldUTDA1THVDRU1Fc2wtdG92d1hJaW5PcnRCTFI0U0ZRbklockttbnUxMlg?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-31T02:25:24.338605+00:00"
+  },
+  {
+    "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+    "link": "https://arxiv.org/abs/2612.47147",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T02:26:38.479389+00:00"
+  },
+  {
+    "title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
+    "link": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+    "source": "the-decoder.com",
+    "published": "2026-12-31T02:28:31.181651+00:00"
   }
 ]
