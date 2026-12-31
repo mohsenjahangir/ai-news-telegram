@@ -1,23 +1,5 @@
 [
   {
-    "title": "Google Creative Lab open-sources eight skills that teach AI agents music theory and browser audio",
-    "link": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
-    "source": "the-decoder.com",
-    "published": "2026-12-23T17:28:03.609781+00:00"
-  },
-  {
-    "title": "VeriTaS: The First Dynamic Benchmark for Multimodal Automated Fact-Checking",
-    "link": "https://arxiv.org/abs/2601.08611",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T17:30:05.996446+00:00"
-  },
-  {
-    "title": "Moonshot AI launches Kimi K3.2 Flash, a cheaper model with open weights promised - OpenTools",
-    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBOUGRJS0Z4Q1Vad0RONE5IUkQwQmRPcFJuTklrbzJlQWNMSXFPeDVUZ1VlRUJVam1kLVdZY2NUTHN2UTJoY0toc0NHQ054dVNmQkhETVNGZHBWSEN4SlV2T2xDNG51QjRvVnUtalpXVkdsTUxxOF9Ba0w5SHNoQQ?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-23T20:26:35.065944+00:00"
-  },
-  {
     "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
     "link": "https://arxiv.org/abs/2612.37651",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://spectrum.ieee.org/special-reports/top-tech-2027/",
     "source": "spectrum.ieee.org",
     "published": "2026-12-31T04:49:25.407959+00:00"
+  },
+  {
+    "title": "From Finding to Linking: Benchmarking and Advancing Cross-Long-Video Reasoning for Multimodal LLMs",
+    "link": "https://arxiv.org/abs/2612.09789",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T11:25:52.208222+00:00"
+  },
+  {
+    "title": "TIGeR: Unifying Text-to-Image Generation and Retrieval with Large Multimodal Models",
+    "link": "https://arxiv.org/abs/2406.05814",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T11:27:44.162222+00:00"
+  },
+  {
+    "title": "AI in 2027: What to Expect, and How We Got Here From 2020",
+    "link": "https://www.marktechpost.com/2026/12/31/ai-in-2027/",
+    "source": "marktechpost.com",
+    "published": "2026-12-31T11:31:18.671179+00:00"
   }
 ]
