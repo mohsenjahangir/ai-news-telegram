@@ -1,23 +1,5 @@
 [
   {
-    "title": "Coding agents can pause their own work to rewrite the software that runs them",
-    "link": "https://the-decoder.com/coding-agents-can-pause-their-own-work-to-rewrite-the-software-that-runs-them/",
-    "source": "the-decoder.com",
-    "published": "2026-12-24T02:28:52.797821+00:00"
-  },
-  {
-    "title": "Improving LLM Reasoning with Homophily-aware Structural and Semantic Text-Attributed Graph Compression",
-    "link": "https://arxiv.org/abs/2601.08187",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T02:30:52.630673+00:00"
-  },
-  {
-    "title": "Claude Code Father Unveils New AI Programming Workflow: Team Stops Manual Coding 1+ Years & Scraps Long-Term Roadmap - 36Kr",
-    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjb2daaXU0M1pVbHlTb3RMUkR1VXRXRzNMVk9Dbi01RVdVdWFjMWEzOTVlb05zc2J5WEM3ajhXLW9taDRpS1VmeHI1anlrcFhkV1BV?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-24T04:36:01.991895+00:00"
-  },
-  {
     "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
     "link": "https://arxiv.org/abs/2612.35713",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2604.15148",
     "source": "rss.arxiv.org",
     "published": "2026-12-31T17:32:05.982268+00:00"
+  },
+  {
+    "title": "OpenAI Models Explained: GPT, Reasoning and Multimodal AI Capabilities - Analytics Insight",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQVDRxX0ZjZC1mbUg2aXNCRzFBaXZ6Nk14UzVmTVdLc3B6b01mNEZEbHhTOUhXZHZOa2ZZTm04OUVTQjNsWGd0RXQxYWxNUmtOLVl3aTd5cXZvVzB0LWRMd3EzVWVRQ0ktcngyRUtDLTdLN193bEVYcG00bzJkd1ZZY1RpSHBKem12SkVmS2tSWVAxSGZrZ29Rd2Q3MDVnZWJTb3FtZ3FjRG14RU8zWGpwT0FQWUxqdzdIc0VPbDZ1V3pkZHPSAdABQVVfeXFMTWE4SDVqQjlOdTVmanJNLTZqdlBQOXBqd1prcm1MVno5amk2SVpMU2ktelJOTHRJSnVBUmstZjZtZm5rcThWci0zXzFoZ2pnRGdaek5nZzJ1RG12bm1HLUcwUTZQcUpTMmhnN0xqd3Yzd2s3bXVXNE5pb2F3WmVxa1hGMzZiMkxWTTJEMFgyU3EyMTcyenB2dnJhX200cDBNZi1sYTRSTTRtbFkzbE9mTDBZV01jVlBzTWlJUFlWSVRYOG0tR0syRll0SURFUWMxSQ?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-31T20:25:43.501284+00:00"
+  },
+  {
+    "title": "PhyX: Does Your Model Have the \"Wits\" for Physical Reasoning?",
+    "link": "https://arxiv.org/abs/2505.15929",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T20:27:22.139724+00:00"
+  },
+  {
+    "title": "What to know before giving personal AI agents access to your data or money",
+    "link": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+    "source": "cnbc.com",
+    "published": "2026-12-31T20:29:04.645482+00:00"
   }
 ]
