@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get",
-    "link": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
-    "source": "the-decoder.com",
-    "published": "2026-12-23T22:32:46.412187+00:00"
-  },
-  {
-    "title": "Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated",
-    "link": "https://arxiv.org/abs/2612.36092",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T22:33:49.810559+00:00"
-  },
-  {
-    "title": "I use these 5 Claude Code skills to make vibe-coded apps look less vibe-coded - MakeUseOf",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdjZWdnNFMU9rd1JSZkxaWWpvb1FyME1FaUJuaFdCSzFSZFJTTnRrX0NKWWJ1WXhkTUtKWVRQRkl5Ml9KOUJaTWF4Ty05UHZrek5GaW9XcE1JZ1Q5MFVfT2dsd3NiZENGMlZvWG5NbnVnUjRBWG5sQkVDNll5d3dqY0lxYw?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-23T23:25:13.787436+00:00"
-  },
-  {
     "title": "CFR-bench: A benchmark for evaluating large language models on complex code reasoning",
     "link": "https://arxiv.org/abs/2612.36165",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.48365",
     "source": "rss.arxiv.org",
     "published": "2026-12-31T13:52:00.281898+00:00"
+  },
+  {
+    "title": "Frontier Radar #6: Thinking in the age of its technological reproducibility",
+    "link": "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/",
+    "source": "the-decoder.com",
+    "published": "2026-12-31T14:25:01.318369+00:00"
+  },
+  {
+    "title": "BenchCAD: A Comprehensive, Industry-Standard Benchmark for Programmatic CAD",
+    "link": "https://arxiv.org/abs/2605.10865",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T14:26:32.620154+00:00"
+  },
+  {
+    "title": "Here’s to a Year of Innovating Interestingly",
+    "link": "https://spectrum.ieee.org/weird-times-in-tech",
+    "source": "spectrum.ieee.org",
+    "published": "2026-12-31T14:28:03.999239+00:00"
   }
 ]
