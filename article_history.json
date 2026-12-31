@@ -1,23 +1,5 @@
 [
   {
-    "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
-    "link": "https://arxiv.org/abs/2612.37651",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-23T20:29:02.456640+00:00"
-  },
-  {
-    "title": "Claude is refusing to do a ton of math now",
-    "link": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-    "source": "theverge.com",
-    "published": "2026-12-23T20:31:30.645663+00:00"
-  },
-  {
-    "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-    "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-    "source": "techcrunch.com",
-    "published": "2026-12-23T22:31:11.782883+00:00"
-  },
-  {
     "title": "Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get",
     "link": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://www.marktechpost.com/2026/12/31/ai-in-2027/",
     "source": "marktechpost.com",
     "published": "2026-12-31T11:31:18.671179+00:00"
+  },
+  {
+    "title": "Build With Claude Code, Plus Claude Desktop Fingerprint Claims - explainx.ai",
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNlB2aFVLS0JFYk1fbmozMkVBSWRQWnhPZ2hHVXhnOUNkWEFjZmVWdXJETXRXNnNlU1lhdHI1N1prczhwUjFoX3ZleGo0bEl0Rks2LXB5SWw0ckdScTk0N1BCc1lFWjRRMFFrWXNmT2REb0FDZDV2TFVhNHB4ekltV1U5cEt1Z21KREplNVh3?oc=5",
+    "source": "news.google.com",
+    "published": "2026-12-31T13:49:00.429146+00:00"
+  },
+  {
+    "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+    "link": "https://arxiv.org/abs/2612.48363",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T13:50:15.607392+00:00"
+  },
+  {
+    "title": "InterChartQA: Benchmarking Multimodal Large Language Models for Interaction-Driven Chart Analysis",
+    "link": "https://arxiv.org/abs/2612.48365",
+    "source": "rss.arxiv.org",
+    "published": "2026-12-31T13:52:00.281898+00:00"
   }
 ]
