@@ -1,7 +1,4 @@
 [
-  "Turns out multimodal AI still goes cross-eyed the",
-  "CausalMix is putting large language models to the test, seeing if they can handle hybrid causal discovery. GPT-6-Astra's results are pretty damn impressive, especially when it's fed samples and metadata - its accuracy jumps to 62.63%. But let's be real, it's not all sunshine and rainbows, as it screws up on large graphs. Guess that's what happens when you try to cram too much crap into a context window.",
-  "Grok AI just surged back to the top with a damn impressive feat: 29,000 agents building Manhattan. That's one hell of a New Year's Eve party trick. Guess you could say they're trying to cement their place in the AI echelon.",
   "LabShield's putting large language models through a safety test in chemical labs, and it's a bloody mess. Across 32 models, they're getting a mean accuracy of 69.6% on multiple-choice questions, but a dismal 38.5% on actual tasks. Guess that's what happens when you let AI loose with hazardous materials - it's one hell of a recipe for disaster.",
   "Anthropic's Claude is having a hell of a time keeping secrets, with a second data leak disclosed, this one involving fraud detection vendor Sift. The leak dates back to summer 2024 and includes page URLs, chat titles, and possibly entire prompts. That's one hell of a security screw-up, and Anthropic's got some 'splainin' to do.",
   "Researchers found that distilling a large language model into a smaller one can lead to a phenomenon called Overthinking Contagion Collapse, which basically means the smaller model screws up. They tested this on Qwen3 models and found that it's a persistent issue, but using zero-teacher length-aware RL can cure the truncation problem. What a bloody mess, and it takes some damn clever fixes to clean it up.",
@@ -13,5 +10,8 @@
   "A fresh benchmark dubbed IndustryCode just put LL",
   "Anthropic spent over two years quietly piping Claude users",
   "Researchers just rolled out TFRBench to test",
-  "Claude Code's login is busted, with users hitting a wall at \"Paste Code Here If Prompted\". Fello AI's on the case, but it's a damn shame when you just want to get coding. Guess that's what happens when your login's more finicky than a hangry developer. Now users are screwed, and so is their productivity."
+  "Claude Code's login is busted, with users hitting a wall at \"Paste Code Here If Prompted\". Fello AI's on the case, but it's a damn shame when you just want to get coding. Guess that's what happens when your login's more finicky than a hangry developer. Now users are screwed, and so is their productivity.",
+  "putting...\", \"Google's Antig",
+  "AI researchers just launched FlemingBench to see if silicon lab assistants",
+  "Robotics researchers just introduced Robometrics, a benchmark testing"
 ]

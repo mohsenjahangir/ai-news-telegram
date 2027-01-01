@@ -1,23 +1,5 @@
 [
   {
-    "title": "Claude Opus 5.6: Benchmarks, Price and What Gets Blocked - Fello AI",
-    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOMl9MYnQwR05LZzZXN1VYd05VSDNJU241djE3ZDYxckFPSjF4LXpyNEJDeWpxYzM3VTVvaVVMMzR5a1VhV3VIeDRmRWo?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T02:27:32.316433+00:00"
-  },
-  {
-    "title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
-    "link": "https://arxiv.org/abs/2612.38889",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T02:29:22.833258+00:00"
-  },
-  {
-    "title": "True-Companion: Benchmarking Human Understanding from Reasoning over Longitudinal Real-World Conversations",
-    "link": "https://arxiv.org/abs/2610.01780",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T04:16:44.885177+00:00"
-  },
-  {
     "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
     "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
     "source": "theguardian.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSmVIeHFwU2stOUtoWjVkTkJnMXJKcjg1RVZUVUdhU2MxSXQwRUFGYmRaVDE4V2lwWG5abEVtaWt3dTJPY1hubVljOGU0YnBGSm53UmxkWDRlWWhFSnVKZVNzLU1oNTl4elZGNnRwdWxpN1JNOXRXclRDaUQ5SzIwOUsxUEx5Zw?oc=5",
     "source": "news.google.com",
     "published": "2027-01-01T20:28:21.513985+00:00"
+  },
+  {
+    "title": "Claude Code Pricing 2027: Plans, Costs & Free Tier Guide - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5WR0owTHpSUVJuU2dpS3JZUzZuTm5UTG9LZWxERU5lV3ZOVVNIdncxU29LZ2VvTGJtd3p6aUZWbDNRbGpFNjkxVHJ5c0gxd3FZZmc?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-01T23:10:28.218548+00:00"
+  },
+  {
+    "title": "FlemingBench: How Many Scientific Discoveries Are Our AI Agents Missing?",
+    "link": "https://arxiv.org/abs/2612.50532",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T23:11:51.172505+00:00"
+  },
+  {
+    "title": "Robometrics: Benchmarking Human Capabilities for Generalist Humanoid Robots",
+    "link": "https://arxiv.org/abs/2612.50307",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T23:13:22.872204+00:00"
   }
 ]
