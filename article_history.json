@@ -1,23 +1,5 @@
 [
   {
-    "title": "Hit-RAG: Learning to Reason with Long Contexts via Preference Alignment",
-    "link": "https://arxiv.org/abs/2603.07023",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T13:10:28.462918+00:00"
-  },
-  {
-    "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-    "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-    "source": "bleepingcomputer.com",
-    "published": "2026-12-24T13:12:31.555534+00:00"
-  },
-  {
-    "title": "Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost",
-    "link": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
-    "source": "marktechpost.com",
-    "published": "2026-12-24T14:27:32.388772+00:00"
-  },
-  {
     "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
     "link": "https://arxiv.org/abs/2612.37853",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8xMzZHcnNPMGtfcFFOOVVfTXFKWExQdjNfWUpVT1VOV1dmdGRNdzFhd0thZS1qQ0RXMmxGdkc5RUlPdWJVb1ZjTG5BWnZESGJ0TkRSYWQyV0s2QkNmNTVPQl9n?oc=5",
     "source": "news.google.com",
     "published": "2026-12-31T23:29:47.311606+00:00"
+  },
+  {
+    "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+    "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+    "source": "bleepingcomputer.com",
+    "published": "2027-01-01T02:24:44.484944+00:00"
+  },
+  {
+    "title": "Grok 5 and River-1-Base",
+    "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+    "source": "simonwillison.net",
+    "published": "2027-01-01T02:25:42.019180+00:00"
+  },
+  {
+    "title": "Claude Code Creator Says a Built-In Check Can Triple Output Quality - BigGo Finance",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1qMExVNHpLS2FjTkhqNFgxYmRKNG9icDBDOXpQamt3b3c2dHZvOGZRSWVPbEdvX1FDUGMyeFNhUUxvX1NINXV3aW81R18yclBYMF9iVXA3dHNsOTBRSmdXSFNwbm1JVmFEcllZWmZvU2ZEbUhkN0E?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-01T02:27:10.763285+00:00"
   }
 ]

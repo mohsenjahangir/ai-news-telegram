@@ -1,7 +1,4 @@
 [
-  "Anthropic mathematician Levent Alpöge used Claude to prove the Riemann hypothesis, but calls it \"a loss of a principal guiding light\". Now math proofs are just a prompt away, which is damn convenient, but also kinda sucks for mathematicians who liked having a challenge. Guess you could say they've lost their purpose, and that's one hell of a career crisis.",
-  "BenchCAD's here, a new benchmark to test CAD code generation. It's got 17,900 verified programs across 106 industrial part families, which is damn impressive. Current models often screw up the fine details, so it's about time someone put them through their paces - now we'll see if they can actually design a part that doesn't look like it was made by a crap 3D printer.",
-  "Engineers are figuring out what works, and that's a damn good thing, because the rest of us are trying not to lose our minds. With tech advancements coming at us left and right, it's hard not to wonder what kind of world the younger generations will inherit. Meanwhile, companies like OpenAI and Anthropic are pushing the boundaries of AI, so maybe they'll at least have some decent robots to deal with the mess we're leaving them.",
   "Vail Resorts just got hacked, exposing 8.9 million email addresses. The Inception extortion gang's behind it, because that's exactly what you want - your personal info in the hands of some cyber shitheads. Now Vail's got a hell of a mess to clean up.",
   "Claude Opus 5.6 is killing it, scoring 62.34 out of 100 on the new audio-visual agent benchmark. That's a damn impressive feat, if they can actually pull it off. Now we'll see if it's more than just a fancy benchmark score, or if it's actually useful in the real world - no pressure, Claude.",
   "Teaching reinforcement learning models to search the web usually sucks,",
@@ -13,5 +10,8 @@
   ", natural sentences. * Irrever",
   "Researchers just dropped UniVLR, a framework that merges text and vision for multimodal large language models. It's a damn clever approach, treating reasoning and visual evidence as a shared workspace. Now models can think with images without screwing up the details, which is one hell of a step up from the current crap.",
   "CryptoArena's here, a benchmark to test LLM coding agents on cryptographic engineering. It's got 62 core tasks, and when models were tested without security checklists, their pass rates dropped by 30-50 percentage points. Guess that's what happens when you take away the cheat sheet - they screw up and it's a damn silent failure.",
-  "SpaceX has officially rolled out the Grok 5 beta"
+  "SpaceX has officially rolled out the Grok 5 beta",
+  "Virginia Governor Abigail Spanberger declared a state",
+  "SpaceX Super Intelligence just dropped Grok 5 into",
+  "Claude's Code Creator claims a built-in check can triple output quality, which is damn handy if they can actually pull it off. This supposed game-changer is all about making the model's coding abilities more reliable. If it works, that's one hell of a selling point - no more crap code."
 ]
