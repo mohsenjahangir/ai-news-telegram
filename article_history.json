@@ -1,23 +1,5 @@
 [
   {
-    "title": "Anthropic's Boris Cherny says Claude Code has been 100% AI-written for a year, and the harness is next to go - BigGo Finance",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCeU1Oemo3WmJ3NFpCOFRWbk9OOTV5T09FMTBaaUlOMzlBNWlRenhieldPdWNXSlZrcWQzNHdVeHdNT3hOTzVodEt6SmhvN05uRzVjMHhneGtaMUU?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-24T17:28:59.754553+00:00"
-  },
-  {
-    "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-    "link": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-    "source": "cnbc.com",
-    "published": "2026-12-24T17:31:30.307023+00:00"
-  },
-  {
-    "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
-    "link": "https://arxiv.org/abs/2612.38051",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T20:25:14.610833+00:00"
-  },
-  {
     "title": "Claude Code creator Boris Cherny: I now deleg... - ChainCatcher",
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KMERZN1BSMjY3Rmtrbk5Wc2FJSjlfTXJvZXZTd3lZbXdzVElkcFdLNTNIbk9GWGxMUHR4NC1DcnhkTVVYaHJZSHhUX2ZCZFZzaXN2ZXU2NmR4NGc?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE40YXRkS3NnWGtyRHNBcEF3WDJxZk9TdVg1TjZVcVgxclo0Mk9JVXU1ZUotODBIT3FtQmRKeVRBWFFUMFRCYmotNmdSYms1alp5Z09B?oc=5",
     "source": "news.google.com",
     "published": "2027-01-01T05:02:53.874512+00:00"
+  },
+  {
+    "title": "LABSHIELD: A Multimodal Benchmark for Safety-Aware Reasoning and Planning in Chemical Laboratories",
+    "link": "https://arxiv.org/abs/2603.11987",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T11:25:26.885457+00:00"
+  },
+  {
+    "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+    "link": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+    "source": "the-decoder.com",
+    "published": "2027-01-01T11:27:03.717151+00:00"
+  },
+  {
+    "title": "Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery",
+    "link": "https://arxiv.org/abs/2612.49677",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T11:28:40.794245+00:00"
   }
 ]
