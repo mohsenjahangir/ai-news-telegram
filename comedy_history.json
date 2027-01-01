@@ -1,7 +1,4 @@
 [
-  "LabShield's putting large language models through a safety test in chemical labs, and it's a bloody mess. Across 32 models, they're getting a mean accuracy of 69.6% on multiple-choice questions, but a dismal 38.5% on actual tasks. Guess that's what happens when you let AI loose with hazardous materials - it's one hell of a recipe for disaster.",
-  "Anthropic's Claude is having a hell of a time keeping secrets, with a second data leak disclosed, this one involving fraud detection vendor Sift. The leak dates back to summer 2024 and includes page URLs, chat titles, and possibly entire prompts. That's one hell of a security screw-up, and Anthropic's got some 'splainin' to do.",
-  "Researchers found that distilling a large language model into a smaller one can lead to a phenomenon called Overthinking Contagion Collapse, which basically means the smaller model screws up. They tested this on Qwen3 models and found that it's a persistent issue, but using zero-teacher length-aware RL can cure the truncation problem. What a bloody mess, and it takes some damn clever fixes to clean it up.",
   "A wave of lawsuits is slamming AI makers over real",
   "CELE's putting AI models through a crypto engineering boot camp, and let's just say they're not exactly acing it. The benchmark tests their ability to audit, harden, and migrate cryptographic systems, but none of the leading models can complete these tasks without human help. That's one hell of a gap in their skillset, and it's a damn good thing they're not guarding any sensitive info... yet.",
   "Google's Antigravity is now on Windows 10 and 11, bringing reusable AI agents and sandbox rules to the table. This means users can mess around with AI in a controlled environment, which is damn handy for testing. Now, if they can just pull it off without turning it into a bloody mess, that's one hell of a feat.",
@@ -13,5 +10,8 @@
   "Claude Code's login is busted, with users hitting a wall at \"Paste Code Here If Prompted\". Fello AI's on the case, but it's a damn shame when you just want to get coding. Guess that's what happens when your login's more finicky than a hangry developer. Now users are screwed, and so is their productivity.",
   "putting...\", \"Google's Antig",
   "AI researchers just launched FlemingBench to see if silicon lab assistants",
-  "Robotics researchers just introduced Robometrics, a benchmark testing"
+  "Robotics researchers just introduced Robometrics, a benchmark testing",
+  "SpaceXSI just launched Grok 5 in beta, and it's a damn sight better than its predecessor. Independent tests show some big gains, but let's not get ahead of ourselves - OpenAI and Anthropic are still the ones to beat. Guess that's what happens when you're trying to pull off a coding AI that's actually useful.",
+  "Researchers just dropped Step-wise Rubrics as Rewards, a new method to improve language model reasoning. It's all about judging each step, not just the final answer. This approach already shows promising results, boosting accuracy by a few points on some math benchmarks. Guess that's what happens when you actually grade the homework, not just the final exam score.",
+  "Fello AI's comparing Cursor, now rebranded as Grok Build, to Claude Code on Macs. It's a damn shame when you have to choose between two pricey AI coding tools. Guess that's what happens when you're trying to decide which one to blow your cash on."
 ]

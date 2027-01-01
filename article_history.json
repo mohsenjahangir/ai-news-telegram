@@ -1,23 +1,5 @@
 [
   {
-    "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
-    "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
-    "source": "theguardian.com",
-    "published": "2026-12-25T04:18:42.350237+00:00"
-  },
-  {
-    "title": "GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation",
-    "link": "https://arxiv.org/abs/2612.12374",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T04:20:09.156214+00:00"
-  },
-  {
-    "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-    "link": "https://arxiv.org/abs/2612.01254",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T11:25:59.936296+00:00"
-  },
-  {
     "title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
     "link": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.50307",
     "source": "rss.arxiv.org",
     "published": "2027-01-01T23:13:22.872204+00:00"
+  },
+  {
+    "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+    "link": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+    "source": "the-decoder.com",
+    "published": "2027-01-01T23:25:14.508775+00:00"
+  },
+  {
+    "title": "Step-wise Rubric Rewards for LLM Reasoning",
+    "link": "https://arxiv.org/abs/2605.17291",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T23:26:45.181977+00:00"
+  },
+  {
+    "title": "Cursor (Now Grok Build) vs Claude Code: Which One Should You Pay For on a Mac? - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuOHlBTmZMdW55VzhoZUhndEJUM3FGVTdmemkxZGQ4ME5UN0xsVTRXLVpyR3dybDVRQy1Ea1BwVDRzY2VuTVcza1NGalRPdGtWYlZtZQ?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-01T23:27:45.951292+00:00"
   }
 ]
