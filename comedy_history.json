@@ -1,7 +1,4 @@
 [
-  "Researchers just dropped UniVLR, a framework that merges text and vision for multimodal large language models. It's a damn clever approach, treating reasoning and visual evidence as a shared workspace. Now models can think with images without screwing up the details, which is one hell of a step up from the current crap.",
-  "CryptoArena's here, a benchmark to test LLM coding agents on cryptographic engineering. It's got 62 core tasks, and when models were tested without security checklists, their pass rates dropped by 30-50 percentage points. Guess that's what happens when you take away the cheat sheet - they screw up and it's a damn silent failure.",
-  "SpaceX has officially rolled out the Grok 5 beta",
   "Virginia Governor Abigail Spanberger declared a state",
   "SpaceX Super Intelligence just dropped Grok 5 into",
   "Claude's Code Creator claims a built-in check can triple output quality, which is damn handy if they can actually pull it off. This supposed game-changer is all about making the model's coding abilities more reliable. If it works, that's one hell of a selling point - no more crap code.",
@@ -13,5 +10,8 @@
   "Researchers found that distilling a large language model into a smaller one can lead to a phenomenon called Overthinking Contagion Collapse, which basically means the smaller model screws up. They tested this on Qwen3 models and found that it's a persistent issue, but using zero-teacher length-aware RL can cure the truncation problem. What a bloody mess, and it takes some damn clever fixes to clean it up.",
   "A wave of lawsuits is slamming AI makers over real",
   "CELE's putting AI models through a crypto engineering boot camp, and let's just say they're not exactly acing it. The benchmark tests their ability to audit, harden, and migrate cryptographic systems, but none of the leading models can complete these tasks without human help. That's one hell of a gap in their skillset, and it's a damn good thing they're not guarding any sensitive info... yet.",
-  "Google's Antigravity is now on Windows 10 and 11, bringing reusable AI agents and sandbox rules to the table. This means users can mess around with AI in a controlled environment, which is damn handy for testing. Now, if they can just pull it off without turning it into a bloody mess, that's one hell of a feat."
+  "Google's Antigravity is now on Windows 10 and 11, bringing reusable AI agents and sandbox rules to the table. This means users can mess around with AI in a controlled environment, which is damn handy for testing. Now, if they can just pull it off without turning it into a bloody mess, that's one hell of a feat.",
+  "Researchers put seven multimodal large language models through a state tracking test, and it's a bloody mess. They found that even when the models answer correctly, their confidence can depend on the order of updates, not just the final state. Qwen3-VL-8B and Gemma-4-12B were the worst offenders, with their accuracy masks hiding some pretty shaky reasoning - that's one hell of a flaw to have in a model that's supposed to make sense of the world.",
+  "Hackers had a field day over the holidays, exploiting AI to launch cheap and easy cyberattacks. Microsoft's research shows it can cost as little as $30 to put AI agents to work for days. That's one hell of a budget holiday activity - and a bloody mess for the rest of us.",
+  "A fresh benchmark dubbed IndustryCode just put LL"
 ]

@@ -1,23 +1,5 @@
 [
   {
-    "title": "Claude Code creator: most software will soon come from non-programmers - techtoday.in.ua",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOVVic2xhNExteWl1LTZOMDd3b0c1WkdUckZuSGZWYkZQWm03TExaV0hpM3Bob1lhRy1qc1lYNTlNaUNxcEdVZU9YMWFTekhhY2lsVmxVek84bjRkZXQtNnZsTXotYXhHYXU4eERoVG9MMUlsNXdCbEdqYmY4RzROLTdtbEVDc3BNVlltM0wyOEg?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-24T22:29:32.942061+00:00"
-  },
-  {
-    "title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
-    "link": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
-    "source": "the-decoder.com",
-    "published": "2026-12-24T22:30:36.885963+00:00"
-  },
-  {
-    "title": "UniFinEval: Towards Unified Evaluation of Financial Multimodal Models across Text, Images and Videos",
-    "link": "https://arxiv.org/abs/2601.22162",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T23:25:15.512458+00:00"
-  },
-  {
     "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
     "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
     "source": "techcrunch.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdVJUd3lLYURoNmgtd1NJallSaDhyZE5GVEJadG8yaTRPazJPZVE3ODlvemJBcGRyTUp1ampXTFZCOXhiVEIzWXZpU2NlcWgyNzEwY1dMeDdQMVZKYVRnanRkMW1hVmdBSzQxSk9pN0Q1anhtOU1hUDg5cm53NkRQQnpTYktjZUs4b1VnTmNCVUJVRExrMUNoWncxbmFWY0pta1lzald4WmE0WG4yMmRxZXo4Ymp5cE54RW1BMkRzNFJEb2VRVWFsUXdoNlpjeUJ6U1JQeg?oc=5",
     "source": "news.google.com",
     "published": "2027-01-01T14:34:47.240420+00:00"
+  },
+  {
+    "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+    "link": "https://arxiv.org/abs/2612.51117",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T17:25:42.910779+00:00"
+  },
+  {
+    "title": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
+    "link": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
+    "source": "the-decoder.com",
+    "published": "2027-01-01T17:27:35.499466+00:00"
+  },
+  {
+    "title": "IndustryCode: A Benchmark for Industry Code Generation",
+    "link": "https://arxiv.org/abs/2604.02729",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T17:29:01.105855+00:00"
   }
 ]
