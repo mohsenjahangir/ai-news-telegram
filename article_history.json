@@ -1,23 +1,5 @@
 [
   {
-    "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-    "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-    "source": "techcrunch.com",
-    "published": "2026-12-24T23:26:55.305131+00:00"
-  },
-  {
-    "title": "A harness for evaluating coding agents that build surrogate models",
-    "link": "https://arxiv.org/abs/2612.39727",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T23:28:24.554738+00:00"
-  },
-  {
-    "title": "Google rolls out Nano Banana 2 after viral success of AI image generation tool - DD News",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQkI2d0NidHFFbURBWlo3UmhGQTBsdmRxemxHcHRMNG0tMVJjbE9VQ3RrWnJXazVnLVU1cmNlSFZwYW50bl9ZMU1XZlBJRExldmcyVktiN0NqSmZoTVUwaDBoSEEwWlhCMGpQUl9mYXE4OF9fRFRpdy14NW52VHNoSTI4VmI5WjRFODBqUElrczJfVXZ2TkRJQ1ZDclJhaEN2bWtFdWNrNA?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T02:25:43.515396+00:00"
-  },
-  {
     "title": "Claude Opus 5.6: Benchmarks, Price and What Gets Blocked - Fello AI",
     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOMl9MYnQwR05LZzZXN1VYd05VSDNJU241djE3ZDYxckFPSjF4LXpyNEJDeWpxYzM3VTVvaVVMMzR5a1VhV3VIeDRmRWo?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2604.02729",
     "source": "rss.arxiv.org",
     "published": "2027-01-01T17:29:01.105855+00:00"
+  },
+  {
+    "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+    "source": "theverge.com",
+    "published": "2027-01-01T20:25:24.638872+00:00"
+  },
+  {
+    "title": "TFRBench: A Reasoning Benchmark for Evaluating Forecasting Systems",
+    "link": "https://arxiv.org/abs/2604.05364",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T20:26:37.230783+00:00"
+  },
+  {
+    "title": "Claude Code Login Not Working? Fix “Paste Code Here If Prompted”, Invalid Code and Expired Logins - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSmVIeHFwU2stOUtoWjVkTkJnMXJKcjg1RVZUVUdhU2MxSXQwRUFGYmRaVDE4V2lwWG5abEVtaWt3dTJPY1hubVljOGU0YnBGSm53UmxkWDRlWWhFSnVKZVNzLU1oNTl4elZGNnRwdWxpN1JNOXRXclRDaUQ5SzIwOUsxUEx5Zw?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-01T20:28:21.513985+00:00"
   }
 ]
