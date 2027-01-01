@@ -1,23 +1,5 @@
 [
   {
-    "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
-    "link": "https://arxiv.org/abs/2612.37853",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T14:29:29.899543+00:00"
-  },
-  {
-    "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
-    "link": "https://arxiv.org/abs/2612.37838",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-24T14:31:04.964673+00:00"
-  },
-  {
-    "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
-    "link": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
-    "source": "the-decoder.com",
-    "published": "2026-12-24T17:26:30.324480+00:00"
-  },
-  {
     "title": "Anthropic's Boris Cherny says Claude Code has been 100% AI-written for a year, and the harness is next to go - BigGo Finance",
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCeU1Oemo3WmJ3NFpCOFRWbk9OOTV5T09FMTBaaUlOMzlBNWlRenhieldPdWNXSlZrcWQzNHdVeHdNT3hOTzVodEt6SmhvN05uRzVjMHhneGtaMUU?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1qMExVNHpLS2FjTkhqNFgxYmRKNG9icDBDOXpQamt3b3c2dHZvOGZRSWVPbEdvX1FDUGMyeFNhUUxvX1NINXV3aW81R18yclBYMF9iVXA3dHNsOTBRSmdXSFNwbm1JVmFEcllZWmZvU2ZEbUhkN0E?oc=5",
     "source": "news.google.com",
     "published": "2027-01-01T02:27:10.763285+00:00"
+  },
+  {
+    "title": "OCRBench v2: An Improved Benchmark for Evaluating Large Multimodal Models on Visual Text Localization and Reasoning",
+    "link": "https://arxiv.org/abs/2501.00321",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T05:00:20.769919+00:00"
+  },
+  {
+    "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+    "link": "https://arxiv.org/abs/2612.47348",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-01T05:01:38.880035+00:00"
+  },
+  {
+    "title": "Grok AI Breakthrough: 29,000 Agents Build Manhattan, Surges Back to Top Echelon on New Year's Eve - 36Kr",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE40YXRkS3NnWGtyRHNBcEF3WDJxZk9TdVg1TjZVcVgxclo0Mk9JVXU1ZUotODBIT3FtQmRKeVRBWFFUMFRCYmotNmdSYms1alp5Z09B?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-01T05:02:53.874512+00:00"
   }
 ]
