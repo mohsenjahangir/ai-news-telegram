@@ -1,7 +1,4 @@
 [
-  "Anthropic just confirmed it fought off a wave of cyber",
-  "SpaceX is reportedly pitting Grok 5 against the",
-  ", natural sentences. * Irrever",
   "Researchers just dropped UniVLR, a framework that merges text and vision for multimodal large language models. It's a damn clever approach, treating reasoning and visual evidence as a shared workspace. Now models can think with images without screwing up the details, which is one hell of a step up from the current crap.",
   "CryptoArena's here, a benchmark to test LLM coding agents on cryptographic engineering. It's got 62 core tasks, and when models were tested without security checklists, their pass rates dropped by 30-50 percentage points. Guess that's what happens when you take away the cheat sheet - they screw up and it's a damn silent failure.",
   "SpaceX has officially rolled out the Grok 5 beta",
@@ -13,5 +10,8 @@
   "Grok AI just surged back to the top with a damn impressive feat: 29,000 agents building Manhattan. That's one hell of a New Year's Eve party trick. Guess you could say they're trying to cement their place in the AI echelon.",
   "LabShield's putting large language models through a safety test in chemical labs, and it's a bloody mess. Across 32 models, they're getting a mean accuracy of 69.6% on multiple-choice questions, but a dismal 38.5% on actual tasks. Guess that's what happens when you let AI loose with hazardous materials - it's one hell of a recipe for disaster.",
   "Anthropic's Claude is having a hell of a time keeping secrets, with a second data leak disclosed, this one involving fraud detection vendor Sift. The leak dates back to summer 2024 and includes page URLs, chat titles, and possibly entire prompts. That's one hell of a security screw-up, and Anthropic's got some 'splainin' to do.",
-  "Researchers found that distilling a large language model into a smaller one can lead to a phenomenon called Overthinking Contagion Collapse, which basically means the smaller model screws up. They tested this on Qwen3 models and found that it's a persistent issue, but using zero-teacher length-aware RL can cure the truncation problem. What a bloody mess, and it takes some damn clever fixes to clean it up."
+  "Researchers found that distilling a large language model into a smaller one can lead to a phenomenon called Overthinking Contagion Collapse, which basically means the smaller model screws up. They tested this on Qwen3 models and found that it's a persistent issue, but using zero-teacher length-aware RL can cure the truncation problem. What a bloody mess, and it takes some damn clever fixes to clean it up.",
+  "A wave of lawsuits is slamming AI makers over real",
+  "CELE's putting AI models through a crypto engineering boot camp, and let's just say they're not exactly acing it. The benchmark tests their ability to audit, harden, and migrate cryptographic systems, but none of the leading models can complete these tasks without human help. That's one hell of a gap in their skillset, and it's a damn good thing they're not guarding any sensitive info... yet.",
+  "Google's Antigravity is now on Windows 10 and 11, bringing reusable AI agents and sandbox rules to the table. This means users can mess around with AI in a controlled environment, which is damn handy for testing. Now, if they can just pull it off without turning it into a bloody mess, that's one hell of a feat."
 ]
