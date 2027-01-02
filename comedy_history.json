@@ -1,7 +1,4 @@
 [
-  "Anthropic spent over two years quietly piping Claude users",
-  "Researchers just rolled out TFRBench to test",
-  "Claude Code's login is busted, with users hitting a wall at \"Paste Code Here If Prompted\". Fello AI's on the case, but it's a damn shame when you just want to get coding. Guess that's what happens when your login's more finicky than a hangry developer. Now users are screwed, and so is their productivity.",
   "putting...\", \"Google's Antig",
   "AI researchers just launched FlemingBench to see if silicon lab assistants",
   "Robotics researchers just introduced Robometrics, a benchmark testing",
@@ -13,5 +10,8 @@
   "Researchers just dropped ABForge, a framework that helps LLMs design reliable experiments through ablation studies. It's a bloody complex process, but basically, ABForge reconstructs ablation specs and synthesizes reasoning traces. The results are damn impressive, with ABForge-8B outperforming other models on the Ablation-Eval benchmark. Guess that's what happens when you actually audit your AI's homework.",
   "Researchers just rolled out PersonalOSWorld, a benchmark that tests AI agents in real computer environments, and it's a bloody mess. Even the strongest model, GPT-6.3 Astra, only reaches 64.7% Subtask Pass Rate. Guess that's what happens when you're trying to make AI act like a responsible adult - it screws up a lot.",
   "Newtonometry's benchmarking 41 applied-science tasks and the results are a bloody mess. GPT 6.3 Astra, the top-scoring model, only passes 40.7% of its attempts. It's damn embarrassing when even the best AI model can't get its shit together most of the time. Guess that's what happens when you're trying to science.",
-  "ChatGPT's got a new voice control feature, because who needs a keyboard anymore? Now you can screw up your computer settings with just your voice. That's one hell of a hands-free experience."
+  "ChatGPT's got a new voice control feature, because who needs a keyboard anymore? Now you can screw up your computer settings with just your voice. That's one hell of a hands-free experience.",
+  "2027's gonna be a wild ride, with Elon Musk claiming AI will surpass humans at everything. Meanwhile, Mustafa Suleyman's warning of a \"serious loss of control incident\" - sounds like a damn recipe for disaster. Guess that's what happens when you're messing around with AI mob bosses and humanoid robots that can kill.",
+  "observation). * Memorable punchline.",
+  ",126 attempts, 5,"
 ]

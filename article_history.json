@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI agents still struggle to turn meeting videos into finished file edits, study shows",
-    "link": "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",
-    "source": "the-decoder.com",
-    "published": "2026-12-25T14:26:21.233519+00:00"
-  },
-  {
-    "title": "Digital Tycho: Benchmarking scientific discovery by AI through active telescope observations",
-    "link": "https://arxiv.org/abs/2612.40894",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T14:27:55.820352+00:00"
-  },
-  {
-    "title": "Grok Bot on iMessage: AI agent joins group chats - KarloBag.eu",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXBXYnhKREtHbXd6UWVMUWRoRElWLTZiUjYwNnB5QUdZX1prTkFDbUloa2xGVFMyc3hZYmYzUm5iUW9mZHZ2ck04V3VqNndRTlVMdGk1SkpWMndNTTJ2N3J0aVM0QjBzcl8zZjF4SjZQdmpyQkt4VTRjb2hibFZkOHNUMkxSNVUwaXZkY19OTi1ESEVQZDNCLXdUTzE3WHRoOHZKYzRvaUhzZEVnbTZianlGVFpwZEN5SU9pMFRB?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T17:25:53.122262+00:00"
-  },
-  {
     "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
     "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
     "source": "simonwillison.net",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ET05UZUlsdUtaSmhmUlVhZGlVdmRQS3ZYb2NmVlhvZFBUN0t3cjhFd0tPRng3RmViMkZ0ZDVjVUVyNE9QTmJBUXpaaloxcUx4LW9xU0NvVWxzMk03NlVaRNIBXEFVX3lxTE5mVHdrMUJ3dV9CeE9fdTA1T0V3bXg3MkoxaWR1aUprZXJpNmRFYWZPOS0xU09va0VUYktjdGtUTlZtdnhyUlhBaUpzUXMyZ18xQ3N5NWpDdGFVSFg0?oc=5",
     "source": "news.google.com",
     "published": "2027-01-02T04:36:44.454755+00:00"
+  },
+  {
+    "title": "AI mob bosses and the first kill by a robot: 2027’s most troubling tech predictions",
+    "link": "https://www.theguardian.com/news/2027/jan/02/ai-mob-bosses-first-kill-by-robot-technology-predictions-2027",
+    "source": "theguardian.com",
+    "published": "2027-01-02T11:25:59.297397+00:00"
+  },
+  {
+    "title": "Is Claude Code Free? Free Ways to Use It in 2027 - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzejZEZU9tVVVzVjNJdk84VldFTVdpMUpINmVmd0tQTXh5OFphRzdMOHZ6NzJtdE5qWGdnM05pRThFVnBUZ0p4UXg3WHUtNkwxd2c?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-02T11:27:33.094075+00:00"
+  },
+  {
+    "title": "The Turandot Protocol for Self-Renewing Reasoning Benchmarks",
+    "link": "https://arxiv.org/abs/2612.50506",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T11:29:27.422862+00:00"
   }
 ]
