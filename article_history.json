@@ -1,23 +1,5 @@
 [
   {
-    "title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
-    "link": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
-    "source": "the-decoder.com",
-    "published": "2026-12-25T11:28:11.764236+00:00"
-  },
-  {
-    "title": "ChatGPT's Voice Model \"GPT-Live-1.2\" Analyzes Camera Footage in Real Time - BigGo Finance",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oeG1CNkk3cjl2V0ZvbGJveXdrWC1CU2taR0xKR2swRU92cDNxWVcwWGRNN1dXZ2FhWUhCMGx6NmYxYVhFc000Rm1teXRtMjhEWXo4QlhSZmdWblRVdUlxTHhsbU9xa19KMmcyb3gzWGlxUnRDUGc?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T11:30:25.989227+00:00"
-  },
-  {
-    "title": "DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
-    "link": "https://arxiv.org/abs/2612.40869",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T12:58:09.709631+00:00"
-  },
-  {
     "title": "AI is accelerating cyberattacks. The playbook looks familiar",
     "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
     "source": "cnbc.com",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuOHlBTmZMdW55VzhoZUhndEJUM3FGVTdmemkxZGQ4ME5UN0xsVTRXLVpyR3dybDVRQy1Ea1BwVDRzY2VuTVcza1NGalRPdGtWYlZtZQ?oc=5",
     "source": "news.google.com",
     "published": "2027-01-01T23:27:45.951292+00:00"
+  },
+  {
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "link": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+    "source": "simonwillison.net",
+    "published": "2027-01-02T02:25:42.744652+00:00"
+  },
+  {
+    "title": "Claude Fable 5.2 and Mythos 5.2: Benchmarks and Pricing - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1KeElxa0JKY3NHc1ljYXpMNHBtc1F6bk9rTUZSS2x0b3U4YnM3TW9nR0RHckZ5RmFSSmxiUi04MTJlWGpLSTlpaG96YXZRQQ?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-02T02:27:26.341235+00:00"
+  },
+  {
+    "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+    "link": "https://arxiv.org/abs/2612.49973",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T02:29:11.379834+00:00"
   }
 ]

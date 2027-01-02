@@ -233,5 +233,10 @@
     "asset": "the-decoder.com/wp-content/uploads/2027/01/introducing-grok-5-1.mp4",
     "article": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
     "used": "2027-01-01T23:25:14.509667+00:00"
+  },
+  {
+    "asset": "static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.mp4",
+    "article": "2026 in LLMs: The year of tools in a loop",
+    "used": "2027-01-02T02:25:42.745972+00:00"
   }
 ]
