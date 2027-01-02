@@ -1,23 +1,5 @@
 [
   {
-    "title": "Codex vs Claude Code: 2 Default Models Swapped in 10 Days - shattered.io",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQkdVZHpXbF9UMzI0M21hLXFXa1JXeF9ZR0s5bmNIVU5MZC1CMU1VLXpHZFg2MVNqU09HMklDNjgtX21ITkJYU2twM2tfdmEwY21leG01S2tHa0J5TWFYcTVYVTBDd1Vpd1k2ejZpTTlXRlk5ZDZJc01oVEtaM3BYWnllVUFrS1VzUENvZnZJOVpxNWJoaTBR?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T20:27:48.908640+00:00"
-  },
-  {
-    "title": "How Finely Can Vision-Language Models See Biology? Bio-VQA: A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning",
-    "link": "https://arxiv.org/abs/2611.05559",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T20:29:42.661354+00:00"
-  },
-  {
-    "title": "Google DeepMind benchmark: top AI agents still fail nearly a third of everyday tasks - Arageek",
-    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcE1DV2xwd2dqYzVlTDdyS0RvRUJ3bDNtMmRhSW9GclNtUUJzczYwYlF3SUt5MUlKdmRqTmx0MHc5d3RiSFg4cm0ySU9vTHV4ZFVueXVPRWpMaTlKTE54eWc5ci1WSkJoLWV2M1ZjSHhQd0xoTDhmM3p2WWZpYlNjZS1PZDNzVG44eXhaenltMVlOOEFWQmZjdmxfMWQzLWN3bHk1bVVlcmNqTEdZbWlF?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T22:26:14.134578+00:00"
-  },
-  {
     "title": "Walk Before You Run! Concise LLM Reasoning via Reinforcement Learning",
     "link": "https://arxiv.org/abs/2505.21178",
     "source": "rss.arxiv.org",
@@ -1198,5 +1180,23 @@
     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1DbDN4X0xqeWxDUUZFU1k2cW1NcnhMZUUyaUNzR3VMYlV3Um1Pb2hLb2xMT0NTRE9kTk1YdDIwbnZ4SHZrZnBrcnBOSQ?oc=5",
     "source": "news.google.com",
     "published": "2027-01-02T12:58:55.555968+00:00"
+  },
+  {
+    "title": "OpenAI reportedly lets AI agents research math and computer science without fixed goals",
+    "link": "https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals/",
+    "source": "the-decoder.com",
+    "published": "2027-01-02T14:25:46.892002+00:00"
+  },
+  {
+    "title": "The world is watching to see if Burnham can punch his weight on the global stage in 2027. He can, and here’s how | David Lammy",
+    "link": "https://www.theguardian.com/commentisfree/2027/jan/02/andy-burnham-world-stage-wars-ai-superpowers-foreign-secretary",
+    "source": "theguardian.com",
+    "published": "2027-01-02T14:27:57.189515+00:00"
+  },
+  {
+    "title": "RegBench: Source-Grounded Benchmarks for Regulatory Cross-Reference Reasoning",
+    "link": "https://arxiv.org/abs/2612.49873",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T14:30:05.571546+00:00"
   }
 ]
