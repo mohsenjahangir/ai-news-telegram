@@ -1,23 +1,5 @@
 [
   {
-    "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-    "link": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-    "source": "cnbc.com",
-    "published": "2026-12-25T12:59:42.110358+00:00"
-  },
-  {
-    "title": "The Xu-TGR Criteria for Artificial General Intelligence: From the Concept of Generality to a Minimal Benchmark Design for Quasi-AGI",
-    "link": "https://arxiv.org/abs/2612.40545",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T13:01:15.805354+00:00"
-  },
-  {
-    "title": "Claude Code broke out last Christmas. Here are 7 other coding agents to try going into 2027 - The New Stack",
-    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xRGtuRng4dmQ5dlhtUThTSENOUTFZZEw2NDhsQ0Y1VDlLangxa3pVMFJGODBKbno2MTBVVXRXSFhjdkZxNk9UYmd3X3JuVzhyWUhpNkRyQW8xRjY3alFXUVhXMjhZV2dobkgzYnJiMktnbFE?oc=5",
-    "source": "news.google.com",
-    "published": "2026-12-25T14:25:12.722342+00:00"
-  },
-  {
     "title": "AI agents still struggle to turn meeting videos into finished file edits, study shows",
     "link": "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",
     "source": "the-decoder.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.49973",
     "source": "rss.arxiv.org",
     "published": "2027-01-02T02:29:11.379834+00:00"
+  },
+  {
+    "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+    "link": "https://arxiv.org/abs/2612.51073",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T04:32:47.264436+00:00"
+  },
+  {
+    "title": "Newtonometry: Benchmarking AI Agents on Applied Science",
+    "link": "https://arxiv.org/abs/2612.49532",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T04:34:32.396626+00:00"
+  },
+  {
+    "title": "ChatGPT’s new feature lets users control computer with their voice - Modern Ghana",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ET05UZUlsdUtaSmhmUlVhZGlVdmRQS3ZYb2NmVlhvZFBUN0t3cjhFd0tPRng3RmViMkZ0ZDVjVUVyNE9QTmJBUXpaaloxcUx4LW9xU0NvVWxzMk03NlVaRNIBXEFVX3lxTE5mVHdrMUJ3dV9CeE9fdTA1T0V3bXg3MkoxaWR1aUprZXJpNmRFYWZPOS0xU09va0VUYktjdGtUTlZtdnhyUlhBaUpzUXMyZ18xQ3N5NWpDdGFVSFg0?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-02T04:36:44.454755+00:00"
   }
 ]
