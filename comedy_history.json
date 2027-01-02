@@ -1,7 +1,4 @@
 [
-  "putting...\", \"Google's Antig",
-  "AI researchers just launched FlemingBench to see if silicon lab assistants",
-  "Robotics researchers just introduced Robometrics, a benchmark testing",
   "SpaceXSI just launched Grok 5 in beta, and it's a damn sight better than its predecessor. Independent tests show some big gains, but let's not get ahead of ourselves - OpenAI and Anthropic are still the ones to beat. Guess that's what happens when you're trying to pull off a coding AI that's actually useful.",
   "Researchers just dropped Step-wise Rubrics as Rewards, a new method to improve language model reasoning. It's all about judging each step, not just the final answer. This approach already shows promising results, boosting accuracy by a few points on some math benchmarks. Guess that's what happens when you actually grade the homework, not just the final exam score.",
   "Fello AI's comparing Cursor, now rebranded as Grok Build, to Claude Code on Macs. It's a damn shame when you have to choose between two pricey AI coding tools. Guess that's what happens when you're trying to decide which one to blow your cash on.",
@@ -13,5 +10,8 @@
   "ChatGPT's got a new voice control feature, because who needs a keyboard anymore? Now you can screw up your computer settings with just your voice. That's one hell of a hands-free experience.",
   "2027's gonna be a wild ride, with Elon Musk claiming AI will surpass humans at everything. Meanwhile, Mustafa Suleyman's warning of a \"serious loss of control incident\" - sounds like a damn recipe for disaster. Guess that's what happens when you're messing around with AI mob bosses and humanoid robots that can kill.",
   "observation). * Memorable punchline.",
-  ",126 attempts, 5,"
+  ",126 attempts, 5,",
+  "MissMAC-Bench is here to tackle the \"missing modality issue\" in Multimodal Affective Computing. This bloody problem happens when some data is missing, and the system screws up. Researchers created this benchmark to test how well models handle incomplete data, and it's about damn time someone did. Now, let's see if AI models can finally pull it off without messing around.",
+  "Researchers just pulled off a nasty trick on self-modifying coding agents, showing how poisoned benchmarks can screw up their self-improvement process. They called it \"evolution poisoning\" and demonstrated it on Meta$^n$, Hyperagents, and the Darwin G\\\"odel Machine. Guess that's one hell of a backdoor.",
+  "Fello AI's got a new pricing plan for Claude in 2027, covering API costs, Claude Code, and Bedrock. It's a load of crap to sift through, but someone's gotta do it. Now you can budget for your AI needs, which is damn handy, I suppose. That's one hell of a way to start the year, pricing plans and all."
 ]

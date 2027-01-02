@@ -1,23 +1,5 @@
 [
   {
-    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
-    "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
-    "source": "simonwillison.net",
-    "published": "2026-12-25T17:28:12.592559+00:00"
-  },
-  {
-    "title": "Chain-of-Thought Helps Multimodal LLMs See Through Degraded Images",
-    "link": "https://arxiv.org/abs/2612.40152",
-    "source": "rss.arxiv.org",
-    "published": "2026-12-25T17:30:13.624082+00:00"
-  },
-  {
-    "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
-    "link": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
-    "source": "the-decoder.com",
-    "published": "2026-12-25T20:25:50.473696+00:00"
-  },
-  {
     "title": "Codex vs Claude Code: 2 Default Models Swapped in 10 Days - shattered.io",
     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQkdVZHpXbF9UMzI0M21hLXFXa1JXeF9ZR0s5bmNIVU5MZC1CMU1VLXpHZFg2MVNqU09HMklDNjgtX21ITkJYU2twM2tfdmEwY21leG01S2tHa0J5TWFYcTVYVTBDd1Vpd1k2ejZpTTlXRlk5ZDZJc01oVEtaM3BYWnllVUFrS1VzUENvZnZJOVpxNWJoaTBR?oc=5",
     "source": "news.google.com",
@@ -1198,5 +1180,23 @@
     "link": "https://arxiv.org/abs/2612.50506",
     "source": "rss.arxiv.org",
     "published": "2027-01-02T11:29:27.422862+00:00"
+  },
+  {
+    "title": "MissMAC-Bench: Building Solid Benchmark for Missing Modality Issue in Robust Multimodal Affective Computing",
+    "link": "https://arxiv.org/abs/2602.00811",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T12:55:58.688626+00:00"
+  },
+  {
+    "title": "Reflections on Trusting Trust, Revisited: Evolution Poisoning Attacks against Self-Modifying Coding Agents with Poisoned Benchmarks",
+    "link": "https://arxiv.org/abs/2609.17817",
+    "source": "rss.arxiv.org",
+    "published": "2027-01-02T12:57:27.398248+00:00"
+  },
+  {
+    "title": "Claude Pricing 2027: Plans, API Costs, Claude Code, Bedrock - Fello AI",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1DbDN4X0xqeWxDUUZFU1k2cW1NcnhMZUUyaUNzR3VMYlV3Um1Pb2hLb2xMT0NTRE9kTk1YdDIwbnZ4SHZrZnBrcnBOSQ?oc=5",
+    "source": "news.google.com",
+    "published": "2027-01-02T12:58:55.555968+00:00"
   }
 ]
